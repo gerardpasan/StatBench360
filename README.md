@@ -4,7 +4,7 @@
 
 Aplicación web para que el entrenador lleve las **estadísticas y el seguimiento de partidos de Fútbol 11 y Fútbol 8 en tiempo real**: marcador, goles, asistencias, tarjetas, cambios, minutos jugados y cronología. Funciona en el móvil, se puede instalar como app y se usa también **sin cobertura**.
 
-> Los datos (partidos, plantilla e histórico) se guardan **solo en el navegador de cada dispositivo**. Este repositorio contiene únicamente la aplicación: no incluye datos de nadie.
+> Por defecto los datos (partidos, plantilla e histórico) se guardan **solo en el navegador de cada dispositivo**. El **modo online** es opcional y se activa por equipo (ver más abajo). Este repositorio contiene únicamente la aplicación: no incluye datos de nadie.
 
 ## Funcionalidades
 
@@ -14,12 +14,15 @@ Aplicación web para que el entrenador lleve las **estadísticas y el seguimient
 - **Cronología editable:** editar o borrar cualquier suceso; el marcador y las estadísticas se recalculan solos.
 - **Plantilla:** pegar una lista de nombres, subir un archivo .txt/.csv, o crear jugadores a mano. Cada jugador tiene un **ID permanente**.
 - **Vista de campo** (opcional) por formación.
-- **Acta:** estadísticas completas, PDF, CSV y **resumen para compartir** por WhatsApp (texto o PDF visual de una página para la dirección).
+- **Convocatoria** (botón amarillo de la cabecera): pizarra visual para colocar titulares, banquillo y no convocados con sus dorsales. Tocas una posición y eliges jugador entre banquillo y no convocados; con **Seleccionar varios** mueves varios jugadores de golpe. Se envía por WhatsApp (código SB360) para importarla en otro dispositivo, se sube al equipo online o se publica en el mismo dispositivo, actualizando la plantilla y los datos del partido (categoría, jornada, rival, F11/F8). Permite copiar convocatorias anteriores y cargar la plantilla desde el histórico, Inicio o un archivo .csv/.txt.
+- **Modo online (opcional):** histórico y convocatorias compartidos por **código de equipo** (edición y solo lectura), sin enviar archivos. El partido en directo sigue siendo local y funciona sin conexión.
+- **Acta:** estadísticas completas, PDF, CSV y **resumen en PDF visual** de una página para compartir (dirección del equipo). En Temporada, **informe de temporada en PDF**.
 - **Fútbol 8:** elige la modalidad en Inicio. 4 cuartos de duración configurable, 8 titulares, cambios solo en las pausas (varios a la vez) y por lesión durante el cuarto, minutos por cuartos completos, control compacto de faltas por cuarto (doble penalti a partir de la 6.ª), expulsiones de 2 minutos o definitivas, doble amarilla y aviso de mínimo 2 cuartos por jugador.
 - **Lesionados (norma 2026-27):** botón 🩹 *Lesión 1'* en Directo (solo durante el partido): un toque arranca una cuenta atrás de 1 minuto, visible en una pastilla flotante en cualquier pestaña, con alarma de sonido, voz y vibración al cumplirse.
 - **Enviar partidos por WhatsApp:** en el Histórico marca uno o varios partidos y envía un archivo que otra persona importa en su app. Los jugadores se unen por nombre a sus fichas.
 - **Histórico y temporada:** partidos guardados y acumulados por jugador (por ID, no por dorsal), con filtros.
-- **Datos:** copias de seguridad completas, copias automáticas, PIN opcional y borrado de datos con aviso previo. Al guardar una copia o la plantilla puedes **elegir dónde guardarla**.
+- **Notas temporales** durante el partido (no entran en el acta ni en el resumen).
+- **Datos:** copias de seguridad completas bajo demanda (Configuraciones y copias), copias automáticas, PIN opcional y borrado de datos con aviso previo. Al guardar una copia o la plantilla puedes **elegir dónde guardarla**.
 - **Recorrido guiado** para usuarios nuevos, con opción "No mostrar más", y manual integrado (botón **?** de la cabecera).
 - **Pantalla encendida y vibración** durante el partido (si el navegador lo permite).
 
@@ -32,6 +35,7 @@ Aplicación web para que el entrenador lleve las **estadísticas y el seguimient
 | `manifest.webmanifest` | Permite instalarla como app en el móvil. |
 | `icons/` | Iconos de la app. |
 | `logo_sb360.png` | Logo de la app (solo se usa en este README). |
+| `supabase_statbench360.sql` | Script del modo online (opcional). **No lo subas con tu clave de alta escrita.** |
 | `LICENSE` | Licencia MIT. |
 
 Para que la app funcione, `index.html`, `sw.js`, `manifest.webmanifest` y la carpeta `icons/` deben estar juntos, con `index.html` y `sw.js` en la raíz del repositorio.
@@ -44,6 +48,26 @@ Para que la app funcione, `index.html`, `sw.js`, `manifest.webmanifest` y la car
 4. Espera 1–2 minutos. La app quedará en `https://TU_USUARIO.github.io/NOMBRE_DEL_REPOSITORIO/`.
 
 El modo sin conexión necesita una dirección `https://`; GitHub Pages la proporciona. No funciona abriendo `index.html` como archivo local.
+
+## Modo online (opcional)
+
+Permite que varios entrenadores o delegados compartan el histórico y las convocatorias de un equipo con un código, usando un proyecto gratuito de [Supabase](https://supabase.com).
+
+**Preparación (una sola vez, la hace el responsable):**
+
+1. Crea un proyecto en Supabase (elige una región de la UE).
+2. En **SQL Editor** pega `supabase_statbench360.sql`, cambia `CAMBIA_ESTA_CLAVE` por tu **clave de alta** y pulsa **Run**.
+3. En `index.html` están las constantes `SB_URL` y `SB_KEY` con la URL del proyecto y la clave *publishable* (pública por diseño). Si usas otro proyecto, cámbialas por las tuyas. Nunca pongas la clave `service_role`, la `secret` ni la contraseña de la base de datos.
+
+**Uso en la app:** Inicio → Configuraciones y copias → **☁ Modo online**.
+
+- **Crear un equipo online:** pide la clave de alta y genera dos códigos: **edición** (entrenadores) y **solo lectura** (delegados, familias).
+- **Entrar con un código:** en cada dispositivo. Con el código de solo lectura no se puede subir nada.
+- **Sincronización:** al guardar un partido se sube solo; al abrir la app o volver a ella se baja lo nuevo. También hay "Sincronizar ahora". Lo que se borra en un dispositivo no se borra en la nube.
+- **Convocatorias:** en Convocatoria, "Subir esta convocatoria" y "Ver las del equipo" (abrir, copiar o publicar).
+- **Seguridad:** quien tenga el código puede ver los datos del equipo. Si se filtra, usa **Cambiar códigos**. **Borrar el equipo** elimina todo de la nube.
+- Los datos se guardan sin cifrar en Supabase y el acceso solo es posible con el código. Incluyen nombres y estadísticas de jugadores, posiblemente menores: **pide el visto bueno del club** y la autorización de las familias antes de usarlo.
+- El plan gratuito de Supabase puede **pausar el proyecto tras 7 días sin actividad**; se reactiva desde el panel.
 
 ## Instalar y usar sin conexión (en cada móvil)
 
@@ -68,14 +92,15 @@ Comparte **solo la dirección web**. Cada persona la instala en su móvil y empi
 ## Actualizar la app
 
 1. Sustituye `index.html` (y `sw.js`) en el repositorio.
-2. **Sube el número `VERSION`** en `sw.js` (por ejemplo, de `'v16'` a `'v17'`) para que todos los móviles renueven su copia.
+2. **Sube el número `VERSION`** en `sw.js` (por ejemplo, de `'v24'` a `'v25'`) para que todos los móviles renueven su copia.
 3. Los móviles se actualizan solos al abrir la app con internet. La versión nueva se ve la segunda vez que se abre: basta con cerrarla del todo y volver a abrirla.
 
 Una actualización normal no borra los datos de los usuarios.
 
 ## Datos y privacidad
 
-- Todo se guarda en el almacenamiento local del navegador. No se envía nada a ningún servidor.
+- Sin modo online, todo se guarda en el almacenamiento local del navegador y no se envía nada a ningún servidor.
+- Con el modo online activado, el histórico y las convocatorias del equipo también se guardan en tu proyecto de Supabase (ver la sección anterior). El partido en directo sigue siendo local.
 - Si se borran los datos del navegador o se cambia de móvil, los datos se pierden. Haz **copias completas** de vez en cuando (Inicio → Copia completa) y guárdalas en tu nube o correo.
 - Las copias automáticas están en el mismo navegador que el histórico; no sustituyen a una copia descargada.
 - El **PIN** es una barrera sencilla para abrir la app; no cifra los datos.
@@ -88,11 +113,13 @@ Una actualización normal no borra los datos de los usuarios.
 | Error 404 al abrir la dirección | Comprueba que `index.html` esté en la raíz y espera unos minutos a que Pages publique. |
 | La app se ve sin diseño | Ábrela una vez con internet y prepara el uso sin conexión. |
 | "Guardar la app" dice que faltan recursos | Conéctate a internet y vuelve a pulsarlo. |
+| El modo online dice "La clave de alta no es correcta" | La clave debe coincidir con la que pusiste en el script SQL. Repite el `update` de `sb360_config` con una clave sencilla. |
+| El modo online dice "El servidor no está configurado" | Falta ejecutar el script SQL completo en Supabase. |
 | No se actualiza en un móvil | Ciérrala del todo y ábrela con conexión. Como último recurso, haz antes una copia completa y borra los datos del sitio. |
 
 ## Tecnología
 
-Archivo único en HTML y JavaScript, sin servidor. Usa Tailwind CSS, Font Awesome y jsPDF desde CDN (el modo sin conexión los guarda en el dispositivo).
+Archivo único en HTML y JavaScript, sin servidor propio. Usa Tailwind CSS, Font Awesome y jsPDF desde CDN (el modo sin conexión los guarda en el dispositivo). El modo online opcional usa funciones de base de datos de Supabase.
 
 ## Licencia
 
