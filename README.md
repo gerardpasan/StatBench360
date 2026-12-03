@@ -20,7 +20,7 @@ Aplicación web para que el entrenador lleve las **estadísticas y el seguimient
 - **Fútbol 8:** elige la modalidad en Inicio. 4 cuartos de duración configurable, 8 titulares, cambios solo en las pausas (varios a la vez) y por lesión durante el cuarto, minutos por cuartos completos, control compacto de faltas por cuarto (doble penalti a partir de la 6.ª), expulsiones de 2 minutos o definitivas, doble amarilla y aviso de mínimo 2 cuartos por jugador.
 - **Lesionados (norma 2026-27):** botón 🩹 *Lesión 1'* en Directo (solo durante el partido): un toque arranca una cuenta atrás de 1 minuto, visible en una pastilla flotante en cualquier pestaña, con alarma de sonido, voz y vibración al cumplirse.
 - **Novedades v26–v30:** nombres más claros (Partido / Jugadores / Cronología / Resumen, "Nuevo partido", "Partidos guardados", "Ajustes y copias"); letra y botones más grandes; plantilla vacía al empezar (pegar lista, subir archivo o ejemplo); pantalla de Inicio en pasos (Datos, Jugadores, Iniciar) con barra inferior propia; pantalla Partido con Gol/Tarjeta/Cambio/Nota arriba, **cambio en 2 toques** y bloque "Más"; Ajustes agrupados con una sola pantalla de **Avisos**; **convocatoria como imagen para WhatsApp**. Se ha quitado el enlace a la FFIB.
-- **Calendario de la temporada (v31):** carga el PDF de la federación (o pega su texto), elige tu equipo y, desde Inicio o Convocatoria, toca un partido para traer rival, jornada, fecha, local/visitante y campo. Actualizar = cargar el PDF nuevo (se sustituyen las jornadas que traiga). Leer el PDF necesita conexión la primera vez; sin conexión, pega el texto.
+- **Calendario de la temporada (v31):** carga el PDF de la federación (o pega su texto), elige tu equipo y, desde Inicio o Convocatoria, toca un partido para traer rival, jornada, fecha, local/visitante y campo. Actualizar = cargar el PDF nuevo (se sustituyen las jornadas que traiga). Leer el PDF necesita conexión la primera vez; sin conexión, pega el texto. Con el modo online, el calendario se comparte con el equipo (lo sube quien tiene código de edición; cada dispositivo elige su propio equipo).
 - **Enviar partidos por WhatsApp:** en el Histórico marca uno o varios partidos y envía un archivo que otra persona importa en su app. Los jugadores se unen por nombre a sus fichas.
 - **Histórico y temporada:** partidos guardados y acumulados por jugador (por ID, no por dorsal), con filtros.
 - **Notas temporales** durante el partido (no entran en el acta ni en el resumen).
@@ -94,7 +94,7 @@ Comparte **solo la dirección web**. Cada persona la instala en su móvil y empi
 ## Actualizar la app
 
 1. Sustituye `index.html` (y `sw.js`) en el repositorio.
-2. **Sube el número `VERSION`** en `sw.js` (por ejemplo, de `'v25'` a `'v26'`) para que todos los móviles renueven su copia.
+2. **Sube el número `VERSION`** en `sw.js` (por ejemplo, de `'v33'` a `'v34'`) para que todos los móviles renueven su copia.
 3. Los móviles se actualizan solos al abrir la app con internet. La versión nueva se ve la segunda vez que se abre: basta con cerrarla del todo y volver a abrirla.
 
 Una actualización normal no borra los datos de los usuarios.
