@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- StatBench360 | Versión generada: 2026-11-22 09:05 (Europe/Madrid) -->
+<!-- StatBench360 | Versión generada: 2026-12-03 10:05 (Europe/Madrid) -->
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="generator-version" content="2026-11-22 09:05 (Europe/Madrid)">
+    <meta name="generator-version" content="2026-12-03 10:05 (Europe/Madrid)">
     <title>StatBench360</title>
     <link rel="manifest" href="manifest.webmanifest">
     <meta name="theme-color" content="#002B66">
@@ -45,7 +45,35 @@
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #00122E; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    </style>
+    
+        /* ===== Convocatoria ===== */
+        .cv-seg{border:1px solid #334155;background:#0f172a;color:#e2e8f0;border-radius:10px;padding:9px 4px;font-weight:800;font-size:12px}
+        .cv-seg.on{background:#facc15;color:#0b1b3a;border-color:#facc15}
+        .cv-pitch{position:relative;aspect-ratio:7/9;width:100%;max-width:420px;margin:0 auto;border-radius:20px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:repeating-linear-gradient(180deg,#166534 0 10%,#15803d 10% 20%);border:3px solid rgba(255,255,255,.35)}
+        .cv-pitch svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+        .cv-pitch svg *{fill:none;stroke:rgba(255,255,255,.7);stroke-width:1.5px;vector-effect:non-scaling-stroke}
+        .cv-slot{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;width:72px;cursor:grab;touch-action:none}
+        .cv-shirt{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#0f1d17;font-weight:900;font-size:17px;border:2px solid rgba(0,0,0,.3)}
+        .cv-shirt.gk{background:#f5cf35}
+        .cv-shirt.empty{background:rgba(255,255,255,.1);color:#fff;border:2px dashed rgba(255,255,255,.8);font-size:11px;font-weight:700}
+        .cv-shirt.cap::after{content:'C';position:absolute;right:-6px;top:-6px;width:17px;height:17px;border-radius:50%;background:#dc2626;color:#fff;font:800 11px/17px sans-serif;text-align:center}
+        .cv-slot.sel .cv-shirt{box-shadow:0 0 0 3px #fff,0 0 0 6px #dc2626}
+        .cv-nm{font-weight:700;font-size:10px;line-height:1.15;color:#fff;background:rgba(0,0,0,.5);padding:1px 5px;border-radius:4px;white-space:nowrap}
+        .cv-ghost{position:fixed;z-index:80;pointer-events:none;transform:translate(-50%,-50%) scale(1.08);opacity:.92}
+        #cv-board{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+        .cv-pill{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:#1e293b;border:1px solid #334155;color:#e2e8f0}
+        .cv-pill.ok{border-color:#16a34a;color:#86efac}.cv-pill.bad{border-color:#d97706;color:#fcd34d}
+        .cv-zone{border:1px solid #1e293b;border-radius:16px;padding:10px;background:#0f172a}
+        .cv-zone.over{outline:3px dashed #dc2626;outline-offset:2px}
+        .cv-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}
+        .cv-chip{display:flex;align-items:center;gap:8px;min-height:44px;padding:3px 8px 3px 3px;border:1px solid #334155;border-radius:10px;background:#020617;color:#e2e8f0;font-size:13px;text-align:left;touch-action:pan-y;user-select:none}
+        .cv-chip b{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:8px;background:#15803d;color:#fff;font-weight:900;font-size:16px}
+        .cv-zone[data-zone=N] .cv-chip b{background:#64748b}
+        .cv-chip span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .cv-chip i{font-style:normal;font-size:10px;color:#94a3b8}
+        .cv-chip.sel{border-color:#dc2626;box-shadow:0 0 0 2px #dc2626}
+        .cv-chip.cap span::after{content:' (C)';color:#f87171;font-weight:800}
+</style>
 </head>
 <body style="height:100vh;height:100dvh;overflow:hidden" class="bg-lasalle-navy text-slate-100 flex flex-col selection:bg-lasalle-yellow selection:text-lasalle-darkblue">
 
@@ -125,6 +153,7 @@
         const FORMATIONS = { '4-4-2': [4, 4, 2], '4-3-3': [4, 3, 3], '4-2-3-1': [4, 2, 3, 1], '3-5-2': [3, 5, 2],
             '3-4-3': [3, 4, 3], '4-5-1': [4, 5, 1], '5-3-2': [5, 3, 2], '4-1-4-1': [4, 1, 4, 1] };
         const F8_FORMATIONS = { '3-3-1': [3, 3, 1], '2-3-2': [2, 3, 2], '3-2-2': [3, 2, 2], '2-4-1': [2, 4, 1], '3-1-3': [3, 1, 3], '2-2-3': [2, 2, 3] };
+        const CONV_KEY = 'statbench360_conv_v1';
         const QUARTER_PRESETS = [10, 12, 15, 18];
 
         // Escapa texto antes de insertarlo en HTML (contenido y atributos)
@@ -284,6 +313,7 @@
                     date: /^\d{4}-\d{2}-\d{2}$/.test(m.date) ? m.date : localDate(),
                     matchday: cleanText(m.matchday, 10) || '1',
                     competition: cleanText(m.competition, 60) || 'Liga Oficial',
+                    category: cleanText(m.category, 40),
                     halfDuration: toInt(m.halfDuration, 45, 1, 120),
                     format: m.format === 'f8' ? 'f8' : 'f11',
                     quarterDuration: toInt(m.quarterDuration, 12, 1, 30),
@@ -367,6 +397,7 @@
                     date: /^\d{4}-\d{2}-\d{2}$/.test(m.date) ? m.date : '1970-01-01',
                     matchday: cleanText(m.matchday, 10) || '-',
                     competition: cleanText(m.competition, 60) || '-',
+                    category: cleanText(m.category, 40),
                     halfDuration: toInt(m.halfDuration, 45, 1, 120),
                     format: m.format === 'f8' ? 'f8' : 'f11',
                     quarterDuration: toInt(m.quarterDuration, 12, 1, 30),
@@ -522,6 +553,7 @@
                         date: localDate(),
                         matchday: '1',
                         competition: 'Liga Oficial',
+                        category: '',
                         halfDuration: 45,
                         format: 'f11',
                         quarterDuration: 12,
@@ -2665,7 +2697,7 @@
                 try { doc.addImage(LOGO_DATA, 'PNG', M, 3, 23, 27); } catch (err) { /* sin logo */ }
                 doc.setTextColor(...YEL); doc.setFont('helvetica', 'bold'); doc.setFontSize(19); doc.text('StatBench360', 40, 16);
                 doc.setTextColor(255, 255, 255); doc.setFontSize(10); doc.setFont('helvetica', 'normal');
-                doc.text(t(`RESUMEN DEL PARTIDO  |  ${m.competition}  |  Jornada ${m.matchday}`), 40, 24);
+                doc.text(t(`RESUMEN DEL PARTIDO  |  ${m.category ? m.category + '  |  ' : ''}${m.competition}  |  Jornada ${m.matchday}`), 40, 24);
                 doc.setFontSize(8.5); doc.setTextColor(203, 213, 225);
                 doc.text(t(`${m.date}  |  ${m.format === 'f8' ? `Futbol 8 - 4 x ${m.quarterDuration}'` : 'Futbol 11'}`), 40, 29.5);
 
@@ -2777,6 +2809,661 @@
                 return doc;
             }
 
+
+            // ============================ CONVOCATORIA (pizarra, enviar por WhatsApp, importar, publicar) ============================
+            cvLoad() {
+                let st = null;
+                try { st = JSON.parse(localStorage.getItem(CONV_KEY) || 'null'); } catch (e) { st = null; }
+                this.cv = { d: null, pubs: [], undo: [], sel: null, selSlot: null, imp: null };
+                if (st && typeof st === 'object') {
+                    if (st.d) this.cv.d = this.cvSan(st.d);
+                    this.cv.pubs = (Array.isArray(st.pubs) ? st.pubs.slice(0, 30) : []).map(x => (x && x.raw) ? { id: cleanText(x.id, 80), at: cleanText(x.at, 20), raw: this.cvSan(x.raw) } : null).filter(Boolean);
+                }
+                if (!this.cv.d || !this.cv.d.players.length) this.cv.d = this.cvFromSquad();
+                else this.cvMergeSquad();
+            }
+
+            cvSave() {
+                try { localStorage.setItem(CONV_KEY, JSON.stringify({ d: this.cv.d, pubs: this.cv.pubs })); } catch (e) { /* se ignora */ }
+            }
+
+            cvSlots(f, mod) {
+                const fm = mod === 'F8' ? F8_FORMATIONS : FORMATIONS;
+                const lines = fm[f] || fm[mod === 'F8' ? '3-3-1' : '4-4-2'];
+                const rows = [{ n: 1, r: 'POR' }].concat(lines.map((n, i) => ({ n, r: i === 0 ? 'DEF' : (i === lines.length - 1 ? 'DEL' : 'MED') })));
+                const N = rows.length, slots = [];
+                rows.forEach((row, k) => {
+                    const y = N > 1 ? 88 - k * (76 / (N - 1)) : 50;
+                    for (let j = 0; j < row.n; j++) slots.push({ x: Math.round((j + 1) / (row.n + 1) * 1000) / 10, y: Math.round(y * 10) / 10, r: row.r });
+                });
+                return slots;
+            }
+
+            cvOwn() { const m = this.state.match; return m.isHome ? m.homeTeam : m.awayTeam; }
+
+            // Borrador inicial a partir de la plantilla y los datos del partido que ya hay en la app
+            cvFromSquad() {
+                const m = this.state.match, f8 = this.isF8();
+                const mod = f8 ? 'F8' : 'F11';
+                const slots = this.cvSlots(this.state.formation, mod);
+                const fp = this.fieldPositions();
+                const order = [];
+                this.fieldLayout().forEach(r => r.players.forEach(p => order.push(p)));
+                const slotOf = new Map();
+                order.slice(0, slots.length).forEach((p, i) => { slotOf.set(p.id, i); const c = fp[p.id]; if (c) { slots[i].x = c.x; slots[i].y = c.y; } });
+                const rival = m.isHome ? m.awayTeam : m.homeTeam;
+                const players = this.state.squad.map(p => ({
+                    id: p.pid, nombre: p.name, dorsal: String(p.number), pos: p.position,
+                    estado: p.status === 'starter' && slotOf.has(p.id) ? 'T' : (p.status === 'unconvoked' ? 'N' : 'B'),
+                    slot: p.status === 'starter' && slotOf.has(p.id) ? slotOf.get(p.id) : null
+                }));
+                const cap = this.state.squad.find(p => p.captain && p.status !== 'unconvoked');
+                return this.cvSan({
+                    meta: { categoria: m.category || '', modalidad: mod, jornada: m.matchday, rival: /^Equipo (Local|Visitante)$/.test(rival) ? '' : rival, fecha: m.date, hora: '', condicion: m.isHome ? 'Local' : 'Visitante', campo: '' },
+                    formacion: this.state.formation, slots, players, capitan: cap ? cap.pid : null
+                });
+            }
+
+            // Si la plantilla de la app tiene jugadores nuevos, se añaden al borrador como "No convocados"
+            cvMergeSquad() {
+                const d = this.cv.d, ids = new Set(d.players.map(p => p.id)), names = new Set(d.players.map(p => this.nameKey(p.nombre)));
+                this.state.squad.forEach(p => {
+                    if (ids.has(p.pid) || names.has(this.nameKey(p.name)) || d.players.length >= 60) return;
+                    d.players.push({ id: p.pid, nombre: p.name, dorsal: String(p.number), pos: p.position, estado: 'N', slot: null });
+                });
+            }
+
+            cvSan(d) {
+                d = (d && typeof d === 'object') ? d : {};
+                const mt = (d.meta && typeof d.meta === 'object') ? d.meta : {};
+                const mod = mt.modalidad === 'F8' ? 'F8' : 'F11';
+                const fm = mod === 'F8' ? F8_FORMATIONS : FORMATIONS;
+                const f = fm[d.formacion] ? d.formacion : (mod === 'F8' ? '3-3-1' : '4-4-2');
+                const slots = this.cvSlots(f, mod);
+                (Array.isArray(d.slots) ? d.slots : []).forEach((s, i) => {
+                    if (slots[i] && s && Number.isFinite(+s.x) && Number.isFinite(+s.y)) { slots[i].x = Math.min(95, Math.max(5, +s.x)); slots[i].y = Math.min(96, Math.max(4, +s.y)); }
+                });
+                const used = new Set(), seen = new Set();
+                const players = (Array.isArray(d.players) ? d.players.slice(0, 60) : []).map(p => {
+                    if (!p || typeof p !== 'object') return null;
+                    const nombre = cleanText(p.nombre, 40);
+                    if (!nombre) return null;
+                    let id = isSafeId(p.id) ? p.id : newId('pl');
+                    if (seen.has(id)) id = newId('pl');
+                    seen.add(id);
+                    let estado = ['T', 'B', 'N'].includes(p.estado) ? p.estado : 'N';
+                    let slot = (Number.isInteger(p.slot) && p.slot >= 0 && p.slot < slots.length) ? p.slot : null;
+                    if (estado === 'T') { if (slot === null || used.has(slot)) { estado = 'B'; slot = null; } else used.add(slot); } else slot = null;
+                    return { id, nombre, dorsal: cleanText(p.dorsal, 3).replace(/[^0-9]/g, ''), pos: POSITIONS.includes(p.pos) ? p.pos : 'MED', estado, slot };
+                }).filter(Boolean);
+                const capitan = players.some(p => p.id === d.capitan && p.estado !== 'N') ? d.capitan : null;
+                return {
+                    meta: {
+                        equipo: cleanText(mt.equipo, 40), categoria: cleanText(mt.categoria, 40), modalidad: mod, jornada: cleanText(mt.jornada, 10),
+                        rival: cleanText(mt.rival, 40), fecha: /^\d{4}-\d{2}-\d{2}$/.test(mt.fecha) ? mt.fecha : '', hora: /^\d{2}:\d{2}$/.test(mt.hora) ? mt.hora : '',
+                        condicion: mt.condicion === 'Visitante' ? 'Visitante' : 'Local', campo: cleanText(mt.campo, 60)
+                    },
+                    formacion: f, slots, players, capitan
+                };
+            }
+
+            cvP(id) { return this.cv.d.players.find(p => p.id === id); }
+            cvOcc(i) { return this.cv.d.players.find(p => p.estado === 'T' && p.slot === i); }
+
+            cvCheck(d) {
+                d = d || this.cv.d;
+                const T = d.players.filter(p => p.estado === 'T'), B = d.players.filter(p => p.estado === 'B'), N = d.players.filter(p => p.estado === 'N');
+                const conv = T.concat(B), w = [], need = d.slots.length;
+                if (T.length < need) w.push(`Faltan ${need - T.length} titulares (${d.meta.modalidad === 'F8' ? 'Fútbol 8' : 'Fútbol 11'} = ${need}).`);
+                if (!d.players.some(p => p.estado === 'T' && p.slot === 0)) w.push('No hay portero en la portería.');
+                const seen = {};
+                conv.forEach(p => {
+                    if (!p.dorsal) w.push(`${p.nombre} no tiene dorsal.`);
+                    else if (seen[p.dorsal]) w.push(`Dorsal ${p.dorsal} repetido: ${seen[p.dorsal]} y ${p.nombre}.`);
+                    else seen[p.dorsal] = p.nombre;
+                });
+                [['categoria', 'la categoría'], ['jornada', 'la jornada'], ['rival', 'el rival']].forEach(([k, t]) => { if (!String(d.meta[k] || '').trim()) w.push(`Falta indicar ${t}.`); });
+                return { T, B, N, conv, w, need };
+            }
+
+            cvCommit(fn) {
+                this.cv.undo.push(JSON.stringify(this.cv.d));
+                if (this.cv.undo.length > 40) this.cv.undo.shift();
+                fn();
+                this.cvSave();
+                this.cvRender();
+            }
+
+            cvPlace(pid, i) {
+                const p = this.cvP(pid), q = this.cvOcc(i);
+                if (!p || (q && q.id === pid)) return;
+                if (q) { if (p.estado === 'T') q.slot = p.slot; else { q.estado = 'B'; q.slot = null; } }
+                p.estado = 'T'; p.slot = i;
+            }
+
+            cvSetEst(pid, e) {
+                const p = this.cvP(pid), d = this.cv.d;
+                if (!p) return;
+                if (e === 'T') {
+                    if (p.estado === 'T') return;
+                    const i = d.slots.findIndex((_, k) => !this.cvOcc(k));
+                    if (i < 0) { this.showToast('No quedan posiciones libres en el campo'); return; }
+                    p.estado = 'T'; p.slot = i; return;
+                }
+                p.estado = e; p.slot = null;
+                if (e === 'N' && d.capitan === pid) d.capitan = null;
+            }
+
+            cvSetForm(f) {
+                const d = this.cv.d;
+                d.formacion = f;
+                d.slots = this.cvSlots(f, d.meta.modalidad);
+                d.players.forEach(p => { if (p.estado === 'T' && p.slot >= d.slots.length) { p.estado = 'B'; p.slot = null; } });
+            }
+
+            cvOpen() {
+                if (document.getElementById('cv-root')) return;
+                this.cvLoad();
+                const root = document.createElement('div');
+                root.id = 'cv-root';
+                root.className = 'fixed inset-0 z-[55] bg-slate-950 overflow-y-auto text-slate-100';
+                const inp = 'w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-sm text-white mt-1';
+                const lab = 'text-[11px] font-bold text-slate-400';
+                const btn = 'font-bold rounded-xl text-xs px-3 py-2.5';
+                root.innerHTML = `
+                    <div class="sticky top-0 z-10 bg-slate-950/95 backdrop-blur border-b border-slate-800 px-3 py-2 flex items-center justify-between gap-2">
+                        <div class="min-w-0"><div class="text-base font-extrabold text-lasalle-yellow">📋 Convocatoria</div><div id="cv-sub" class="text-[11px] text-slate-400 truncate"></div></div>
+                        <div class="flex gap-2 shrink-0"><button id="cv-undo" class="bg-slate-800 text-slate-200 ${btn} disabled:opacity-40">Deshacer</button><button id="cv-close" class="bg-slate-800 text-lasalle-yellow border border-lasalle-yellow/30 ${btn}">✕ Cerrar</button></div>
+                    </div>
+                    <div class="p-3 space-y-3 pb-40 max-w-xl mx-auto">
+                        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 space-y-2">
+                            <div class="grid grid-cols-2 gap-2">
+                                <label class="${lab}">Categoría<input id="cv-m-categoria" list="cv-cats" maxlength="40" placeholder="Ej. Infantil A" autocomplete="off" class="${inp}"></label>
+                                <label class="${lab}">Jornada<input id="cv-m-jornada" inputmode="numeric" maxlength="10" placeholder="Nº" class="${inp}"></label>
+                                <div class="${lab}">Modalidad<div class="grid grid-cols-2 gap-1 mt-1"><button type="button" data-cvmod="F11" class="cv-seg">Fútbol 11</button><button type="button" data-cvmod="F8" class="cv-seg">Fútbol 8</button></div></div>
+                                <div class="${lab}">Condición<div class="grid grid-cols-2 gap-1 mt-1"><button type="button" data-cvcond="Local" class="cv-seg">Local</button><button type="button" data-cvcond="Visitante" class="cv-seg">Visitante</button></div></div>
+                                <label class="${lab} col-span-2">Rival<input id="cv-m-rival" maxlength="40" placeholder="Equipo rival" autocomplete="off" class="${inp}"></label>
+                                <label class="${lab}">Fecha<input id="cv-m-fecha" type="date" class="${inp}"></label>
+                                <label class="${lab}">Hora<input id="cv-m-hora" type="time" class="${inp}"></label>
+                                <label class="${lab}">Campo<input id="cv-m-campo" maxlength="60" placeholder="Instalación" autocomplete="off" class="${inp}"></label>
+                                <label class="${lab}">Sistema<select id="cv-m-formacion" class="${inp}"></select></label>
+                            </div>
+                            <datalist id="cv-cats"><option>Prebenjamín</option><option>Benjamín</option><option>Alevín</option><option>Infantil</option><option>Cadete</option><option>Juvenil</option><option>Amateur</option><option>Veteranos</option></datalist>
+                        </div>
+
+                        <div id="cv-board" class="space-y-2">
+                            <div class="cv-pitch" id="cv-pitch">
+                                <svg viewBox="0 0 70 90" preserveAspectRatio="none" aria-hidden="true"><rect x="1" y="1" width="68" height="88"/><line x1="1" y1="45" x2="69" y2="45"/><circle cx="35" cy="45" r="8"/><rect x="17" y="1" width="36" height="14"/><rect x="26" y="1" width="18" height="5"/><rect x="17" y="75" width="36" height="14"/><rect x="26" y="84" width="18" height="5"/></svg>
+                                <div id="cv-slots"></div>
+                            </div>
+                            <div id="cv-status" class="flex flex-wrap gap-1.5 justify-center"></div>
+                            <p class="text-[10px] text-slate-500 text-center">Toca un jugador y después una posición, o arrástralo. Arrastra una ficha a una zona libre para ajustar su sitio.</p>
+                            <ul id="cv-warns" class="text-[11px] text-amber-300 list-disc pl-5 space-y-0.5"></ul>
+                            <section class="cv-zone" data-zone="B"><header class="flex items-center justify-between mb-2"><h3 class="text-sm font-extrabold text-white">Banquillo <span id="cv-nB" class="text-slate-400 font-bold"></span></h3><button class="cv-mv ${btn} bg-slate-800 text-lasalle-yellow" data-to="B" hidden>Mover aquí</button></header><div class="cv-chips" id="cv-zB"></div></section>
+                            <section class="cv-zone" data-zone="N"><header class="flex items-center justify-between mb-2"><h3 class="text-sm font-extrabold text-white">No convocados <span id="cv-nN" class="text-slate-400 font-bold"></span></h3><button class="cv-mv ${btn} bg-slate-800 text-lasalle-yellow" data-to="N" hidden>Mover aquí</button></header><div class="cv-chips" id="cv-zN"></div></section>
+                        </div>
+
+                        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 space-y-2">
+                            <div class="text-xs font-black text-lasalle-yellow uppercase">Añadir jugadores</div>
+                            <div class="grid grid-cols-6 gap-2 items-end">
+                                <label class="${lab} col-span-3">Nombre<input id="cv-a-nombre" maxlength="40" autocomplete="off" class="${inp}"></label>
+                                <label class="${lab} col-span-1">Dorsal<input id="cv-a-dorsal" inputmode="numeric" maxlength="2" class="${inp}"></label>
+                                <label class="${lab} col-span-2">Pos.<select id="cv-a-pos" class="${inp}"><option>POR</option><option>DEF</option><option selected>MED</option><option>DEL</option></select></label>
+                            </div>
+                            <button id="cv-a-add" class="w-full bg-lasalle-yellow text-lasalle-darkblue font-black py-2.5 rounded-xl text-xs">Añadir a la plantilla</button>
+                            <button id="cv-resync" class="w-full bg-slate-800 text-slate-200 font-bold py-2 rounded-xl text-[11px]">↻ Volver a empezar desde la plantilla de Inicio</button>
+                            <details><summary class="text-[11px] text-slate-300 cursor-pointer">Pegar una lista de jugadores</summary>
+                                <p class="text-[10px] text-slate-500 my-1">Una línea por jugador: dorsal, nombre y posición opcional. Ej. «7 Pablo Ruiz DEL».</p>
+                                <textarea id="cv-a-lista" rows="4" class="${inp}" placeholder="1 Hugo Martín POR&#10;4 Marc Soler DEF"></textarea>
+                                <button id="cv-a-pegar" class="mt-2 w-full bg-slate-800 text-lasalle-yellow font-bold py-2 rounded-xl text-xs">Añadir lista</button>
+                            </details>
+                        </div>
+
+                        <div class="bg-slate-900 border border-lasalle-yellow/40 rounded-2xl p-3 space-y-2">
+                            <div class="text-xs font-black text-lasalle-yellow uppercase">Publicar en este dispositivo</div>
+                            <p class="text-[11px] text-slate-400">Actualiza la plantilla, los dorsales, la alineación y los datos del partido (jornada, rival, categoría, modalidad) en Inicio.</p>
+                            <button id="cv-publish" class="w-full bg-lasalle-yellow text-lasalle-darkblue font-black py-3 rounded-xl text-sm">Publicar convocatoria</button>
+                            <button id="cv-dup" class="w-full bg-slate-800 text-lasalle-yellow font-bold py-2.5 rounded-xl text-xs">📄 Copiar esta convocatoria para un partido nuevo</button>
+                        </div>
+
+                        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 space-y-2">
+                            <div class="text-xs font-black text-emerald-300 uppercase">Enviar a otro dispositivo</div>
+                            <p class="text-[11px] text-slate-400">El mensaje lleva la convocatoria legible y un código SB360 para importarla en la app de otro móvil.</p>
+                            <div class="grid grid-cols-2 gap-2"><button id="cv-wa" class="bg-emerald-600 text-white font-black py-3 rounded-xl text-xs"><i class="fa-brands fa-whatsapp mr-1"></i> Enviar por WhatsApp</button><button id="cv-copy" class="bg-slate-800 text-lasalle-yellow font-bold py-3 rounded-xl text-xs">Copiar mensaje</button></div>
+                        </div>
+
+                        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 space-y-2">
+                            <div class="text-xs font-black text-sky-300 uppercase">Importar una convocatoria</div>
+                            <p class="text-[11px] text-slate-400">Pega aquí el mensaje recibido por WhatsApp (entero o solo el código SB360).</p>
+                            <textarea id="cv-imp" rows="3" placeholder="Pega el mensaje…" class="${inp}"></textarea>
+                            <div id="cv-imp-prev" class="text-[11px] text-slate-300"></div>
+                            <div class="grid grid-cols-3 gap-2"><button id="cv-imp-read" class="bg-slate-800 text-white ${btn}">Leer</button><button id="cv-imp-edit" disabled class="bg-slate-800 text-lasalle-yellow ${btn} disabled:opacity-40">Editar</button><button id="cv-imp-pub" disabled class="bg-sky-600 text-white ${btn} disabled:opacity-40">Importar y publicar</button></div>
+                        </div>
+
+                        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 space-y-2">
+                            <div class="text-xs font-black text-slate-300 uppercase">Convocatorias publicadas aquí</div>
+                            <div id="cv-pubs" class="space-y-1.5"></div>
+                        </div>
+                    </div>
+                    <div id="cv-bar" class="fixed left-0 right-0 bottom-0 z-20 bg-slate-100 text-slate-900 px-3 pt-2 pb-3 hidden"><div id="cv-bar-in" class="max-w-xl mx-auto flex flex-wrap gap-2 items-center"></div></div>`;
+                document.body.appendChild(root);
+                this.cvBind(root);
+                this.cvFill();
+                this.cvRender();
+            }
+
+            cvClose() {
+                const r = document.getElementById('cv-root');
+                if (this._cvWin) { window.removeEventListener('pointermove', this._cvWin.move); window.removeEventListener('pointerup', this._cvWin.up); window.removeEventListener('pointercancel', this._cvWin.cancel); this._cvWin = null; }
+                if (r) r.remove();
+                document.querySelectorAll('.cv-ghost').forEach(g => g.remove());
+                clearTimeout(this._cvShareT);
+            }
+
+            cvFill() {
+                const m = this.cv.d.meta;
+                ['categoria', 'jornada', 'rival', 'fecha', 'hora', 'campo'].forEach(k => { const el = document.getElementById('cv-m-' + k); if (el) el.value = m[k] || ''; });
+            }
+
+            cvBind(root) {
+                const $ = id => document.getElementById(id);
+                ['categoria', 'jornada', 'rival', 'fecha', 'hora', 'campo'].forEach(k => $('cv-m-' + k).addEventListener('input', e => { this.cv.d.meta[k] = e.target.value; this.cvSave(); this.cvRender(true); }));
+                root.querySelectorAll('[data-cvmod]').forEach(b => b.addEventListener('click', () => {
+                    const v = b.dataset.cvmod;
+                    if (v === this.cv.d.meta.modalidad) return;
+                    this.cvCommit(() => { this.cv.d.meta.modalidad = v; this.cvSetForm(v === 'F8' ? '3-3-1' : '4-4-2'); });
+                    this.showToast(`${v === 'F8' ? 'Fútbol 8' : 'Fútbol 11'}: los titulares que sobran pasan al banquillo`);
+                }));
+                root.querySelectorAll('[data-cvcond]').forEach(b => b.addEventListener('click', () => this.cvCommit(() => { this.cv.d.meta.condicion = b.dataset.cvcond; })));
+                $('cv-m-formacion').addEventListener('change', e => this.cvCommit(() => this.cvSetForm(e.target.value)));
+                $('cv-undo').addEventListener('click', () => { if (!this.cv.undo.length) return; this.cv.d = JSON.parse(this.cv.undo.pop()); this.cv.sel = this.cv.selSlot = null; this.cvSave(); this.cvFill(); this.cvRender(); });
+                $('cv-close').addEventListener('click', () => this.cvClose());
+                root.querySelectorAll('.cv-mv').forEach(b => b.addEventListener('click', () => { const s = this.cv.sel; if (!s) return; this.cv.sel = null; this.cvCommit(() => this.cvSetEst(s, b.dataset.to)); }));
+                $('cv-a-add').addEventListener('click', () => {
+                    const n = cleanText($('cv-a-nombre').value, 40);
+                    if (!n) { this.showToast('Escribe el nombre del jugador'); return; }
+                    if (this.cv.d.players.length >= 60) { this.showToast('Máximo 60 jugadores'); return; }
+                    const dor = cleanText($('cv-a-dorsal').value, 3).replace(/[^0-9]/g, '');
+                    this.cvCommit(() => this.cv.d.players.push({ id: newId('pl'), nombre: n, dorsal: dor, pos: $('cv-a-pos').value, estado: 'N', slot: null }));
+                    $('cv-a-nombre').value = ''; $('cv-a-dorsal').value = '';
+                });
+                $('cv-a-pegar').addEventListener('click', () => {
+                    const rows = $('cv-a-lista').value.split(/\n/).map(l => l.trim()).filter(Boolean).map(l => {
+                        const m = l.match(/^(\d{1,2})?[\s.\-–:]*(.+?)(?:[\s,;]+(POR|DEF|MED|DEL))?$/i);
+                        return (m && m[2]) ? [cleanText(m[2], 40), m[1] || '', (m[3] || 'MED').toUpperCase()] : null;
+                    }).filter(r => r && r[0]);
+                    if (!rows.length) { this.showToast('No he encontrado jugadores en la lista'); return; }
+                    const free = 60 - this.cv.d.players.length;
+                    this.cvCommit(() => rows.slice(0, Math.max(0, free)).forEach(r => this.cv.d.players.push({ id: newId('pl'), nombre: r[0], dorsal: r[1], pos: r[2], estado: 'N', slot: null })));
+                    $('cv-a-lista').value = '';
+                    this.showToast(`${Math.min(rows.length, free)} jugadores añadidos a No convocados`);
+                });
+                $('cv-resync').addEventListener('click', () => {
+                    if (!confirm('Se descartará la pizarra actual y se cargará la alineación que hay ahora en Inicio. ¿Continuar?')) return;
+                    this.cvCommit(() => { this.cv.d = this.cvFromSquad(); this.cv.sel = this.cv.selSlot = null; });
+                    this.cvFill(); this.cvRender();
+                });
+                $('cv-publish').addEventListener('click', () => this.cvPublish(this.cv.d));
+                $('cv-dup').addEventListener('click', () => this.cvNewFrom(this.cv.d));
+                $('cv-wa').addEventListener('click', () => this.cvShare());
+                $('cv-copy').addEventListener('click', () => this.cvCopy());
+                $('cv-imp-read').addEventListener('click', () => this.cvImportRead());
+                $('cv-imp-edit').addEventListener('click', () => {
+                    if (!this.cv.imp) return;
+                    const st = this.cv.imp;
+                    this.cvCommit(() => { this.cv.d = st; this.cv.sel = this.cv.selSlot = null; });
+                    this.cvMergeSquad(); this.cvFill(); this.cvRender();
+                    this.showToast('Convocatoria cargada en el editor');
+                    root.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+                $('cv-imp-pub').addEventListener('click', () => { if (this.cv.imp && this.cvPublish(this.cv.imp)) { this.cv.imp = null; } });
+                $('cv-pubs').addEventListener('click', e => {
+                    const b = e.target.closest('button');
+                    if (!b) return;
+                    const i = +b.dataset.i, x = this.cv.pubs[i];
+                    if (!x) return;
+                    if (b.dataset.a === 'open') { this.cvCommit(() => { this.cv.d = this.cvSan(x.raw); this.cv.sel = this.cv.selSlot = null; }); this.cvFill(); this.cvRender(); root.scrollTo({ top: 0, behavior: 'smooth' }); }
+                    else if (b.dataset.a === 'copy') { this.cvNewFrom(x.raw); root.scrollTo({ top: 0, behavior: 'smooth' }); }
+                    else if (b.dataset.a === 'pub') this.cvPublish(x.raw);
+                    else if (b.dataset.a === 'del') { this.cv.pubs.splice(i, 1); this.cvSave(); this.cvRender(); }
+                });
+                // Arrastrar y tocar
+                const board = $('cv-board');
+                let drag = null;
+                board.addEventListener('pointerdown', e => {
+                    const el = e.target.closest('[data-pid],[data-slot]');
+                    if (!el || e.button > 0) return;
+                    drag = { el, pid: el.dataset.pid || null, slot: el.dataset.slot != null ? +el.dataset.slot : null, x: e.clientX, y: e.clientY, ghost: null };
+                });
+                const move = e => {
+                    if (!drag) return;
+                    if (!drag.ghost) {
+                        if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) return;
+                        const g = drag.el.cloneNode(true);
+                        g.classList.add('cv-ghost'); g.style.left = g.style.top = ''; g.style.width = drag.el.offsetWidth + 'px';
+                        document.body.append(g); drag.ghost = g; drag.el.style.opacity = .35;
+                    }
+                    drag.ghost.style.left = e.clientX + 'px'; drag.ghost.style.top = e.clientY + 'px';
+                    document.querySelectorAll('.cv-zone.over').forEach(z => z.classList.remove('over'));
+                    const t = document.elementFromPoint(e.clientX, e.clientY);
+                    const z = t && t.closest('.cv-zone[data-zone]');
+                    if (z && drag.pid) z.classList.add('over');
+                };
+                const up = e => {
+                    if (!drag) return;
+                    const d = drag; drag = null;
+                    document.querySelectorAll('.cv-zone.over').forEach(z => z.classList.remove('over'));
+                    if (d.ghost) { d.ghost.remove(); d.el.style.opacity = ''; this.cvDrop(d, e); } else this.cvTap(d);
+                };
+                const cancel = () => { if (drag && drag.ghost) { drag.ghost.remove(); drag.el.style.opacity = ''; } drag = null; };
+                this._cvWin = { move, up, cancel };
+                window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', cancel);
+                $('cv-bar-in').addEventListener('click', e => {
+                    const b = e.target.closest('[data-act]');
+                    const id = this.cv.sel;
+                    if (!b || !id) return;
+                    const a = b.dataset.act;
+                    if (a === 'close') { this.cv.sel = null; this.cvRender(); }
+                    else if (a === 'est') { this.cv.sel = null; this.cvCommit(() => this.cvSetEst(id, b.dataset.e)); }
+                    else if (a === 'cap') this.cvCommit(() => { const d = this.cv.d; d.capitan = d.capitan === id ? null : id; const p = this.cvP(id); if (p.estado === 'N') this.cvSetEst(id, 'B'); });
+                    else if (a === 'del') { this.cv.sel = null; this.cvCommit(() => { const d = this.cv.d; d.players = d.players.filter(p => p.id !== id); if (d.capitan === id) d.capitan = null; }); this.showToast('Jugador quitado de la convocatoria. Puedes deshacerlo.'); }
+                });
+                $('cv-bar-in').addEventListener('change', e => {
+                    const p = this.cv.sel && this.cvP(this.cv.sel);
+                    if (!p) return;
+                    const k = ({ 'cv-b-nombre': 'nombre', 'cv-b-dorsal': 'dorsal', 'cv-b-pos': 'pos' })[e.target.id];
+                    if (!k) return;
+                    let v = e.target.value.trim();
+                    if (k === 'nombre') { v = cleanText(v, 40); if (!v) return; }
+                    if (k === 'dorsal') v = cleanText(v, 3).replace(/[^0-9]/g, '');
+                    this.cvCommit(() => { p[k] = v; });
+                });
+            }
+
+            cvDrop(d, e) {
+                const t = document.elementFromPoint(e.clientX, e.clientY);
+                const sEl = t && t.closest('[data-slot]'), zone = t && t.closest('.cv-zone[data-zone]'), pitch = t && t.closest('#cv-pitch');
+                const i = sEl ? +sEl.dataset.slot : null;
+                if (d.pid && i !== null && i !== d.slot) { this.cv.sel = null; this.cv.selSlot = null; this.cvCommit(() => this.cvPlace(d.pid, i)); return; }
+                if (d.pid && zone) { this.cv.sel = null; this.cvCommit(() => this.cvSetEst(d.pid, zone.dataset.zone)); return; }
+                if (pitch) {
+                    const r = pitch.getBoundingClientRect();
+                    const x = Math.min(95, Math.max(5, (e.clientX - r.left) / r.width * 100)), y = Math.min(96, Math.max(4, (e.clientY - r.top) / r.height * 100));
+                    if (d.slot !== null) this.cvCommit(() => { this.cv.d.slots[d.slot].x = Math.round(x * 10) / 10; this.cv.d.slots[d.slot].y = Math.round(y * 10) / 10; });
+                    else if (d.pid) {
+                        let best = 0, bd = 1e9;
+                        this.cv.d.slots.forEach((s, k) => { const v = (s.x - x) ** 2 + (s.y - y) ** 2 + (this.cvOcc(k) ? 900 : 0); if (v < bd) { bd = v; best = k; } });
+                        this.cv.sel = null; this.cvCommit(() => this.cvPlace(d.pid, best));
+                    }
+                }
+            }
+
+            cvTap(d) {
+                const cv = this.cv;
+                if (d.slot !== null) {
+                    const o = this.cvOcc(d.slot);
+                    if (cv.sel && (!o || o.id !== cv.sel)) { const s = cv.sel; cv.sel = null; cv.selSlot = null; this.cvCommit(() => this.cvPlace(s, d.slot)); return; }
+                    if (o) { cv.sel = cv.sel === o.id ? null : o.id; cv.selSlot = null; }
+                    else { cv.selSlot = cv.selSlot === d.slot ? null : d.slot; cv.sel = null; }
+                    this.cvRender(); return;
+                }
+                if (d.pid) {
+                    if (cv.selSlot !== null) { const s = cv.selSlot; cv.selSlot = null; this.cvCommit(() => this.cvPlace(d.pid, s)); return; }
+                    cv.sel = cv.sel === d.pid ? null : d.pid;
+                    this.cvRender();
+                }
+            }
+
+            cvRender(metaOnly) {
+                const root = document.getElementById('cv-root');
+                if (!root) return;
+                const $ = id => document.getElementById(id);
+                const d = this.cv.d, m = d.meta, c = this.cvCheck(d), cv = this.cv;
+                const MODN = { F11: 'Fútbol 11', F8: 'Fútbol 8' };
+                const fechaTxt = f => { if (!f) return ''; const [y, mo, da] = f.split('-').map(Number); return ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'][new Date(y, mo - 1, da).getDay()] + ' ' + String(da).padStart(2, '0') + '/' + String(mo).padStart(2, '0'); };
+                $('cv-sub').textContent = [m.jornada ? 'Jornada ' + m.jornada : '', m.rival ? 'vs ' + m.rival : '', m.categoria, MODN[m.modalidad], fechaTxt(m.fecha)].filter(Boolean).join(' · ') || 'Sin datos del partido';
+                root.querySelectorAll('[data-cvmod]').forEach(b => b.classList.toggle('on', b.dataset.cvmod === m.modalidad));
+                root.querySelectorAll('[data-cvcond]').forEach(b => b.classList.toggle('on', b.dataset.cvcond === m.condicion));
+                $('cv-undo').disabled = !cv.undo.length;
+                const short = n => { const a = String(n || '').trim().split(/\s+/); return a.length > 1 ? a[0] + ' ' + a[1][0] + '.' : a[0]; };
+                const chip = p => `<button class="cv-chip${cv.sel === p.id ? ' sel' : ''}${d.capitan === p.id ? ' cap' : ''}" data-pid="${esc(p.id)}"><b>${esc(p.dorsal || '–')}</b><span>${esc(p.nombre)}</span><i>${esc(p.pos)}</i></button>`;
+                const byD = (a, b) => (parseInt(a.dorsal, 10) || 999) - (parseInt(b.dorsal, 10) || 999);
+                if (!metaOnly) {
+                    const fm = m.modalidad === 'F8' ? F8_FORMATIONS : FORMATIONS;
+                    $('cv-m-formacion').innerHTML = Object.keys(fm).map(f => `<option${f === d.formacion ? ' selected' : ''}>${f}</option>`).join('');
+                    $('cv-slots').innerHTML = d.slots.map((s, i) => {
+                        const p = this.cvOcc(i), on = (p && cv.sel === p.id) || cv.selSlot === i;
+                        return `<div class="cv-slot${on ? ' sel' : ''}" data-slot="${i}"${p ? ` data-pid="${esc(p.id)}"` : ''} style="left:${s.x}%;top:${s.y}%">` +
+                            (p ? `<span class="cv-shirt${i === 0 ? ' gk' : ''}${d.capitan === p.id ? ' cap' : ''}">${esc(p.dorsal || '–')}</span><span class="cv-nm">${esc(short(p.nombre))}</span>` : `<span class="cv-shirt empty">${s.r}</span>`) + '</div>';
+                    }).join('');
+                    $('cv-zB').innerHTML = c.B.slice().sort(byD).map(chip).join('') || '<div class="text-[11px] text-slate-500">Nadie en el banquillo.</div>';
+                    $('cv-zN').innerHTML = c.N.slice().sort(byD).map(chip).join('') || '<div class="text-[11px] text-slate-500">Todos convocados.</div>';
+                    $('cv-nB').textContent = c.B.length; $('cv-nN').textContent = c.N.length;
+                    const okT = c.T.length === c.need;
+                    $('cv-status').innerHTML = `<span class="cv-pill ${okT ? 'ok' : 'bad'}">Titulares ${c.T.length}/${c.need}</span><span class="cv-pill">Convocados ${c.conv.length}</span><span class="cv-pill">Sistema ${esc(d.formacion)}</span>`;
+                    root.querySelectorAll('.cv-mv').forEach(b => { const p = cv.sel && this.cvP(cv.sel); b.hidden = !p || p.estado === b.dataset.to; });
+                    this.cvRenderBar();
+                    this.cvRenderPubs();
+                }
+                $('cv-warns').innerHTML = c.w.map(t => `<li>${esc(t)}</li>`).join('');
+                this.cvQueueShare();
+            }
+
+            cvRenderBar() {
+                const p = this.cv.sel && this.cvP(this.cv.sel), bar = document.getElementById('cv-bar');
+                if (!bar) return;
+                bar.classList.toggle('hidden', !p);
+                const root = document.getElementById('cv-root');
+                if (!p) { document.getElementById('cv-bar-in').innerHTML = ''; return; }
+                const EST = { T: 'Titular', B: 'Banquillo', N: 'No convocado' };
+                const f = 'bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-sm text-slate-900';
+                document.getElementById('cv-bar-in').innerHTML = `
+                    <div class="w-full text-base font-extrabold">${esc(p.nombre)} · <span class="text-slate-500">${EST[p.estado]}</span></div>
+                    <input id="cv-b-nombre" value="${esc(p.nombre)}" maxlength="40" aria-label="Nombre" class="${f} w-40">
+                    <input id="cv-b-dorsal" value="${esc(p.dorsal)}" maxlength="2" inputmode="numeric" aria-label="Dorsal" class="${f} w-16">
+                    <select id="cv-b-pos" aria-label="Posición" class="${f}">${POSITIONS.map(x => `<option${x === p.pos ? ' selected' : ''}>${x}</option>`).join('')}</select>
+                    ${['T', 'B', 'N'].map(e => `<button data-act="est" data-e="${e}" ${p.estado === e ? 'disabled' : ''} class="bg-slate-800 text-white text-xs font-bold rounded-lg px-2.5 py-2 disabled:opacity-40">${EST[e]}</button>`).join('')}
+                    <button data-act="cap" class="${this.cv.d.capitan === p.id ? 'bg-red-600 text-white' : 'bg-slate-300 text-slate-900'} text-xs font-bold rounded-lg px-2.5 py-2">Capitán</button>
+                    <button data-act="del" class="bg-slate-300 text-slate-900 text-xs font-bold rounded-lg px-2.5 py-2">Quitar</button>
+                    <button data-act="close" class="bg-slate-300 text-slate-900 text-xs font-bold rounded-lg px-2.5 py-2">Cerrar</button>`;
+            }
+
+            cvRenderPubs() {
+                const el = document.getElementById('cv-pubs');
+                if (!el) return;
+                const MODN = { F11: 'Fútbol 11', F8: 'Fútbol 8' };
+                el.innerHTML = this.cv.pubs.length ? this.cv.pubs.map((x, i) => {
+                    const m = x.raw.meta, nt = x.raw.players.filter(p => p.estado === 'T').length, nb = x.raw.players.filter(p => p.estado === 'B').length;
+                    return `<div class="bg-slate-950 border border-slate-800 rounded-xl p-2 space-y-1.5">
+                        <div class="text-xs font-bold text-white">J${esc(m.jornada)} · vs ${esc(m.rival)} <span class="text-slate-400 font-normal">${esc(m.categoria)} · ${esc(MODN[m.modalidad])}</span></div>
+                        <div class="text-[10px] text-slate-500">${esc(x.at)} · ${nt}+${nb} convocados</div>
+                        <div class="grid grid-cols-2 gap-1.5"><button data-a="open" data-i="${i}" class="bg-slate-800 text-lasalle-yellow font-bold rounded-lg py-1.5 text-[11px]">Abrir</button><button data-a="copy" data-i="${i}" class="bg-lasalle-yellow text-lasalle-darkblue font-black rounded-lg py-1.5 text-[11px]">Copiar para nueva</button><button data-a="pub" data-i="${i}" class="bg-slate-800 text-emerald-300 font-bold rounded-lg py-1.5 text-[11px]">Publicar otra vez</button><button data-a="del" data-i="${i}" class="bg-slate-800 text-rose-300 font-bold rounded-lg py-1.5 text-[11px]">Borrar</button></div>
+                    </div>`;
+                }).join('') : '<p class="text-[11px] text-slate-500">Todavía no has publicado ninguna convocatoria en este dispositivo.</p>';
+            }
+
+            // Copia una convocatoria (la actual o una publicada) como base de un partido nuevo:
+            // mismos jugadores, dorsales, alineación y sistema; rival vacío, jornada +1 y fecha del próximo sábado.
+            cvNewFrom(raw) {
+                const src = this.cvSan(raw), d = JSON.parse(JSON.stringify(src));
+                const j = parseInt(src.meta.jornada, 10);
+                const dt = new Date(); dt.setDate(dt.getDate() + ((6 - dt.getDay() + 7) % 7 || 7));
+                d.meta.jornada = isNaN(j) ? '' : String(j + 1);
+                d.meta.rival = '';
+                d.meta.fecha = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+                d.meta.hora = ''; d.meta.campo = '';
+                this.cvCommit(() => { this.cv.d = this.cvSan(d); this.cv.sel = this.cv.selSlot = null; });
+                this.cvMergeSquad(); this.cvFill(); this.cvRender();
+                this.showToast('Copia lista: indica el rival y ajusta lo que cambie. La anterior no se modifica.');
+            }
+
+            // ----- publicar en este dispositivo -----
+            cvPublish(raw) {
+                const d = this.cvSan(raw), m = this.state.match;
+                if (m.status !== 'setup' || this.state.matchResetted !== true) {
+                    alert('Hay un partido en curso o terminado. Pulsa "Resetear / Nuevo" en Inicio antes de publicar una convocatoria.');
+                    return false;
+                }
+                const c = this.cvCheck(d);
+                if (c.w.length) { this.showToast('No se puede publicar: ' + c.w[0]); return false; }
+                this.autoBackup('antes de publicar convocatoria');
+                const own = d.meta.equipo || this.cvOwn();
+                const f8 = d.meta.modalidad === 'F8';
+                if (f8 !== (m.format === 'f8')) {
+                    m.format = f8 ? 'f8' : 'f11';
+                    if (f8) { m.quarterDuration = m.quarterDuration || 12; m.halfDuration = m.quarterDuration * 2; } else m.halfDuration = 45;
+                }
+                this.state.formation = d.formacion;
+                m.category = d.meta.categoria;
+                m.matchday = d.meta.jornada;
+                if (d.meta.fecha) m.date = d.meta.fecha;
+                m.isHome = d.meta.condicion === 'Local';
+                if (m.isHome) { m.homeTeam = own; m.awayTeam = d.meta.rival; } else { m.awayTeam = own; m.homeTeam = d.meta.rival; }
+                const sq = this.state.squad, used = new Set();
+                const byPid = new Map(sq.map(p => [p.pid, p])), byName = new Map(sq.map(p => [this.nameKey(p.name), p]));
+                const idMap = new Map();
+                d.players.forEach(dp => {
+                    let p = byPid.get(dp.id) || byName.get(this.nameKey(dp.nombre));
+                    if (p && used.has(p.id)) p = null;
+                    if (!p) {
+                        if (sq.length >= 100) return;
+                        p = sanitizePlayer({ id: newId('p'), pid: (isSafeId(dp.id) && !byPid.has(dp.id)) ? dp.id : newId('pl'), name: dp.nombre, number: dp.dorsal, position: dp.pos, status: 'unconvoked' });
+                        sq.push(p);
+                    }
+                    used.add(p.id); idMap.set(dp.id, p);
+                    p.name = dp.nombre; p.number = toInt(dp.dorsal, 0, 0, 99); p.position = dp.pos;
+                    p.status = dp.estado === 'T' ? 'starter' : (dp.estado === 'B' ? 'bench' : 'unconvoked');
+                    p.captain = d.capitan === dp.id; p.pending = false;
+                    p.inMinute = null; p.outMinute = null;
+                });
+                sq.forEach(p => { if (!used.has(p.id)) { p.status = 'unconvoked'; p.captain = false; } });
+                this.state.fieldPos = {};
+                d.players.filter(dp => dp.estado === 'T').forEach(dp => { const p = idMap.get(dp.id), s = d.slots[dp.slot]; if (p && s) this.state.fieldPos[p.id] = { x: s.x, y: s.y }; });
+                this.state.selectedPlayerIds = new Set();
+                this.state.matchResetted = true;
+                // historial de convocatorias publicadas
+                const stamp = new Date();
+                const at = `${localDate()} ${String(stamp.getHours()).padStart(2, '0')}:${String(stamp.getMinutes()).padStart(2, '0')}`;
+                const slug = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+                const id = [slug(d.meta.categoria), 'j' + slug(d.meta.jornada), slug(d.meta.rival)].filter(Boolean).join('-');
+                this.cv = this.cv || { d, pubs: [], undo: [], sel: null, selSlot: null, imp: null };
+                this.cv.pubs = [{ id, at, raw: d }].concat((this.cv.pubs || []).filter(x => x.id !== id)).slice(0, 30);
+                this.cv.d = d;
+                this.cvSave();
+                this.saveToStorage();
+                try { window.dispatchEvent(new CustomEvent('sb360:convocatoria-publicada', { detail: { id, partido: d.meta } })); } catch (e) { /* se ignora */ }
+                this.cvClose();
+                this.switchTab('setup');
+                this.render();
+                this.showToast(`Convocatoria publicada: J${d.meta.jornada} vs ${d.meta.rival}. Plantilla y datos del partido actualizados`);
+                return true;
+            }
+
+            // ----- código SB360 (compatible con el módulo web de convocatoria) -----
+            cvPack(d) {
+                const m = d.meta, ci = d.players.findIndex(p => p.id === d.capitan);
+                return { v: 1, m: [/^Equipo (Local|Visitante)$/.test(this.cvOwn()) ? '' : this.cvOwn(), m.categoria, m.modalidad, m.jornada, m.rival, m.fecha, m.hora, m.condicion, m.campo, null], f: d.formacion, s: d.slots.map(s => [s.x, s.y]), c: ci, p: d.players.map(p => [p.id, p.nombre, p.dorsal, p.pos, p.estado, p.slot === null ? -1 : p.slot]) };
+            }
+
+            cvUnpack(o) {
+                if (!o || o.v !== 1 || !Array.isArray(o.p) || !Array.isArray(o.m)) throw new Error('El código no es una convocatoria válida.');
+                const [equipo, categoria, modalidad, jornada, rival, fecha, hora, condicion, campo] = o.m;
+                const players = o.p.slice(0, 60).map(a => Array.isArray(a) ? { id: a[0], nombre: a[1], dorsal: a[2], pos: a[3], estado: a[4], slot: (a[5] >= 0 ? a[5] : null) } : null).filter(Boolean);
+                const slots = (Array.isArray(o.s) ? o.s : []).map(xy => Array.isArray(xy) ? { x: xy[0], y: xy[1] } : null);
+                const ci = Number.isInteger(o.c) ? o.c : -1;
+                return this.cvSan({ meta: { equipo, categoria, modalidad: modalidad === 'F8' ? 'F8' : 'F11', jornada, rival, fecha, hora, condicion, campo }, formacion: o.f, slots, players, capitan: players[ci] ? players[ci].id : null });
+            }
+
+            cvB64(u) { let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '.').replace(/=+$/, ''); }
+            cvUnB64(t) { t = t.replace(/-/g, '+').replace(/\./g, '/'); while (t.length % 4) t += '='; const s = atob(t), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
+
+            async cvEncode(o) {
+                let u = new TextEncoder().encode(JSON.stringify(o)), v = '0';
+                if (typeof CompressionStream !== 'undefined') {
+                    try { u = new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()); v = '1'; }
+                    catch (e) { u = new TextEncoder().encode(JSON.stringify(o)); v = '0'; }
+                }
+                return 'SB360.' + v + '.' + this.cvB64(u);
+            }
+
+            async cvDecode(text) {
+                const m = String(text).match(/SB360\.([01])\.([A-Za-z0-9.\-]+)/);
+                if (!m) throw new Error('No encuentro ningún código SB360 en el texto pegado.');
+                // El código puede acabar en "." válido (equivale a "/" en base64). Se prueba entero y, si falla, sin los puntos finales.
+                const tries = [m[2]];
+                if (/\.$/.test(m[2])) tries.push(m[2].replace(/\.+$/, ''));
+                let lastErr = null;
+                for (const body of tries) {
+                    try {
+                        let u = this.cvUnB64(body);
+                        if (m[1] === '1') {
+                            if (typeof DecompressionStream === 'undefined') throw new Error('Este navegador no puede leer códigos comprimidos.');
+                            u = new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+                        }
+                        if (u.length > 200000) throw new Error('El código es demasiado grande.');
+                        return this.cvUnpack(JSON.parse(new TextDecoder().decode(u)));
+                    } catch (e) { lastErr = e; }
+                }
+                throw new Error(lastErr && /grande|navegador|válida/.test(lastErr.message) ? lastErr.message : 'El código está incompleto o dañado.');
+            }
+
+            cvMessage(d, code) {
+                const m = d.meta, MODN = { F11: 'Fútbol 11', F8: 'Fútbol 8' };
+                const T = d.players.filter(p => p.estado === 'T').sort((a, b) => a.slot - b.slot);
+                const byD = (a, b) => (parseInt(a.dorsal, 10) || 999) - (parseInt(b.dorsal, 10) || 999);
+                const B = d.players.filter(p => p.estado === 'B').sort(byD), N = d.players.filter(p => p.estado === 'N').sort(byD);
+                const own = this.cvOwn() || 'Nosotros';
+                const local = m.condicion === 'Visitante' ? `${m.rival || 'Rival'} - ${own}` : `${own} - ${m.rival || 'Rival'}`;
+                const fechaTxt = f => { if (!f) return ''; const [y, mo, da] = f.split('-').map(Number); return ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'][new Date(y, mo - 1, da).getDay()] + ' ' + String(da).padStart(2, '0') + '/' + String(mo).padStart(2, '0'); };
+                const ln = p => `${p.dorsal || '–'} ${p.nombre} (${p.pos})${d.capitan === p.id ? ' (C)' : ''}`;
+                return [`*CONVOCATORIA · JORNADA ${m.jornada || '?'}*`, `${local} (${m.condicion})`, [m.categoria, MODN[m.modalidad], fechaTxt(m.fecha), m.hora, m.campo].filter(Boolean).join(' · '), 'Sistema ' + d.formacion, '',
+                    `*TITULARES (${T.length})*`, ...T.map(ln), '', `*BANQUILLO (${B.length})*`, ...(B.length ? B.map(ln) : ['—']), '', `*NO CONVOCADOS (${N.length})*`, ...(N.length ? N.map(ln) : ['—']), '',
+                    'Para cargarla en StatBench360: Convocatoria > Importar y pega este mensaje.', code].join('\n');
+            }
+
+            cvQueueShare() {
+                clearTimeout(this._cvShareT);
+                this._cvShareT = setTimeout(async () => {
+                    if (!document.getElementById('cv-root')) return;
+                    try { this._cvMsg = this.cvMessage(this.cv.d, await this.cvEncode(this.cvPack(this.cv.d))); } catch (e) { this._cvMsg = ''; }
+                }, 150);
+            }
+
+            async cvGetMsg() {
+                if (!this._cvMsg) this._cvMsg = this.cvMessage(this.cv.d, await this.cvEncode(this.cvPack(this.cv.d)));
+                return this._cvMsg;
+            }
+
+            async cvShare() {
+                const text = await this.cvGetMsg();
+                if (navigator.share) { try { await navigator.share({ text }); return; } catch (err) { if (err && err.name === 'AbortError') return; } }
+                const w = window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+                if (!w) this.cvCopy();
+            }
+
+            async cvCopy() {
+                const text = await this.cvGetMsg();
+                try { await navigator.clipboard.writeText(text); this.showToast('Mensaje copiado'); }
+                catch (e) {
+                    const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+                    try { document.execCommand('copy'); this.showToast('Mensaje copiado'); } catch (e2) { this.showToast('No se pudo copiar'); }
+                    ta.remove();
+                }
+            }
+
+            async cvImportRead() {
+                const prev = document.getElementById('cv-imp-prev'), e1 = document.getElementById('cv-imp-edit'), e2 = document.getElementById('cv-imp-pub');
+                this.cv.imp = null; e1.disabled = e2.disabled = true;
+                try {
+                    const st = await this.cvDecode(document.getElementById('cv-imp').value);
+                    this.cv.imp = st;
+                    const m = st.meta, MODN = { F11: 'Fútbol 11', F8: 'Fútbol 8' };
+                    prev.textContent = `Jornada ${m.jornada} vs ${m.rival} · ${m.categoria} · ${MODN[m.modalidad]} · ${st.formacion} · ${st.players.filter(p => p.estado === 'T').length} titulares, ${st.players.filter(p => p.estado === 'B').length} en banquillo.`;
+                    e1.disabled = e2.disabled = false;
+                } catch (err) { prev.textContent = err.message; }
+            }
+
+            openConvocatoria() { this.cvOpen(); }
 
             // ============================ INFORME DE TEMPORADA (PDF) ============================
             buildSeasonPDF(list) {
@@ -3118,6 +3805,10 @@
                         ` : '<div class="bg-slate-900 border border-slate-800 rounded-2xl p-2 text-center text-[10px] text-slate-400 flex items-center justify-center">Partido en curso</div>'}
                     </div>
 
+                    <button onclick="app.openConvocatoria()" class="w-full bg-lasalle-yellow hover:bg-lasalle-yellowhover text-lasalle-darkblue font-black p-3 rounded-2xl text-xs flex items-center justify-center gap-2 shadow">
+                        <i class="fa-solid fa-clipboard-list text-base"></i> Convocatoria · pizarra · enviar · importar
+                    </button>
+
                     <button onclick="app.openHistory()" class="w-full bg-slate-900 hover:bg-slate-800 text-lasalle-yellow border border-lasalle-yellow/30 font-black p-3 rounded-2xl text-xs flex items-center justify-center gap-2 shadow">
                         <i class="fa-solid fa-clock-rotate-left text-base"></i> Histórico de partidos (${this.loadHistory().length})
                     </button>
@@ -3142,6 +3833,10 @@
                                 <label class="text-[11px] text-slate-300 font-bold">Equipo Visitante</label>
                                 <input type="text" id="set-away" maxlength="40" value="${esc(this.state.match.awayTeam)}" placeholder="Equipo Visitante" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs text-white" oninput="app.updateMatchMeta()">
                             </div>
+                        </div>
+                        <div>
+                            <label class="text-[11px] text-slate-300 font-bold">Categoría</label>
+                            <input type="text" id="set-category" maxlength="40" value="${esc(this.state.match.category || '')}" placeholder="Ej. Infantil A" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs text-white mt-1" oninput="app.updateMatchMeta()">
                         </div>
                         <div>
                             <label class="text-[11px] text-slate-300 font-bold">Liga / Competición</label>
@@ -3759,6 +4454,15 @@
                         'Nada de lo que pegues o subas sale de tu dispositivo.'
                     ])),
 
+                    section('fa-clipboard-list', 'Convocatoria (pizarra, enviar e importar)', bullets([
+                        '<b>Abrir:</b> en Inicio, botón <b>Convocatoria</b>. Indica <b>categoría, jornada, rival, Fútbol 11 o Fútbol 8, local/visitante, fecha</b> y el sistema de juego.',
+                        '<b>Pizarra:</b> toca un jugador y después una posición del campo, o arrástralo. Para cambiar a alguien de sitio, arrástralo a una zona libre. Desde la barra inferior pones su <b>dorsal</b>, posición, capitán, y lo pasas a <b>Titular, Banquillo o No convocado</b>.',
+                        '<b>Validación:</b> avisa si faltan titulares, portero, dorsales o hay dorsales repetidos, o si falta la categoría, la jornada o el rival.',
+                        '<b>Publicar en este dispositivo:</b> actualiza la plantilla, los dorsales, la alineación y los datos del partido en Inicio. Solo se puede con el partido sin empezar (pulsa antes "Resetear / Nuevo" si hay uno terminado).',
+                        '<b>Enviar por WhatsApp:</b> manda la convocatoria legible con un código SB360. <b>Importar:</b> en otro dispositivo, pega el mensaje completo en "Importar una convocatoria" y elige "Importar y publicar" (o "Editar" para retocarla antes).',
+                        '<b>Convocatorias publicadas:</b> quedan guardadas en el dispositivo. Puedes <b>abrirlas</b>, <b>publicarlas otra vez</b> o <b>copiarlas para un partido nuevo</b> (mismos jugadores y alineación, rival vacío, jornada +1): la anterior no se modifica.'
+                    ])),
+
                     section('fa-bolt', '8. Novedades: registro rápido y herramientas del banquillo', bullets([
                         '<b>Registro rápido:</b> en Directo, pulsa <b>Gol nuestro</b>, <b>Gol rival</b> o <b>Tarjeta</b>. Se guarda con el minuto actual y aparece un aviso para <b>añadir asistencia / editar</b> o <b>Deshacer</b>.',
                         '<b>Toca a un jugador</b> (en Directo o en la Vista de campo) para abrir su menú: gol, amarilla, roja, cambiarlo o marcar que dio una asistencia. Tocar a un suplente lo mete en un cambio.',
@@ -4117,7 +4821,7 @@
                 return {
                     id: m.matchId,
                     savedAt: Date.now(),
-                    match: { homeTeam: m.homeTeam, awayTeam: m.awayTeam, isHome: m.isHome, date: m.date, matchday: m.matchday, competition: m.competition, halfDuration: m.halfDuration, format: m.format, quarterDuration: m.quarterDuration, teamId: this.state.teamId },
+                    match: { homeTeam: m.homeTeam, awayTeam: m.awayTeam, isHome: m.isHome, date: m.date, matchday: m.matchday, competition: m.competition, category: m.category || '', halfDuration: m.halfDuration, format: m.format, quarterDuration: m.quarterDuration, teamId: this.state.teamId },
                     fouls: m.format === 'f8' ? this.foulsSummary() : [],
                     homeGoals: this.homeScore(),
                     awayGoals: this.awayScore(),
@@ -4780,6 +5484,8 @@
                 if (home !== null) m.homeTeam = cleanText(home, 40);
                 if (away !== null) m.awayTeam = cleanText(away, 40);
                 if (comp !== null) m.competition = cleanText(comp, 60);
+                const cat = val('set-category');
+                if (cat !== null) m.category = cleanText(cat, 40);
                 if (day !== null) m.matchday = cleanText(day, 10);
                 if (date !== null && /^\d{4}-\d{2}-\d{2}$/.test(date)) m.date = date;
                 if (dur !== null) {
@@ -4869,6 +5575,7 @@
                 m.homeTeam = cleanText(val('set-home'), 40) || 'Equipo Local';
                 m.awayTeam = cleanText(val('set-away'), 40) || 'Equipo Visitante';
                 m.competition = cleanText(val('set-competition'), 60) || 'Liga Oficial';
+                if (val('set-category') !== null) m.category = cleanText(val('set-category'), 40);
                 m.matchday = cleanText(val('set-matchday'), 10) || '1';
                 m.date = /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : localDate();
                 if (this.isF8()) {
@@ -6126,7 +6833,7 @@
             }
         }
 
-        console.info('StatBench360 - versión generada: 2026-11-22 09:05 (Europe/Madrid)');
+        console.info('StatBench360 - versión generada: 2026-12-03 10:05 (Europe/Madrid)');
         const app = new FutStatApp();
         app.initOffline();
     </script>
