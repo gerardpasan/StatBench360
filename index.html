@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- StatBench360 | Versión generada: 2026-12-03 22:12 (Europe/Madrid) -->
+<!-- StatBench360 | Versión generada: 2026-12-04 00:20 (Europe/Madrid) -->
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="generator-version" content="2026-12-03 22:12 (Europe/Madrid)">
+    <meta name="generator-version" content="2026-12-04 00:20 (Europe/Madrid)">
     <title>StatBench360</title>
     <link rel="manifest" href="manifest.webmanifest">
     <meta name="theme-color" content="#002B66">
@@ -76,6 +76,14 @@
         .cv-chip i{font-style:normal;font-size:10px;color:#94a3b8}
         .cv-chip.sel{border-color:#dc2626;box-shadow:0 0 0 2px #dc2626}
         .cv-chip.cap span::after{content:' (C)';color:#f87171;font-weight:800}
+@media (max-width: 380px){ header img{display:none} .hdr-btn{padding-left:.375rem;padding-right:.375rem;min-width:2.5rem} }
+@media (max-width: 768px){
+  #cv-root .text-\[9px\],#cv-root .text-\[10px\],#cv-root .text-\[11px\]{font-size:12px !important;line-height:1.3 !important}
+  #cv-root button:not([data-pid]):not([data-slot]):not(.cv-seg){min-height:44px}
+
+  .text-\[8px\],.text-\[9px\],.text-\[10px\],.text-\[11px\]{font-size:12px !important;line-height:1.3 !important}
+  #main-content button,#main-content select,#modal-container button,#modal-container select{min-height:44px}
+}
 </style>
 </head>
 <body style="height:100vh;height:100dvh;overflow:hidden" class="bg-lasalle-navy text-slate-100 flex flex-col selection:bg-lasalle-yellow selection:text-lasalle-darkblue">
@@ -92,19 +100,19 @@
                         StatBench<span class="text-lasalle-yellow">360</span>
                         <span id="net-badge" class="hidden ml-1.5 text-[9px] font-black bg-amber-500 text-slate-950 px-1.5 py-0.5 rounded">SIN CONEXIÓN</span>
                     </h1>
-                    <span id="header-match-subtitle" class="block truncate text-xs text-slate-300 font-medium">Seguimiento & Estadisticas</span>
+                    <span id="header-match-subtitle" class="block truncate text-xs text-slate-300 font-medium">Estadísticas de tu partido</span>
                 </div>
             </div>
             <div id="header-actions" class="flex items-center space-x-1.5 shrink-0">
                 <button id="btn-download-app" onclick="app.openOfflineModal()" aria-label="Descarga App" title="Descarga App" class="h-9 w-9 rounded-xl bg-lasalle-yellow text-lasalle-darkblue text-base font-black transition-all flex items-center justify-center shadow"><i class="fa-solid fa-download"></i></button>
-                <button onclick="app.openManualModal()" aria-label="¿Cómo se usa?" title="¿Cómo se usa?" class="w-9 h-9 rounded-xl bg-lasalle-darkblue hover:bg-slate-800 text-lasalle-yellow text-base font-bold transition-all border border-lasalle-yellow/30 flex items-center justify-center shadow">
-                    <i class="fa-solid fa-circle-question"></i>
+                <button onclick="app.openManualModal()" aria-label="Ayuda" title="Ayuda" class="hdr-btn flex flex-col items-center justify-center rounded-xl px-2 min-w-[3rem] h-12 bg-lasalle-darkblue hover:bg-slate-800 text-lasalle-yellow transition-all border border-lasalle-yellow/30">
+                    <i class="fa-solid fa-circle-question text-base leading-none"></i><span class="text-[11px] font-bold leading-none mt-1">Ayuda</span>
                 </button>
-                <button onclick="app.openConvocatoria()" aria-label="Convocatoria" title="Convocatoria" class="h-9 min-w-[2.25rem] px-2 rounded-xl bg-lasalle-yellow hover:bg-lasalle-yellowhover text-lasalle-darkblue text-xs font-black transition-all border border-lasalle-yellow flex items-center justify-center gap-1 shadow">
-                    <i class="fa-solid fa-clipboard-list"></i><span class="hidden min-[420px]:inline">Convocatoria</span>
+                <button onclick="app.openConvocatoria()" aria-label="Convocatoria" title="Convocatoria" class="hdr-btn flex flex-col items-center justify-center rounded-xl px-2 min-w-[3rem] h-12 bg-lasalle-yellow hover:bg-lasalle-yellowhover text-lasalle-darkblue transition-all border border-lasalle-yellow/30">
+                    <i class="fa-solid fa-clipboard-list text-base leading-none"></i><span class="text-[11px] font-bold leading-none mt-1">Convocatoria</span>
                 </button>
-                <button onclick="app.goHomeTab()" aria-label="Inicio" title="Inicio" class="h-9 min-w-[2.25rem] px-2 rounded-xl bg-lasalle-darkblue hover:bg-slate-800 text-lasalle-yellow text-xs font-bold transition-all border border-lasalle-yellow/30 flex items-center justify-center gap-1 shadow">
-                    <i class="fa-solid fa-house"></i><span class="hidden min-[420px]:inline">Inicio</span>
+                <button onclick="app.goHomeTab()" aria-label="Inicio" title="Inicio" class="hdr-btn flex flex-col items-center justify-center rounded-xl px-2 min-w-[3rem] h-12 bg-lasalle-darkblue hover:bg-slate-800 text-lasalle-yellow transition-all border border-lasalle-yellow/30">
+                    <i class="fa-solid fa-house text-base leading-none"></i><span class="text-[11px] font-bold leading-none mt-1">Inicio</span>
                 </button>
             </div>
         </header>
@@ -115,14 +123,21 @@
         </main>
 
         <!-- Bottom Navigation Bar -->
+        <nav id="bottom-nav-pre" class="hidden fixed bottom-6 left-0 right-0 max-w-md mx-auto bg-lasalle-blue/95 backdrop-blur-lg border-t border-lasalle-yellow/20 px-2 py-2 flex justify-around items-center z-40 shadow-2xl">
+            <button onclick="app.goHomeTab()" id="pre-setup" class="flex flex-col items-center py-1 px-2 rounded-xl min-w-[64px] min-h-[44px]"><i class="fa-solid fa-futbol text-lg"></i><span class="text-xs font-semibold mt-1">Partido</span></button>
+            <button onclick="app.openConvocatoria()" class="flex flex-col items-center text-slate-300 py-1 px-2 rounded-xl min-w-[64px] min-h-[44px]"><i class="fa-solid fa-clipboard-list text-lg"></i><span class="text-xs font-semibold mt-1">Convocatoria</span></button>
+            <button onclick="app.openHistory()" id="pre-history" class="flex flex-col items-center py-1 px-2 rounded-xl min-w-[64px] min-h-[44px]"><i class="fa-solid fa-clock-rotate-left text-lg"></i><span class="text-xs font-semibold mt-1">Guardados</span></button>
+            <button onclick="app.openToolsModal()" class="flex flex-col items-center text-slate-300 py-1 px-2 rounded-xl min-w-[64px] min-h-[44px]"><i class="fa-solid fa-gear text-lg"></i><span class="text-xs font-semibold mt-1">Ajustes</span></button>
+        </nav>
+
         <nav id="bottom-nav" class="hidden fixed bottom-6 left-0 right-0 max-w-md mx-auto bg-lasalle-blue/95 backdrop-blur-lg border-t border-lasalle-yellow/20 px-4 py-2 flex justify-around items-center z-40 shadow-2xl">
             <button onclick="app.switchTab('dashboard')" id="nav-dashboard" class="flex flex-col items-center text-lasalle-yellow py-1 px-3 rounded-xl transition-all">
                 <i class="fa-solid fa-gauge-high text-lg"></i>
-                <span class="text-[10px] font-semibold mt-1">Directo</span>
+                <span class="text-[10px] font-semibold mt-1">Partido</span>
             </button>
             <button onclick="app.switchTab('lineup')" id="nav-lineup" class="flex flex-col items-center text-slate-300 hover:text-white py-1 px-3 rounded-xl transition-all">
                 <i class="fa-solid fa-users text-lg"></i>
-                <span class="text-[10px] font-semibold mt-1">Plantilla</span>
+                <span class="text-[10px] font-semibold mt-1">Jugadores</span>
             </button>
             <button onclick="app.switchTab('timeline')" id="nav-timeline" class="flex flex-col items-center text-slate-300 hover:text-white py-1 px-3 rounded-xl transition-all">
                 <i class="fa-solid fa-timeline text-lg"></i>
@@ -130,13 +145,13 @@
             </button>
             <button onclick="app.switchTab('stats')" id="nav-stats" class="flex flex-col items-center text-slate-300 hover:text-white py-1 px-3 rounded-xl transition-all">
                 <i class="fa-solid fa-tv text-lg"></i>
-                <span class="text-[10px] font-semibold mt-1">Acta / PDF</span>
+                <span class="text-[10px] font-semibold mt-1">Resumen</span>
             </button>
         </nav>
 
         <!-- Fixed Footer Signature -->
         <footer class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-lasalle-navy border-t border-slate-800 py-1.5 text-center text-[10px] text-slate-400 font-bold z-50 tracking-wider shadow-inner">
-            Generated by GpM1978 <span class="text-[8px] font-semibold text-slate-500 normal-case tracking-normal">(v25)</span>
+            Generated by GpM1978 <span class="text-[8px] font-semibold text-slate-500 normal-case tracking-normal">(v32)</span>
         </footer>
 
         <!-- Modals Container -->
@@ -377,7 +392,7 @@
         const LOGO_IMG = mkImg(LOGO_DATA);
         const SHIELD_IMG = mkImg(SHIELD_DATA);
         const SECTIONS_KEY = 'statbench360_sections_v1';
-        const SECTIONS_DEFAULT_OPEN = ['datos del partido'];
+        const SECTIONS_DEFAULT_OPEN = ['1 · datos del partido'];
         const TOUR_STEPS = [
             { icon: 'fa-shield-halved', logo: true, title: 'Bienvenido a StatBench360', text: 'Es la libreta digital del entrenador: marcador, goles, asistencias, tarjetas, cambios y minutos de cada jugador en tiempo real. Este recorrido dura un minuto.' },
             { icon: 'fa-users', title: '1. Prepara la plantilla', text: 'En Inicio añade tus jugadores: pega una lista (basta con los nombres), sube un archivo .txt/.csv, o créalos a mano. Después completa dorsal y posición con el lápiz y elige titulares y suplentes.' },
@@ -387,10 +402,10 @@
             { icon: 'fa-right-left', title: '5. Cambios y ventanas', text: 'Puedes hacer varios cambios en una sola ventana, o cambios que no cuentan ventana. Con "Planificar" anotas uno o varios cambios futuros: la app solo te lo recuerda al llegar el minuto y tú lo ejecutas cuando quieras.' },
             { icon: 'fa-mug-hot', title: '6. Descanso y final', text: '"Ir al Descanso" cuenta el tiempo de descanso y reanuda la 2ª parte. Al finalizar, el partido se guarda solo en el histórico.' },
             { icon: 'fa-timeline', title: '7. Cronología editable', text: 'Todos los sucesos aparecen en la Cronología. Puedes editar o borrar cualquiera (no solo el último) y el marcador y las estadísticas se recalculan solos.' },
-            { icon: 'fa-file-pdf', title: '8. Acta y compartir', text: 'En Acta / PDF tienes las estadísticas completas, el PDF y el CSV. El botón Compartir resumen envía un PDF visual. En Temporada tienes además el Informe de temporada en PDF.' },
+            { icon: 'fa-file-pdf', title: '8. Acta y compartir', text: 'En Resumen tienes las estadísticas completas, el PDF y el CSV. El botón Enviar resumen en PDF envía un PDF visual. En Temporada tienes además el Informe de temporada en PDF.' },
             { icon: 'fa-clock-rotate-left', title: '9. Histórico y temporada', text: 'En Histórico ves todos los partidos y, en Temporada, los acumulados por jugador (minutos, goles, asistencias, tarjetas). Cada jugador tiene un ID fijo, aunque cambie de dorsal.' },
-            { icon: 'fa-lock', title: '10. Tus datos', text: 'Todo se guarda en este dispositivo, sin enviarse a ningún servidor. Haz copias completas de vez en cuando (Inicio → Configuraciones y copias → Copia completa) y, si quieres, protege la app con un PIN.' },
-            { icon: 'fa-circle-question', title: '¡Listo!', text: 'Puedes repetir este recorrido cuando quieras desde Inicio → Configuraciones y copias → "Recorrido guiado". El botón "¿Cómo se usa?" tiene el manual completo.' }
+            { icon: 'fa-lock', title: '10. Tus datos', text: 'Todo se guarda en este dispositivo, sin enviarse a ningún servidor. Haz copias completas de vez en cuando (Inicio → Ajustes y copias → Guardar copia) y, si quieres, protege la app con un PIN.' },
+            { icon: 'fa-circle-question', title: '¡Listo!', text: 'Puedes repetir este recorrido cuando quieras desde Inicio → Ajustes y copias → "Ver el recorrido". El botón "¿Cómo se usa?" tiene el manual completo.' }
         ];
         const BACKUP_KEY = 'statbench360_backups_v1';
 
@@ -642,33 +657,12 @@
                     } catch (e) { console.error('Datos guardados no válidos, se usan los de ejemplo.', e); }
                 }
                 this.state.selectedPlayerIds = new Set();
+                this.cal = this.calLoad();
                 this.loadDefaultData();
             }
 
             loadDefaultData() {
-                const defaultNames = Array.from({length: 22}, (_, i) => ({
-                    name: `Jugador ${i + 1}`,
-                    pos: i === 0 ? 'POR' : (i < 5 ? 'DEF' : (i < 12 ? 'MED' : 'DEL')),
-                    num: i + 1
-                }));
-
-                this.state.squad = defaultNames.map((p, i) => ({
-                    id: 'p_' + i,
-                    pid: newId('pl'),
-                    name: p.name,
-                    number: p.num,
-                    position: p.pos,
-                    status: i < 11 ? 'starter' : (i < 18 ? 'bench' : 'unconvoked'),
-                    inMinute: i < 11 ? 0 : null,
-                    outMinute: null,
-                    goals: 0, 
-                    goalMinutes: [], 
-                    goalTypes: [],
-                    assists: 0, 
-                    yellowCards: 0, 
-                    redCard: false, 
-                    captain: i === 0
-                }));
+                this.state.squad = [];
                 this.state.match.homeTeam = 'Equipo Local';
                 this.state.match.awayTeam = 'Equipo Visitante';
                 this.state.match.matchday = '1';
@@ -993,6 +987,25 @@
                     if (ring) { this.alarmSound(); this.vibrate([300, 120, 300]); } else this.chime();
                     this.speak(messages.join('. '));
                 }
+            }
+
+            showWindowsHelp() {
+                document.getElementById('modal-container').innerHTML = `
+                    <div class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+                        <div class="bg-slate-900 border border-slate-800 w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-3">
+                            <h3 class="font-bold text-base text-white">¿Qué son las ventanas de cambio?</h3>
+                            <p class="text-sm text-slate-300">Cada equipo puede parar el juego para hacer cambios un máximo de <b>3 veces</b> (ventanas). En cada ventana puedes cambiar a varios jugadores a la vez y cuenta como una sola.</p>
+                            <p class="text-sm text-slate-300">Un cambio en el <b>descanso</b>, o uno que desmarques como "Es un cambio normal", no gasta ventana.</p>
+                            <button onclick="app.closeModal()" class="w-full bg-lasalle-yellow text-lasalle-darkblue font-black py-3 rounded-2xl text-sm min-h-[48px]">Entendido</button>
+                        </div>
+                    </div>`;
+            }
+
+            loadExampleSquad() {
+                const nm = ['Portero', 'Defensa 1', 'Defensa 2', 'Defensa 3', 'Defensa 4', 'Medio 1', 'Medio 2', 'Medio 3', 'Delantero 1', 'Delantero 2', 'Delantero 3', 'Suplente 1', 'Suplente 2', 'Suplente 3', 'Suplente 4'];
+                this.state.squad = nm.map((n, i) => ({ id: 'p_' + i, pid: newId('pl'), name: n, number: i + 1, position: i === 0 ? 'POR' : (i < 5 ? 'DEF' : (i < 8 ? 'MED' : 'DEL')), status: i < 11 ? 'starter' : 'bench', inMinute: i < 11 ? 0 : null, outMinute: null, goals: 0, goalMinutes: [], goalTypes: [], assists: 0, yellowCards: 0, redCard: false, captain: i === 0 }));
+                this.render();
+                this.showToast('Ejemplo cargado: edítalo desde "Hacer la convocatoria"');
             }
 
             goHomeTab() {
@@ -1424,7 +1437,7 @@
                     case 'sub_away':
                         fields = `<p class="text-[11px] text-slate-400">Para cambiar los jugadores del cambio, bórralo y regístralo de nuevo.</p>
                             ${this.isF8() ? '' : `<label class="flex items-start gap-2 text-xs text-slate-300 bg-slate-950 border border-slate-800 rounded-xl p-2.5">
-                                <input type="checkbox" id="ee-counts" class="mt-0.5" ${d.counts ? 'checked' : ''}><span>Cuenta como ventana de cambios</span></label>`}`;
+                                <input type="checkbox" id="ee-counts" class="mt-0.5" ${d.counts ? 'checked' : ''}><span>Es un cambio normal (gasta una ventana)</span></label>`}`;
                         break;
                     case 'note':
                         fields = `<div><label class="text-xs text-slate-400">Comentario</label><textarea id="ee-text" maxlength="300" class="${cls} h-24 resize-none">${esc(d.text)}</textarea></div>`;
@@ -1568,12 +1581,57 @@
                     </div>`;
             }
 
+            // Cambio en 2 toques: quién sale -> quién entra
+            openQuickSub(pre) {
+                pre = pre || {};
+                if (!this.isLive()) { this.showToast('El partido no está en juego'); return; }
+                if (this.isF8()) { this.openModal('sub_home', pre); return; }
+                const starters = this.state.squad.filter(p => p.status === 'starter').sort((a, b) => a.number - b.number);
+                const bench = this.state.squad.filter(p => p.status === 'bench').sort((a, b) => a.number - b.number);
+                if (!starters.length || !bench.length) { this.showToast(!bench.length ? 'No hay jugadores en el banquillo' : 'No hay titulares en el campo'); return; }
+                this._qs = { out: pre.out || null, in: pre.in || null };
+                const q = this._qs;
+                const out = q.out ? starters.find(p => p.id === q.out) : null;
+                const inn = q.in ? bench.find(p => p.id === q.in) : null;
+                if (out && inn) { this.quickSubGo(); return; }
+                const list = (arr, fn) => `<div class="grid grid-cols-3 gap-2">${arr.map(p => `
+                    <button onclick="${fn}('${p.id}')" class="bg-slate-950 border border-slate-700 active:bg-lasalle-yellow active:text-lasalle-darkblue rounded-2xl py-3 px-1 text-center min-h-[64px]">
+                        <div class="text-lg font-black text-lasalle-yellow leading-none">${esc(p.number)}</div>
+                        <div class="text-xs text-slate-300 truncate mt-1">${esc(p.name)}</div>
+                    </button>`).join('')}</div>`;
+                const step = out ? 2 : 1;
+                document.getElementById('modal-container').innerHTML = `
+                    <div class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+                        <div class="bg-slate-900 border border-slate-800 w-full max-w-sm max-h-[92vh] overflow-y-auto rounded-3xl p-5 shadow-2xl relative">
+                            <button onclick="app.closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white" aria-label="Cerrar"><i class="fa-solid fa-xmark text-lg"></i></button>
+                            <h3 class="font-bold text-base text-white mb-1 pr-6">🔁 ${step === 1 ? '¿Quién sale?' : '¿Quién entra?'}</h3>
+                            ${out ? `<p class="text-xs text-slate-300 mb-3">Sale: <b class="text-lasalle-yellow">#${esc(out.number)} ${esc(out.name)}</b> · <button onclick="app.openQuickSub()" class="underline text-lasalle-yellow">cambiar</button></p>` : '<p class="text-xs text-slate-400 mb-3">Toca al jugador que sale del campo.</p>'}
+                            ${step === 1 ? list(starters, 'app.quickSubOut') : list(bench, 'app.quickSubIn')}
+                            <button onclick="app.openModal('sub_home')" class="w-full mt-3 text-xs text-lasalle-yellow underline min-h-[44px]">Varios cambios a la vez / más detalle…</button>
+                        </div>
+                    </div>`;
+            }
+            quickSubOut(id) { this._qs = { out: id, in: null }; this.openQuickSub({ out: id }); }
+            quickSubIn(id) { const o = this._qs && this._qs.out; this._qs = { out: o, in: id }; this.quickSubGo(); }
+            quickSubGo() {
+                const q = this._qs; if (!q || !q.out || !q.in) return;
+                const po = this.state.squad.find(p => p.id === q.out), pi = this.state.squad.find(p => p.id === q.in);
+                if (!po || !pi || po.status !== 'starter' || pi.status !== 'bench') { this.closeModal(); return; }
+                const counts = !this.isBreak();
+                const ev = this.registerHomeSub([{ o: po.id, i: pi.id }], counts, this.curMin());
+                this._qs = null;
+                if (!ev) { this.closeModal(); return; }
+                this.closeModal();
+                this.render();
+                this.showActionToast(`🔁 Sale #${po.number} ${po.name} · entra #${pi.number} ${pi.name} (min ${ev.minute}')${counts ? '' : ' · sin gastar ventana'}`, ev.id);
+            }
+
             // Menú del jugador: se abre al tocarlo en Directo o en la vista de campo
             openPlayerMenu(id) {
                 const p = this.state.squad.find(x => x.id === id);
                 if (!p) return;
                 if (!this.isLive()) { this.showToast(this.state.match.status === 'finished' ? 'Partido finalizado: corrige desde Cronología' : 'El partido aún no ha empezado'); return; }
-                if (p.status === 'bench') { this.openModal('sub_home', { in: id }); return; }
+                if (p.status === 'bench') { this.openQuickSub({ in: id }); return; }
                 if (p.status !== 'starter') { this.showToast('Este jugador ya no está en el campo'); return; }
                 const btn = (cls, icon, label, fn) => `<button onclick="${fn}" class="${cls} rounded-2xl py-3 px-2 font-black text-xs flex flex-col items-center justify-center gap-1 min-h-[64px] active:scale-95"><span class="text-lg leading-none">${icon}</span>${label}</button>`;
                 document.getElementById('modal-container').innerHTML = `
@@ -1588,7 +1646,7 @@
                                 ${btn('bg-emerald-600 text-white', '⚽', 'Gol', `app.quickGoal('${p.id}')`)}
                                 ${btn('bg-amber-500 text-slate-950', p.yellowCards > 0 && !p.redCard ? '🟨🟨' : '🟨', p.yellowCards > 0 && !p.redCard ? 'Doble amarilla' : 'Amarilla', `app.quickCard('${p.id}', 'yellow')`)}
                                 ${btn('bg-rose-600 text-white', '🟥', 'Roja', `app.quickCard('${p.id}', 'red')`)}
-                                ${btn('bg-teal-600 text-white', '🔁', 'Cambiar', `app.openModal('sub_home', { out: '${p.id}' })`)}
+                                ${btn('bg-teal-600 text-white', '🔁', 'Cambiar', `app.openQuickSub({ out: '${p.id}' })`)}
                                 ${btn('bg-slate-800 text-white', '⚽+', 'Gol con detalle', `app.openModal('goal_home', { scorer: '${p.id}' })`)}
                                 ${btn('bg-slate-800 text-white', '🅰', 'Dio asistencia', `app.openModal('goal_home', { assist: '${p.id}' })`)}
                             </div>
@@ -1631,30 +1689,86 @@
             renderToolsCard() {
                 const pr = this.state.prefs;
                 const hasPin = this.hasPin();
-                const sel = (key, val) => `<select class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs text-white" onchange="app.setPref('${key}', this.value)">
-                    <option value="true" ${val ? 'selected' : ''}>Sí</option><option value="false" ${!val ? 'selected' : ''}>No</option></select>`;
                 const nBack = this.loadBackups().length;
+                const sel = (key, val) => `<select class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 text-sm text-white" onchange="app.setPref('${key}', this.value)">
+                    <option value="true" ${val ? 'selected' : ''}>Sí</option><option value="false" ${!val ? 'selected' : ''}>No</option></select>`;
+                const h = t => `<div class="text-xs font-black text-lasalle-yellow uppercase tracking-wider pt-2">${t}</div>`;
+                const b = (cls, fn, html) => `<button onclick="${fn}" class="w-full ${cls} font-bold py-2.5 rounded-xl text-sm min-h-[44px]">${html}</button>`;
+                const sl = 'bg-slate-800 text-lasalle-yellow';
                 return `
-                    <div class="bg-slate-900 border border-lasalle-yellow/30 rounded-2xl p-4 space-y-3">
-                        <h2 class="text-xs font-black text-lasalle-yellow uppercase tracking-wider flex items-center gap-1.5"><i class="fa-solid fa-mobile-screen"></i> Configuraciones y copias</h2>
+                    <div class="bg-slate-900 border border-lasalle-yellow/30 rounded-2xl p-4 space-y-2.5">
+                        <h2 class="text-sm font-black text-lasalle-yellow uppercase tracking-wider flex items-center gap-1.5"><i class="fa-solid fa-gear"></i> Ajustes y copias</h2>
+
+                        ${h('Durante el partido')}
                         <div class="grid grid-cols-2 gap-2">
-                            <div><label class="text-[11px] text-slate-300 font-bold">Pantalla encendida</label>${sel('wake', pr.wake)}</div>
-                            <div><label class="text-[11px] text-slate-300 font-bold">Vibración</label>${sel('vibrate', pr.vibrate)}</div>
-                            <div><label class="text-[11px] text-slate-300 font-bold">Sonido con pantalla apagada</label>${sel('bgAudio', pr.bgAudio)}</div>
+                            <div><label class="text-xs text-slate-300 font-bold">Mantener pantalla encendida</label>${sel('wake', pr.wake)}</div>
+                            <div><label class="text-xs text-slate-300 font-bold">Vibración</label>${sel('vibrate', pr.vibrate)}</div>
                         </div>
-                        <button onclick="app.testSound()" class="w-full bg-slate-800 text-lasalle-yellow font-bold py-2 rounded-xl text-xs"><i class="fa-solid fa-volume-high mr-1"></i> Probar sonido, alarma y voz</button>
-                        <p class="text-[10px] text-slate-500">"Sonido con pantalla apagada" mantiene un audio silencioso durante el partido para que las alarmas suenen aunque el dispositivo se bloquee. En iPad/iPhone sube el volumen y quita el modo silencio.</p>
-                        <p class="text-[10px] text-slate-500">La copia completa no se hace sola: pulsa "Copia completa" cuando quieras guardarla.</p>
-                        <div class="grid grid-cols-2 gap-2 pt-1">
-                            <button onclick="app.openPinModal()" class="bg-slate-800 text-lasalle-yellow font-bold py-2 rounded-xl text-xs"><i class="fa-solid fa-lock mr-1"></i> ${hasPin ? 'PIN activo · cambiar' : 'Poner PIN'}</button>
-                            ${hasPin ? `<button onclick="app.lockNow()" class="bg-slate-800 text-lasalle-yellow font-bold py-2 rounded-xl text-xs"><i class="fa-solid fa-key mr-1"></i> Bloquear ahora</button>` : `<button onclick="app.exportFullBackup()" class="bg-slate-800 text-lasalle-yellow font-bold py-2 rounded-xl text-xs"><i class="fa-solid fa-download mr-1"></i> Copia completa</button>`}
-                            ${hasPin ? `<button onclick="app.exportFullBackup()" class="bg-slate-800 text-lasalle-yellow font-bold py-2 rounded-xl text-xs"><i class="fa-solid fa-download mr-1"></i> Copia completa</button>` : '<span></span>'}
-                            <label class="bg-slate-800 text-lasalle-yellow font-bold py-2 rounded-xl text-xs text-center cursor-pointer"><i class="fa-solid fa-upload mr-1"></i> Restaurar copia
+                        ${b(sl, 'app.openAvisosModal()', '<i class="fa-solid fa-bell mr-1"></i> Avisos (voz, alarma y pantalla apagada)')}
+
+                        ${h('Temporada')}
+                        ${b(sl, "app.closeModal();app.openCalendarModal('setup')", '<i class="fa-solid fa-calendar-days mr-1"></i> Calendario de la temporada')}
+
+                        ${h('Seguridad')}
+                        <div class="grid grid-cols-2 gap-2">
+                            ${b(sl, 'app.openPinModal()', '<i class="fa-solid fa-lock mr-1"></i> ' + (hasPin ? 'PIN activo · cambiar' : 'Proteger con PIN'))}
+                            ${hasPin ? b(sl, 'app.lockNow()', '<i class="fa-solid fa-key mr-1"></i> Bloquear ahora') : '<span></span>'}
+                        </div>
+
+                        ${h('Copias de seguridad')}
+                        <div class="grid grid-cols-2 gap-2">
+                            ${b(sl, 'app.exportFullBackup()', '<i class="fa-solid fa-download mr-1"></i> Guardar copia')}
+                            <label class="${sl} font-bold py-2.5 rounded-xl text-sm text-center cursor-pointer min-h-[44px] flex items-center justify-center"><i class="fa-solid fa-upload mr-1"></i> Recuperar copia
                                 <input type="file" accept=".json,application/json" class="hidden" onchange="app.importFullBackup(event)"></label>
                         </div>
-                        <button onclick="app.openOnlineModal()" class="w-full bg-sky-700 text-white font-black py-2.5 rounded-xl text-xs">☁ Modo online${this.online ? ' · conectado' : ''} (equipo en la nube)</button>
-                        <button onclick="app.startTour()" class="w-full bg-slate-800 text-lasalle-yellow font-bold py-2 rounded-xl text-xs"><i class="fa-solid fa-route mr-1"></i> Recorrido guiado de la app</button>
-                        <div class="grid grid-cols-2 gap-2"><button onclick="app.openBackupsModal()" class="text-[11px] text-lasalle-yellow underline">Copias automáticas (${nBack})</button><button onclick="app.openDataInfo()" class="text-[11px] text-lasalle-yellow underline">¿Dónde se guardan mis datos?</button></div>
+                        <p class="text-xs text-slate-400">La copia no se hace sola: pulsa "Guardar copia" cuando quieras guardarla.</p>
+                        <button onclick="app.openBackupsModal()" class="text-xs text-lasalle-yellow underline min-h-[44px]">Copias automáticas (${nBack})</button>
+
+                        ${h('Equipo online')}
+                        ${b('bg-sky-700 text-white font-black', 'app.openOnlineModal()', '☁ Modo online' + (this.online ? ' · conectado' : '') + ' (equipo en la nube)')}
+
+                        ${h('Ayuda')}
+                        <div class="grid grid-cols-2 gap-2">
+                            ${b(sl, 'app.startTour()', '<i class="fa-solid fa-route mr-1"></i> Ver el recorrido')}
+                            ${b(sl, 'app.openDataInfo()', '<i class="fa-solid fa-circle-info mr-1"></i> ¿Dónde se guardan mis datos?')}
+                        </div>
+
+                        ${h('Borrar datos')}
+                        ${b('bg-rose-600/20 text-rose-300 border border-rose-500/40', "app.askDeleteData('history')", '<i class="fa-solid fa-trash mr-1"></i> Borrar todo el histórico')}
+                    </div>`;
+            }
+
+            openAvisosModal() {
+                const pr = this.state.prefs, au = this.state.audioAlerts;
+                const lbl = 'text-xs text-slate-300 font-bold', sc = 'w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 text-sm text-white';
+                document.getElementById('modal-container').innerHTML = `
+                    <div class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+                        <div class="w-full max-w-sm max-h-[92vh] overflow-y-auto rounded-3xl relative bg-slate-900 border border-lasalle-yellow/30 p-4 space-y-3">
+                            <button onclick="app.openToolsModal()" class="absolute top-3 right-3 text-slate-400 hover:text-white" aria-label="Volver"><i class="fa-solid fa-xmark text-lg"></i></button>
+                            <h2 class="text-sm font-black text-lasalle-yellow uppercase tracking-wider pr-6"><i class="fa-solid fa-bell mr-1"></i> Avisos</h2>
+                            <div>
+                                <label class="${lbl}">Avisos de tiempo por voz</label>
+                                <select id="audio-enabled" class="${sc}" onchange="app.updateAudioSettings()">
+                                    <option value="true" ${au.enabled ? 'selected' : ''}>Sí</option><option value="false" ${!au.enabled ? 'selected' : ''}>No</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="${lbl}">Cada cuánto avisar</label>
+                                <select id="audio-interval" class="${sc}" onchange="app.updateAudioSettings()">
+                                    ${[1, 2, 5, 10].map(n => `<option value="${n}" ${au.intervalMinutes == n ? 'selected' : ''}>Cada ${n} min</option>`).join('')}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="${lbl}">Avisos con pantalla apagada</label>
+                                <select class="${sc}" onchange="app.setPref('bgAudio', this.value)">
+                                    <option value="true" ${pr.bgAudio ? 'selected' : ''}>Sí</option><option value="false" ${!pr.bgAudio ? 'selected' : ''}>No</option>
+                                </select>
+                                <p class="text-xs text-slate-400 mt-1">Mantiene un audio silencioso durante el partido para que los avisos suenen aunque el dispositivo se bloquee. En iPad/iPhone sube el volumen y quita el modo silencio.</p>
+                            </div>
+                            <button onclick="app.testSound()" class="w-full bg-slate-800 text-lasalle-yellow font-bold py-2.5 rounded-xl text-sm min-h-[44px]"><i class="fa-solid fa-volume-high mr-1"></i> Probar sonido, alarma y voz</button>
+                            <p class="text-xs text-slate-400">La alarma puntual ("Avisarme en un minuto") se programa durante el partido, en la pantalla Partido → Más.</p>
+                            <button onclick="app.openToolsModal()" class="w-full text-sm text-lasalle-yellow underline min-h-[44px]">Volver a Ajustes</button>
+                        </div>
                     </div>`;
             }
 
@@ -1677,7 +1791,7 @@
                         <div class="bg-slate-900 border border-slate-800 w-full max-w-sm rounded-3xl p-5 shadow-2xl relative space-y-3">
                             <button onclick="app.closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white" aria-label="Cerrar"><i class="fa-solid fa-xmark text-lg"></i></button>
                             <h3 class="font-bold text-base text-white pr-6">Modalidad del partido</h3>
-                            ${this.state.match.status !== 'setup' ? '<p class="text-xs text-amber-300">Solo se puede cambiar antes de iniciar el partido (pulsa Resetear / Nuevo).</p>' : ''}
+                            ${this.state.match.status !== 'setup' ? '<p class="text-xs text-amber-300">Solo se puede cambiar antes de iniciar el partido (pulsa Nuevo partido).</p>' : ''}
                             ${opt('f11', 'Fútbol 11', '2 partes, 11 titulares, ventanas de cambio')}
                             ${opt('f8', 'Fútbol 8', '4 cuartos, 8 titulares, cambios en pausas, faltas por cuarto')}
                         </div>
@@ -1842,7 +1956,7 @@
                         <div class="bg-slate-900 border border-slate-800 w-full max-w-sm max-h-[90vh] overflow-y-auto rounded-3xl p-5 shadow-2xl relative space-y-3">
                             <button onclick="app.closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
                             <h3 class="font-bold text-base text-white pr-6">Copias automáticas</h3>
-                            <p class="text-[11px] text-slate-400">Se guardan en este mismo dispositivo y navegador: si borras los datos del navegador, desaparecen. Para tener una copia segura, usa "Copia completa".</p>
+                            <p class="text-[11px] text-slate-400">Se guardan en este mismo dispositivo y navegador: si borras los datos del navegador, desaparecen. Para tener una copia segura, usa "Guardar copia".</p>
                             ${list.length === 0 ? '<p class="text-xs text-slate-500">Todavía no hay copias.</p>' : list.map((b, i) => `
                                 <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between gap-2 text-xs">
                                     <div><div class="font-bold text-white">${esc(new Date(b.at).toLocaleString('es-ES'))}</div><div class="text-slate-400">${esc(b.reason)}</div></div>
@@ -1936,8 +2050,8 @@
                 return `
                     <div class="bg-slate-900 border border-slate-800 p-3 rounded-2xl space-y-2">
                         <div class="flex items-center justify-between">
-                            <div class="text-xs font-bold text-slate-300"><i class="fa-solid fa-calendar-check text-lasalle-yellow mr-1"></i> Cambios planificados</div>
-                            <button onclick="app.openPlanModal()" class="bg-lasalle-yellow text-lasalle-darkblue font-extrabold px-3 py-1.5 rounded-xl text-xs">+ Planificar</button>
+                            <div class="text-xs font-bold text-slate-300"><i class="fa-solid fa-calendar-check text-lasalle-yellow mr-1"></i> Cambios previstos</div>
+                            <button onclick="app.openPlanModal()" class="bg-lasalle-yellow text-lasalle-darkblue font-extrabold px-3 py-1.5 rounded-xl text-xs">+ Cambio previsto</button>
                         </div>
                         ${list.length === 0 ? '<p class="text-[11px] text-slate-500">Sin cambios planificados. Anota aquí los cambios que quieres hacer y ejecútalos cuando quieras. Si pones un minuto, solo te lo recordaré.</p>' : list.map(x => `
                             <div class="bg-slate-950 rounded-xl px-2.5 py-2 text-xs border ${x.status === 'due' ? 'border-amber-400' : 'border-slate-800'} space-y-1.5">
@@ -1967,7 +2081,7 @@
                             <div id="plan-rows" class="space-y-2"></div>
                             <button type="button" onclick="app.addPlanRow()" class="w-full bg-slate-800 text-teal-300 font-bold py-2 rounded-xl text-xs"><i class="fa-solid fa-plus mr-1"></i> Añadir otro cambio</button>
                             <div><label class="text-xs text-slate-400">Recordármelo en el minuto (déjalo vacío si no quieres aviso)</label><input type="number" id="plan-min" min="1" max="200" inputmode="numeric" value="${x ? (x.min || '') : Math.min(200, this.curMin() + 10)}" class="${cls}"></div>
-                            <label class="flex items-start gap-2 text-xs text-slate-300 bg-slate-950 border border-slate-800 rounded-xl p-2.5"><input type="checkbox" id="plan-counts" class="mt-0.5" ${!x || x.counts ? 'checked' : ''}><span>Cuenta como ventana de cambios</span></label>
+                            <label class="flex items-start gap-2 text-xs text-slate-300 bg-slate-950 border border-slate-800 rounded-xl p-2.5"><input type="checkbox" id="plan-counts" class="mt-0.5" ${!x || x.counts ? 'checked' : ''}><span>Es un cambio normal (gasta una ventana)</span></label>
                             <button onclick="app.submitPlan()" class="w-full bg-lasalle-yellow text-lasalle-darkblue font-black py-2.5 rounded-xl text-sm">Guardar plan</button>
                         </div>
                     </div>`;
@@ -2216,7 +2330,7 @@
             // Tarjeta de Inicio: colocar a los titulares antes de empezar (siempre se pueden arrastrar)
             renderSetupPitchCard() {
                 return `<div class="bg-lasalle-blue/40 border border-lasalle-yellow/30 rounded-2xl p-4 space-y-3">
-                        <h3 class="text-xs font-black text-lasalle-yellow uppercase">Colocar jugadores en el campo (opcional)</h3>
+                        <h3 class="text-xs font-black text-lasalle-yellow uppercase">Posiciones en el campo</h3>
                         ${this.fieldControls()}
                         <p class="text-[10px] text-slate-400">Elige la formación y <b>arrastra a los jugadores</b> a la posición que quieras. El partido empezará con ellos colocados; durante el partido podrás moverlos en Directo → Vista de campo.</p>
                         ${this.renderPitch(true)}
@@ -2397,7 +2511,7 @@
                 const i = this._tourStep, n = TOUR_STEPS.length, s = TOUR_STEPS[i];
                 const never = el.querySelector('#tour-never') ? el.querySelector('#tour-never').checked : this.tourNever();
                 el.innerHTML = `
-                    <div class="bg-slate-900 border border-lasalle-yellow/40 w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-4 mb-6" role="dialog" aria-label="Recorrido guiado">
+                    <div class="bg-slate-900 border border-lasalle-yellow/40 w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-4 mb-6" role="dialog" aria-label="Ver el recorrido">
                         <div class="flex items-center justify-between text-[11px] text-slate-400">
                             <span>Paso ${i + 1} de ${n}</span>
                             <button onclick="app.closeTour()" class="underline">Saltar recorrido</button>
@@ -2459,7 +2573,7 @@
                                 <p><b class="text-lasalle-yellow">En este dispositivo y navegador</b> (almacenamiento local del navegador). No se envía nada a ningún servidor ni a internet.</p>
                                 ${this.storageInfo().map(r => `<div class="bg-slate-950 border border-slate-800 rounded-xl p-2"><div class="font-bold text-white">${esc(r[0])}</div><div class="text-[10px] text-slate-400">${esc(r[1])} · ${esc(r[2])}</div></div>`).join('')}
                                 <p><b class="text-amber-300">Importante:</b> el histórico y las copias automáticas están en el mismo sitio. Si borras los datos del navegador, cambias de móvil o usas otro navegador, <b>se pierden</b> y no aparecen allí.</p>
-                                <p>Las <b>copias descargadas</b> (botón "Copia completa") son archivos .json que tú eliges dónde guardar (en el móvil, en Archivos, Drive o donde prefieras; en el ordenador, en la carpeta que elijas). Esas son las copias realmente seguras: guárdalas también en tu nube o correo.</p>
+                                <p>Las <b>copias descargadas</b> (botón "Guardar copia") son archivos .json que tú eliges dónde guardar (en el móvil, en Archivos, Drive o donde prefieras; en el ordenador, en la carpeta que elijas). Esas son las copias realmente seguras: guárdalas también en tu nube o correo.</p>
                             </div>
                         </div>
                     </div>`;
@@ -2502,7 +2616,7 @@
                             <button onclick="app.deleteCopy()" class="w-full ${d.copied ? 'bg-emerald-600 text-white' : 'bg-lasalle-yellow text-lasalle-darkblue'} font-black py-2.5 rounded-xl text-sm">
                                 <i class="fa-solid ${d.copied ? 'fa-check' : 'fa-download'} mr-1"></i> ${d.copied ? 'Copia descargada (revisa Descargas)' : 'Descargar copia de seguridad'}
                             </button>
-                            <p class="text-[10px] text-slate-500">Se abrirá el selector para que elijas dónde guardar el archivo .json. Para recuperarlo: Inicio → "Restaurar copia".</p>
+                            <p class="text-[10px] text-slate-500">Se abrirá el selector para que elijas dónde guardar el archivo .json. Para recuperarlo: Inicio → "Recuperar copia".</p>
                             <div class="grid grid-cols-2 gap-2">
                                 <button onclick="app.cancelDelete()" class="bg-slate-800 text-slate-200 font-bold py-2.5 rounded-xl text-sm">Cancelar</button>
                                 <button onclick="app.runDelete()" class="bg-rose-600 text-white font-black py-2.5 rounded-xl text-sm">${d.copied ? 'Borrar ahora' : 'Borrar sin copia'}</button>
@@ -3049,7 +3163,7 @@
             async onShareCode(which) {
                 const o = this.online, c = o && o.codes[which];
                 if (!c) return;
-                const text = `Código ${which === 'edit' ? 'de edición' : 'de solo lectura'} del equipo ${o.name || ''} en StatBench360: ${this.onFmt(c)}\nEn la app: Configuraciones y copias > Modo online > Entrar con un código.`;
+                const text = `Código ${which === 'edit' ? 'de edición' : 'de solo lectura'} del equipo ${o.name || ''} en StatBench360: ${this.onFmt(c)}\nEn la app: Ajustes y copias > Modo online > Entrar con un código.`;
                 if (navigator.share) { try { await navigator.share({ text }); return; } catch (err) { if (err && err.name === 'AbortError') return; } }
                 try { await navigator.clipboard.writeText(text); this.showToast('Código copiado'); } catch (e) { window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener'); }
             }
@@ -3098,7 +3212,7 @@
 
             async cvOnList() {
                 const box = document.getElementById('cv-online-list');
-                if (!this.onReady()) { this.showToast('Activa el modo online en Configuraciones y copias'); return; }
+                if (!this.onReady()) { this.showToast('Activa el modo online en Ajustes y copias'); return; }
                 box.innerHTML = '<p class="text-[11px] text-slate-400">Cargando…</p>';
                 try {
                     const rows = await this.onRpc('sb360_pull', { p_code: this.online.code, p_kind: 'conv', p_since: null });
@@ -3302,6 +3416,7 @@
                     </div>
                     <div class="p-3 space-y-3 pb-40 max-w-xl mx-auto">
                         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 space-y-2">
+                            <button id="cv-cal" type="button" class="w-full bg-lasalle-yellow text-lasalle-darkblue font-black py-3 rounded-xl text-sm min-h-[48px]">📅 Elegir partido del calendario</button>
                             <div class="grid grid-cols-2 gap-2">
                                 <label class="${lab}">Categoría<input id="cv-m-categoria" list="cv-cats" maxlength="40" placeholder="Ej. Infantil A" autocomplete="off" class="${inp}"></label>
                                 <label class="${lab}">Jornada<input id="cv-m-jornada" inputmode="numeric" maxlength="10" placeholder="Nº" class="${inp}"></label>
@@ -3311,7 +3426,7 @@
                                 <label class="${lab}">Fecha<input id="cv-m-fecha" type="date" class="${inp}"></label>
                                 <label class="${lab}">Hora<input id="cv-m-hora" type="time" class="${inp}"></label>
                                 <label class="${lab}">Campo<input id="cv-m-campo" maxlength="60" placeholder="Instalación" autocomplete="off" class="${inp}"></label>
-                                <label class="${lab}">Sistema<select id="cv-m-formacion" class="${inp}"></select></label>
+                                <label class="${lab}">Formación<select id="cv-m-formacion" class="${inp}"></select></label>
                             </div>
                             <datalist id="cv-cats"><option>Prebenjamín</option><option>Benjamín</option><option>Alevín</option><option>Infantil</option><option>Cadete</option><option>Juvenil</option><option>Amateur</option><option>Veteranos</option></datalist>
                         </div>
@@ -3345,7 +3460,7 @@
                         </div>
 
                         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 space-y-2">
-                            <div class="text-xs font-black text-lasalle-yellow uppercase">Cargar plantilla</div>
+                            <div class="text-xs font-black text-lasalle-yellow uppercase">Lista de jugadores</div>
                             <p class="text-[11px] text-slate-400">Trae los jugadores desde otro sitio y colócalos en la pizarra.</p>
                             <label class="${lab}">Desde un partido del histórico<select id="cv-src-hist" class="${inp}"></select></label>
                             <button id="cv-src-inicio" class="w-full bg-slate-800 text-slate-100 font-bold py-2.5 rounded-xl text-xs">Desde la plantilla de Inicio</button>
@@ -3358,27 +3473,27 @@
                         </div>
 
                         <div class="bg-slate-900 border border-lasalle-yellow/40 rounded-2xl p-3 space-y-2">
-                            <div class="text-xs font-black text-lasalle-yellow uppercase">Publicar en este dispositivo</div>
+                            <div class="text-xs font-black text-lasalle-yellow uppercase">Usar en el partido</div>
                             <p class="text-[11px] text-slate-400">Actualiza la plantilla, los dorsales, la alineación y los datos del partido (jornada, rival, categoría, modalidad) en Inicio.</p>
-                            <button id="cv-publish" class="w-full bg-lasalle-yellow text-lasalle-darkblue font-black py-3 rounded-xl text-sm">Publicar convocatoria</button>
+                            <button id="cv-publish" class="w-full bg-lasalle-yellow text-lasalle-darkblue font-black py-3 rounded-xl text-sm">Usar en el partido</button>
                             <button id="cv-dup" class="w-full bg-slate-800 text-lasalle-yellow font-bold py-2.5 rounded-xl text-xs">📄 Copiar esta convocatoria para un partido nuevo</button>
                         </div>
 
                         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 space-y-2">
-                            <div class="text-xs font-black text-emerald-300 uppercase">Enviar a otro dispositivo</div>
+                            <div class="text-xs font-black text-emerald-300 uppercase">Enviar por WhatsApp</div>
                             <p class="text-[11px] text-slate-400">El mensaje lleva la convocatoria legible y un código SB360 para importarla en la app de otro móvil.</p>
-                            <div class="grid grid-cols-2 gap-2"><button id="cv-wa" class="bg-emerald-600 text-white font-black py-3 rounded-xl text-xs"><i class="fa-brands fa-whatsapp mr-1"></i> Enviar por WhatsApp</button><button id="cv-copy" class="bg-slate-800 text-lasalle-yellow font-bold py-3 rounded-xl text-xs">Copiar mensaje</button></div>
+                            <button id="cv-img" class="w-full bg-emerald-600 text-white font-black py-3 rounded-xl text-sm mb-2"><i class="fa-brands fa-whatsapp mr-1"></i> Enviar imagen por WhatsApp</button><div class="grid grid-cols-2 gap-2"><button id="cv-wa" class="bg-slate-800 text-lasalle-yellow font-bold py-3 rounded-xl text-xs"><i class="fa-solid fa-message mr-1"></i> Enviar como texto</button><button id="cv-copy" class="bg-slate-800 text-lasalle-yellow font-bold py-3 rounded-xl text-xs">Copiar mensaje</button></div>
                         </div>
 
                         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 space-y-2">
                             <div class="text-xs font-black text-sky-300 uppercase">☁ Equipo online</div>
-                            <p class="text-[11px] text-slate-400">Comparte la convocatoria con el equipo sin enviar mensajes. Requiere el modo online (Configuraciones y copias).</p>
+                            <p class="text-[11px] text-slate-400">Comparte la convocatoria con el equipo sin enviar mensajes. Requiere el modo online (Ajustes y copias).</p>
                             <div class="grid grid-cols-2 gap-2"><button id="cv-on-push" class="bg-sky-600 text-white font-black py-2.5 rounded-xl text-xs">Subir esta convocatoria</button><button id="cv-on-list" class="bg-slate-800 text-sky-300 font-bold py-2.5 rounded-xl text-xs">Ver las del equipo</button></div>
                             <div id="cv-online-list" class="space-y-1.5"></div>
                         </div>
 
                         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 space-y-2">
-                            <div class="text-xs font-black text-sky-300 uppercase">Importar una convocatoria</div>
+                            <div class="text-xs font-black text-sky-300 uppercase">Recibir una convocatoria</div>
                             <p class="text-[11px] text-slate-400">Pega aquí el mensaje recibido por WhatsApp (entero o solo el código SB360).</p>
                             <textarea id="cv-imp" rows="3" placeholder="Pega el mensaje…" class="${inp}"></textarea>
                             <div id="cv-imp-prev" class="text-[11px] text-slate-300"></div>
@@ -3386,7 +3501,7 @@
                         </div>
 
                         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 space-y-2">
-                            <div class="text-xs font-black text-slate-300 uppercase">Convocatorias publicadas aquí</div>
+                            <div class="text-xs font-black text-slate-300 uppercase">Convocatorias usadas</div>
                             <div id="cv-pubs" class="space-y-1.5"></div>
                         </div>
                     </div>
@@ -3468,7 +3583,9 @@
                     else if (b.dataset.oa === 'pub') this.cvPublish(x.raw);
                 });
                 $('cv-dup').addEventListener('click', () => this.cvNewFrom(this.cv.d));
+                $('cv-cal').addEventListener('click', () => this.openCalendarModal('cv'));
                 $('cv-wa').addEventListener('click', () => this.cvShare());
+                $('cv-img').addEventListener('click', () => this.cvShareImage());
                 $('cv-copy').addEventListener('click', () => this.cvCopy());
                 $('cv-imp-read').addEventListener('click', () => this.cvImportRead());
                 $('cv-imp-edit').addEventListener('click', () => {
@@ -3827,7 +3944,7 @@
             cvPublish(raw) {
                 const d = this.cvSan(raw), m = this.state.match;
                 if (m.status !== 'setup' || this.state.matchResetted !== true) {
-                    alert('Hay un partido en curso o terminado. Pulsa "Resetear / Nuevo" en Inicio antes de publicar una convocatoria.');
+                    alert('Hay un partido en curso o terminado. Pulsa "Nuevo partido" en Inicio antes de publicar una convocatoria.');
                     return false;
                 }
                 const c = this.cvCheck(d);
@@ -3943,7 +4060,7 @@
                 const local = m.condicion === 'Visitante' ? `${m.rival || 'Rival'} - ${own}` : `${own} - ${m.rival || 'Rival'}`;
                 const fechaTxt = f => { if (!f) return ''; const [y, mo, da] = f.split('-').map(Number); return ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'][new Date(y, mo - 1, da).getDay()] + ' ' + String(da).padStart(2, '0') + '/' + String(mo).padStart(2, '0'); };
                 const ln = p => `${p.dorsal || '–'} ${p.nombre} (${p.pos})${d.capitan === p.id ? ' (C)' : ''}`;
-                return [`*CONVOCATORIA · JORNADA ${m.jornada || '?'}*`, `${local} (${m.condicion})`, [m.categoria, MODN[m.modalidad], fechaTxt(m.fecha), m.hora, m.campo].filter(Boolean).join(' · '), 'Sistema ' + d.formacion, '',
+                return [`*CONVOCATORIA · JORNADA ${m.jornada || '?'}*`, `${local} (${m.condicion})`, [m.categoria, MODN[m.modalidad], fechaTxt(m.fecha), m.hora, m.campo].filter(Boolean).join(' · '), 'Formación ' + d.formacion, '',
                     `*TITULARES (${T.length})*`, ...T.map(ln), '', `*BANQUILLO (${B.length})*`, ...(B.length ? B.map(ln) : ['—']), '', `*NO CONVOCADOS (${N.length})*`, ...(N.length ? N.map(ln) : ['—']), '',
                     'Para cargarla en StatBench360: Convocatoria > Importar y pega este mensaje.', code].join('\n');
             }
@@ -3959,6 +4076,90 @@
             async cvGetMsg() {
                 if (!this._cvMsg) this._cvMsg = this.cvMessage(this.cv.d, await this.cvEncode(this.cvPack(this.cv.d)));
                 return this._cvMsg;
+            }
+
+            // ===== Convocatoria como imagen (PNG) para WhatsApp =====
+            cvDrawImage(d) {
+                const W = 1080, m = d.meta, own = d.meta.equipo || this.cvOwn() || 'Nosotros';
+                const T = d.players.filter(p => p.estado === 'T');
+                const byD = (a, b) => (parseInt(a.dorsal, 10) || 999) - (parseInt(b.dorsal, 10) || 999);
+                const B = d.players.filter(p => p.estado === 'B').sort(byD), N = d.players.filter(p => p.estado === 'N').sort(byD);
+                const colN = B.length > 9 ? 2 : 1, rowsB = Math.ceil(B.length / colN);
+                const PH = 760, HH = 250, listH = B.length ? 90 + rowsB * 62 + 30 : 0;
+                const NH = N.length ? 90 + 40 : 0;
+                const H = HH + PH + listH + NH + 90;
+                const c = document.createElement('canvas'); c.width = W; c.height = H;
+                const g = c.getContext('2d');
+                const FONT = '-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+                const fit = (txt, max) => { while (g.measureText(txt).width > max && txt.length > 3) txt = txt.slice(0, -2) + '…'; return txt; };
+                g.fillStyle = '#001A40'; g.fillRect(0, 0, W, H);
+                // cabecera
+                g.fillStyle = '#002B66'; g.fillRect(0, 0, W, HH);
+                g.fillStyle = '#FFCC00'; g.fillRect(0, HH - 8, W, 8);
+                g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+                g.fillStyle = '#FFCC00'; g.font = `900 40px ${FONT}`;
+                g.fillText(`CONVOCATORIA · JORNADA ${m.jornada || '?'}`, W / 2, 62);
+                const local = m.condicion === 'Visitante' ? [m.rival || 'Rival', own] : [own, m.rival || 'Rival'];
+                g.fillStyle = '#fff'; g.font = `900 54px ${FONT}`;
+                g.fillText(fit(`${local[0]} - ${local[1]}`, W - 60), W / 2, 130);
+                const fechaTxt = (() => { if (!m.fecha) return ''; const [y, mo, da] = m.fecha.split('-').map(Number); return ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'][new Date(y, mo - 1, da).getDay()] + ' ' + String(da).padStart(2, '0') + '/' + String(mo).padStart(2, '0'); })();
+                g.fillStyle = '#cbd5e1'; g.font = `600 32px ${FONT}`;
+                g.fillText(fit([m.categoria, m.condicion, fechaTxt, m.hora ? m.hora + 'h' : ''].filter(Boolean).join(' · '), W - 60), W / 2, 182);
+                if (m.campo) { g.font = `500 28px ${FONT}`; g.fillText(fit('📍 ' + m.campo, W - 60), W / 2, 224); }
+                // campo
+                const px = 40, py = HH + 20, pw = W - 80, ph = PH - 40;
+                g.fillStyle = '#15803d'; g.fillRect(px, py, pw, ph);
+                for (let i = 0; i < 8; i++) { if (i % 2) { g.fillStyle = 'rgba(0,0,0,.07)'; g.fillRect(px, py + i * ph / 8, pw, ph / 8); } }
+                g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 4; g.strokeRect(px, py, pw, ph);
+                g.beginPath(); g.moveTo(px, py + ph / 2); g.lineTo(px + pw, py + ph / 2); g.stroke();
+                g.beginPath(); g.arc(px + pw / 2, py + ph / 2, 70, 0, 7); g.stroke();
+                g.strokeRect(px + pw * .25, py + ph - 110, pw * .5, 110); g.strokeRect(px + pw * .25, py, pw * .5, 110);
+                const sl = d.slots || [];
+                T.forEach(p => {
+                    const q = sl[p.slot]; if (!q) return;
+                    const x = px + q.x / 100 * pw, y = py + q.y / 100 * ph;
+                    const cap = d.capitan === p.id;
+                    g.beginPath(); g.arc(x, y - 18, 40, 0, 7); g.fillStyle = '#FFCC00'; g.fill();
+                    g.lineWidth = 5; g.strokeStyle = cap ? '#dc2626' : '#001A40'; g.stroke();
+                    g.fillStyle = '#001A40'; g.font = `900 40px ${FONT}`; g.textAlign = 'center'; g.fillText(String(p.dorsal || '–'), x, y - 4);
+                    if (cap) { g.beginPath(); g.arc(x + 36, y - 54, 17, 0, 7); g.fillStyle = '#dc2626'; g.fill(); g.fillStyle = '#fff'; g.font = `900 22px ${FONT}`; g.fillText('C', x + 36, y - 46); }
+                    g.font = `800 28px ${FONT}`; const nm = fit(p.nombre, 190);
+                    g.lineJoin = 'round'; g.lineWidth = 6; g.strokeStyle = 'rgba(0,0,0,.65)'; g.strokeText(nm, x, y + 50); g.fillStyle = '#fff'; g.fillText(nm, x, y + 50);
+                });
+                let y = HH + PH + 10;
+                // banquillo
+                if (B.length) {
+                    g.textAlign = 'left'; g.fillStyle = '#FFCC00'; g.font = `900 36px ${FONT}`; g.fillText(`BANQUILLO (${B.length})`, 50, y + 50);
+                    g.font = `600 32px ${FONT}`;
+                    B.forEach((p, i) => {
+                        const col = Math.floor(i / rowsB), row = i % rowsB, x = 50 + col * (W / colN), yy = y + 105 + row * 62;
+                        g.fillStyle = '#FFCC00'; g.fillText(String(p.dorsal || '–').padStart(2, ' '), x, yy);
+                        g.fillStyle = '#fff'; g.fillText(fit(`${p.nombre} (${p.pos})${d.capitan === p.id ? ' (C)' : ''}`, W / colN - 140), x + 70, yy);
+                    });
+                    y += listH;
+                }
+                if (N.length) {
+                    g.textAlign = 'left'; g.fillStyle = '#94a3b8'; g.font = `700 26px ${FONT}`;
+                    g.fillText(fit('No convocados: ' + N.map(p => p.nombre).join(', '), W - 100), 50, y + 40);
+                }
+                g.textAlign = 'center'; g.fillStyle = '#64748b'; g.font = `600 22px ${FONT}`; g.fillText(`Formación ${d.formacion} · StatBench360`, W / 2, H - 30);
+                return c;
+            }
+
+            async cvShareImage() {
+                const d = this.cv && this.cv.d; if (!d) return;
+                let blob;
+                try { const c = this.cvDrawImage(d); blob = await new Promise(r => c.toBlob(r, 'image/png')); } catch (e) { blob = null; }
+                if (!blob) { this.showToast('No se pudo crear la imagen'); return; }
+                const name = `convocatoria-j${String(d.meta.jornada || 'x').replace(/[^\w-]/g, '')}.png`;
+                const file = new File([blob], name, { type: 'image/png' });
+                try {
+                    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Convocatoria' }); return; }
+                } catch (err) { if (err && err.name === 'AbortError') return; }
+                const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+                setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+                this.showToast('Imagen guardada. Ábrela y envíala por WhatsApp');
+                window.open('https://wa.me/', '_blank', 'noopener');
             }
 
             async cvShare() {
@@ -3988,6 +4189,197 @@
                     prev.textContent = `Jornada ${m.jornada} vs ${m.rival} · ${m.categoria} · ${MODN[m.modalidad]} · ${st.formacion} · ${st.players.filter(p => p.estado === 'T').length} titulares, ${st.players.filter(p => p.estado === 'B').length} en banquillo.`;
                     e1.disabled = e2.disabled = false;
                 } catch (err) { prev.textContent = err.message; }
+            }
+
+            // ============================ CALENDARIO DE LA TEMPORADA ============================
+            calLoad() {
+                let o = null;
+                try { o = JSON.parse(localStorage.getItem('statbench360_cal_v1') || 'null'); } catch (e) { o = null; }
+                if (!o || typeof o !== 'object') return null;
+                const teams = (Array.isArray(o.teams) ? o.teams : []).slice(0, 80).map(t => t && typeof t === 'object' ? { n: cleanText(t.n, 60), id: cleanText(t.id, 12), campo: cleanText(t.campo, 80) } : null).filter(t => t && t.n);
+                const names = new Set(teams.map(t => t.n));
+                const matches = (Array.isArray(o.matches) ? o.matches : []).slice(0, 2000).map(m => m && typeof m === 'object' && names.has(m.l) && names.has(m.v) && /^\d{4}-\d{2}-\d{2}$/.test(m.f) && Number.isInteger(m.j) ? { j: m.j, f: m.f, l: m.l, v: m.v } : null).filter(Boolean);
+                if (!teams.length) return null;
+                return { comp: cleanText(o.comp, 80), season: cleanText(o.season, 20), teams, matches, mine: names.has(o.mine) ? o.mine : '', updated: cleanText(o.updated, 30) };
+            }
+            calSave() { try { localStorage.setItem('statbench360_cal_v1', JSON.stringify(this.cal)); } catch (e) { /* se ignora */ } }
+
+            calParse(text) {
+                const t = String(text || '').replace(/\r/g, '').replace(/ /g, ' ').split('\n');
+                const jr = /Jornada\s+(\d+)\s+\((\d\d)-(\d\d)-(\d{4})\)/g;
+                const firstJ = t.findIndex(l => /Jornada\s+\d+\s+\(\d\d-\d\d-\d{4}\)/.test(l));
+                const teams = [];
+                t.slice(0, firstJ < 0 ? t.length : firstJ).forEach(l => { const m = l.match(/^\s*(.+?)\s+\((\d{3,6})\)\s*$/); if (m && !/Temporada|P[áa]gina/i.test(m[1])) teams.push({ n: cleanText(m[1], 60), id: m[2], campo: '' }); });
+                if (teams.length < 2) throw new Error('No encuentro la lista "Equipos Participantes". Carga el PDF completo del calendario.');
+                const hm = text.match(/^\s*(.+?)\s{2,}Temporada\s+(\d{4}-\d{4})/m);
+                const names = teams.map(x => x.n).sort((a, b) => b.length - a.length);
+                const alt = names.map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+                const pm = new RegExp('(' + alt + ')\\s+-\\s+(' + alt + ')', 'g');
+                const out = []; let cur = [null, null], hp = [15, 77];
+                t.forEach(l => {
+                    const hs = Array.from(l.matchAll(jr));
+                    if (hs.length) {
+                        if (hs.length >= 2) { cur = [hs[0], hs[1]]; hp = [hs[0].index, hs[1].index]; }
+                        else { const c = hs[0].index < (hp[0] + hp[1]) / 2 ? 0 : 1; cur[c] = hs[0]; hp[c] = hs[0].index; }
+                        return;
+                    }
+                    const ms = Array.from(l.matchAll(pm));
+                    ms.forEach((m, k) => {
+                        const col = ms.length >= 2 ? Math.min(k, 1) : (m.index < (hp[0] + hp[1]) / 2 ? 0 : 1);
+                        const h = cur[col] || cur[1 - col];
+                        if (!h) return;
+                        out.push({ j: +h[1], f: `${h[4]}-${h[3]}-${h[2]}`, l: m[1], v: m[2] });
+                    });
+                });
+                if (!out.length) throw new Error('No he encontrado partidos en el texto.');
+                // campos: "Datos de interés de los equipos"
+                const di = t.findIndex(l => /Datos de inter[ée]s/i.test(l));
+                if (di >= 0) {
+                    let ct = null;
+                    t.slice(di).forEach(l => {
+                        const nm = names.find(n => l.startsWith(n) && (l.length === n.length || /\s/.test(l[n.length])));
+                        if (nm) ct = teams.find(x => x.n === nm);
+                        const cm = l.match(/Campo:\s*(.+?)\s*$/);
+                        if (cm && ct && !ct.campo) ct.campo = cleanText(cm[1].replace(/\s+-\s+(C[ÉE]SPED|TIERRA|HIERBA|PARQUET|ARTIFICIAL|NATURAL).*$/i, ''), 80);
+                    });
+                }
+                return { comp: hm ? cleanText(hm[1], 80) : '', season: hm ? hm[2] : '', teams, matches: out };
+            }
+
+            calMerge(p) {
+                const prev = this.cal;
+                const old = prev ? prev.matches.filter(m => !p.matches.some(x => x.j === m.j)) : [];
+                const names = new Set(p.teams.map(t => t.n));
+                const campos = {}; if (prev) prev.teams.forEach(t => { if (t.campo) campos[t.n] = t.campo; });
+                p.teams.forEach(t => { if (!t.campo && campos[t.n]) t.campo = campos[t.n]; });
+                const matches = old.filter(m => names.has(m.l) && names.has(m.v)).concat(p.matches).sort((a, b) => a.j - b.j);
+                this.cal = { comp: p.comp || (prev && prev.comp) || '', season: p.season || (prev && prev.season) || '', teams: p.teams, matches, mine: prev && names.has(prev.mine) ? prev.mine : '', updated: localDate() };
+                if (!this.cal.mine) this.cal.mine = this.calGuessMine() || '';
+                this.calSave();
+            }
+
+            calGuessMine() {
+                if (!this.cal) return '';
+                const nk = x => String(x || '').toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+                const own = nk(this.cvOwn());
+                if (!own || own.length < 3) return '';
+                const hit = this.cal.teams.filter(t => { const n = nk(t.n); return n.includes(own) || own.includes(n); });
+                return hit.length === 1 ? hit[0].n : '';
+            }
+
+            async calPdfText(file) {
+                const V = '4.10.38';
+                const pdfjs = await import(`https://cdn.jsdelivr.net/npm/pdfjs-dist@${V}/build/pdf.min.mjs`);
+                pdfjs.GlobalWorkerOptions.workerSrc = `https://cdn.jsdelivr.net/npm/pdfjs-dist@${V}/build/pdf.worker.min.mjs`;
+                const doc = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+                const all = [];
+                for (let n = 1; n <= doc.numPages; n++) {
+                    const tc = await (await doc.getPage(n)).getTextContent();
+                    const it = tc.items.filter(i => i.str && i.str.trim()).map(i => ({ s: i.str, x: i.transform[4], y: i.transform[5] })).sort((a, b) => b.y - a.y || a.x - b.x);
+                    const lines = [];
+                    it.forEach(i => { const L = lines[lines.length - 1]; if (L && Math.abs(L.y - i.y) <= 3) L.it.push(i); else lines.push({ y: i.y, it: [i] }); });
+                    lines.forEach(L => {
+                        L.it.sort((a, b) => a.x - b.x);
+                        let str = '';
+                        L.it.forEach(i => { const col = Math.round(i.x / 4); if (str && !/\s$/.test(str) && col <= str.length) str += ' '; while (str.length < col) str += ' '; str += i.s; });
+                        all.push(str);
+                    });
+                }
+                return all.join('\n');
+            }
+
+            async calImportFile(ev) {
+                const file = ev.target.files && ev.target.files[0]; ev.target.value = '';
+                if (!file) return;
+                const msg = document.getElementById('cal-msg'); if (msg) msg.textContent = 'Leyendo…';
+                try {
+                    const text = /\.pdf$/i.test(file.name) || file.type === 'application/pdf' ? await this.calPdfText(file).catch(() => { throw new Error('No he podido leer el PDF (hace falta conexión la primera vez). Copia el texto del PDF y pégalo en el cuadro.'); }) : await file.text();
+                    this.calImportText(text);
+                } catch (e) { if (msg) msg.textContent = e.message || 'No se pudo leer el archivo'; }
+            }
+
+            calImportText(text) {
+                const msg = document.getElementById('cal-msg');
+                try {
+                    const p = this.calParse(text);
+                    this.calMerge(p);
+                    this.showToast(`Calendario cargado: ${p.matches.length} partidos`);
+                    this.openCalendarModal(this._calCtx);
+                } catch (e) { if (msg) msg.textContent = e.message; else this.showToast(e.message); }
+            }
+
+            calSetMine(name) { if (!this.cal) return; this.cal.mine = name; this.calSave(); this.openCalendarModal(this._calCtx); }
+            calClear() { this.closeCalendarModal(); this.askConfirm('¿Borrar el calendario de la temporada? Los partidos ya guardados no se tocan.', () => { this.cal = null; try { localStorage.removeItem('statbench360_cal_v1'); } catch (e) { /* se ignora */ } this.closeModal(); this.openCalendarModal(this._calCtx); }, 'Borrar'); }
+
+            calRows() {
+                const c = this.cal; if (!c || !c.mine) return [];
+                const campo = n => { const t = c.teams.find(x => x.n === n); return t ? t.campo : ''; };
+                return c.matches.filter(m => m.l === c.mine || m.v === c.mine).sort((a, b) => a.j - b.j).map(m => ({ j: m.j, f: m.f, home: m.l === c.mine, rival: m.l === c.mine ? m.v : m.l, campo: campo(m.l) }));
+            }
+
+            closeCalendarModal() { const e = document.getElementById('cal-modal'); if (e) e.remove(); }
+
+            openCalendarModal(ctx) {
+                this._calCtx = ctx || this._calCtx || 'setup';
+                this.closeCalendarModal();
+                const c = this.cal, today = localDate();
+                const fdt = f => { const [y, m, d] = f.split('-').map(Number); return ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'][new Date(y, m - 1, d).getDay()] + ' ' + String(d).padStart(2, '0') + '/' + String(m).padStart(2, '0'); };
+                const importBox = `
+                    <div class="space-y-2">
+                        <label class="w-full bg-lasalle-yellow text-lasalle-darkblue font-black py-3 rounded-2xl text-sm flex items-center justify-center cursor-pointer min-h-[48px]"><i class="fa-solid fa-file-pdf mr-1"></i> ${c ? 'Actualizar con un PDF nuevo' : 'Cargar el PDF del calendario'}<input type="file" accept=".pdf,.txt,application/pdf,text/plain" class="hidden" onchange="app.calImportFile(event)"></label>
+                        <details ${c ? '' : 'open'}><summary class="text-xs text-lasalle-yellow cursor-pointer min-h-[44px] flex items-center">O pega el texto del calendario</summary>
+                            <textarea id="cal-text" rows="5" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2 text-xs text-white" placeholder="Copia el texto del PDF o de la web de la federación y pégalo aquí"></textarea>
+                            <button onclick="app.calImportText(document.getElementById('cal-text').value)" class="mt-1 w-full bg-slate-800 text-lasalle-yellow font-bold py-2.5 rounded-xl text-sm min-h-[44px]">Leer texto</button>
+                        </details>
+                        <p id="cal-msg" class="text-xs text-amber-300"></p>
+                    </div>`;
+                let body;
+                if (!c) {
+                    body = `<p class="text-sm text-slate-300">Carga el calendario de tu competición (el PDF de la federación) y podrás elegir cada partido para rellenar rival, jornada, fecha y campo.</p>${importBox}`;
+                } else {
+                    const rows = this.calRows(); this._calRowsCache = rows;
+                    const nxt = rows.findIndex(r => r.f >= today);
+                    body = `
+                        <p class="text-xs text-slate-400">${esc(c.comp)} ${esc(c.season)} · ${c.matches.length} partidos · actualizado ${esc(c.updated)}</p>
+                        <label class="text-xs font-bold text-slate-300">Mi equipo esta temporada
+                            <select onchange="app.calSetMine(this.value)" class="w-full bg-slate-950 border ${c.mine ? 'border-slate-700' : 'border-amber-400'} rounded-xl px-2.5 text-sm text-white mt-1 min-h-[44px]">
+                                <option value="" ${c.mine ? '' : 'selected'}>— Elige tu equipo —</option>
+                                ${c.teams.slice().sort((a, b) => a.n.localeCompare(b.n)).map(t => `<option value="${esc(t.n)}" ${t.n === c.mine ? 'selected' : ''}>${esc(t.n)}</option>`).join('')}
+                            </select></label>
+                        ${c.mine ? `<div class="space-y-1.5">${rows.map((r, i) => `
+                            <button onclick="app.calPick(${i})" ${i === nxt ? 'id="cal-next"' : ''} class="w-full text-left rounded-xl border px-3 py-2 min-h-[56px] ${i === nxt ? 'border-lasalle-yellow bg-lasalle-yellow/10' : 'border-slate-800 bg-slate-950'} ${r.f < today ? 'opacity-60' : ''}">
+                                <div class="flex justify-between text-xs"><b class="text-lasalle-yellow">Jornada ${r.j}${i === nxt ? ' · próximo' : ''}</b><span class="text-slate-300">${fdt(r.f)}</span></div>
+                                <div class="text-sm text-white font-bold truncate">${r.home ? 'vs' : '@'} ${esc(r.rival)}</div>
+                                <div class="text-[11px] text-slate-400 truncate">${r.home ? 'Local' : 'Visitante'}${r.campo ? ' · ' + esc(r.campo) : ''}</div>
+                            </button>`).join('') || '<p class="text-sm text-slate-400">Este equipo no tiene partidos en el calendario.</p>'}</div>` : '<p class="text-sm text-amber-300">Elige tu equipo para ver sus partidos.</p>'}
+                        <div class="pt-2 border-t border-slate-800 space-y-2">${importBox}
+                            <button onclick="app.calClear()" class="w-full text-xs text-rose-300 underline min-h-[44px]">Borrar el calendario</button></div>`;
+                }
+                const el = document.createElement('div');
+                el.id = 'cal-modal';
+                el.className = 'fixed inset-0 z-[70] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-3';
+                el.innerHTML = `<div class="bg-slate-900 border border-slate-800 w-full max-w-md max-h-[92vh] overflow-y-auto rounded-3xl p-4 shadow-2xl relative space-y-3 text-slate-100">
+                    <button onclick="app.closeCalendarModal()" class="absolute top-3 right-3 text-slate-400 hover:text-white" aria-label="Cerrar"><i class="fa-solid fa-xmark text-lg"></i></button>
+                    <h3 class="font-black text-base text-lasalle-yellow pr-8">📅 Calendario de la temporada</h3>${body}</div>`;
+                document.body.appendChild(el);
+                setTimeout(() => { const nx = document.getElementById('cal-next'); if (nx) nx.scrollIntoView({ block: 'center' }); }, 60);
+            }
+
+            calPick(i) {
+                const r = (this._calRowsCache || [])[i]; const c = this.cal;
+                if (!r || !c) return;
+                if (this._calCtx === 'cv' && document.getElementById('cv-root')) {
+                    this.cvCommit(() => { const m = this.cv.d.meta; m.jornada = String(r.j); m.rival = cleanText(r.rival, 40); m.fecha = r.f; m.condicion = r.home ? 'Local' : 'Visitante'; if (r.campo) m.campo = cleanText(r.campo, 60); m.equipo = cleanText(c.mine, 40); });
+                    this.cvFill(); this.closeCalendarModal(); this.showToast('Partido cargado en la convocatoria');
+                    return;
+                }
+                if (this.state.match.status !== 'setup' || this.state.matchResetted !== true) { this.closeCalendarModal(); alert('Hay un partido en curso o terminado. Pulsa "Nuevo partido" antes de elegir otro del calendario.'); return; }
+                const m = this.state.match;
+                m.isHome = r.home;
+                m.homeTeam = cleanText(r.home ? c.mine : r.rival, 40); m.awayTeam = cleanText(r.home ? r.rival : c.mine, 40);
+                m.matchday = String(r.j); m.date = r.f; if (c.comp) m.competition = cleanText(c.comp, 60);
+                this.calCampoNext = r.campo || '';
+                this.closeCalendarModal(); this.render(); this.showToast(`Jornada ${r.j} vs ${r.rival}`);
             }
 
             openConvocatoria() { this.cvOpen(); }
@@ -4253,16 +4645,25 @@
                 this.syncTimer();
                 const main = document.getElementById('main-content');
                 const bottomNav = document.getElementById('bottom-nav');
+                const preNav = document.getElementById('bottom-nav-pre');
                 const subtitle = document.getElementById('header-match-subtitle');
 
+                const preTab = this.state.currentTab === 'setup' || this.state.currentTab === 'history';
+                if (preNav) {
+                    preNav.classList.toggle('hidden', !preTab);
+                    const on = 'flex flex-col items-center py-1 px-2 rounded-xl min-w-[64px] min-h-[44px] text-lasalle-yellow font-bold', off = 'flex flex-col items-center py-1 px-2 rounded-xl min-w-[64px] min-h-[44px] text-slate-300';
+                    const a = document.getElementById('pre-setup'), h = document.getElementById('pre-history');
+                    if (a) a.className = this.state.currentTab === 'setup' ? on : off;
+                    if (h) h.className = this.state.currentTab === 'history' ? on : off;
+                }
                 if (this.state.currentTab === 'setup') {
                     bottomNav.classList.add('hidden');
-                    subtitle.textContent = 'Seguimiento & Estadisticas';
+                    subtitle.textContent = 'Estadísticas de tu partido';
                     main.innerHTML = this.renderSetupScreen();
                     this.enhanceSetup(main);
                 } else if (this.state.currentTab === 'history') {
                     bottomNav.classList.add('hidden');
-                    subtitle.textContent = 'Histórico de partidos';
+                    subtitle.textContent = 'Partidos guardados';
                     main.innerHTML = this.renderHistoryScreen();
                 } else {
                     bottomNav.classList.remove('hidden');
@@ -4326,23 +4727,16 @@
                     <!-- Botones de Guía y Acciones -->
                     <div class="grid grid-cols-1 gap-2">
                         ${!isMatchActive ? `
-                            <button onclick="app.resetCurrentValues()" class="bg-rose-600/30 hover:bg-rose-600/50 text-rose-300 border border-rose-500/40 font-bold p-3 rounded-2xl text-xs flex items-center justify-center gap-2 shadow">
-                                <i class="fa-solid fa-rotate-right"></i> Resetear / Nuevo
+                            <button onclick="app.resetCurrentValues()" class="bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 font-bold p-3 rounded-2xl text-xs flex items-center justify-center gap-2 shadow">
+                                <i class="fa-solid fa-rotate-right"></i> Nuevo partido
                             </button>
                         ` : '<div class="bg-slate-900 border border-slate-800 rounded-2xl p-2 text-center text-[10px] text-slate-400 flex items-center justify-center">Partido en curso</div>'}
                     </div>
 
-                    <button onclick="app.openHistory()" class="w-full bg-slate-900 hover:bg-slate-800 text-lasalle-yellow border border-lasalle-yellow/30 font-black p-3 rounded-2xl text-xs flex items-center justify-center gap-2 shadow">
-                        <i class="fa-solid fa-clock-rotate-left text-base"></i> Histórico de partidos (${this.loadHistory().length})
-                    </button>
-
-                    <button onclick="app.openToolsModal()" class="w-full bg-slate-900 hover:bg-slate-800 text-lasalle-yellow border border-lasalle-yellow/30 font-black p-3 rounded-2xl text-xs flex items-center justify-center gap-2 shadow">
-                        <i class="fa-solid fa-mobile-screen text-base"></i> Configuraciones y copias
-                    </button>
-
                     <!-- DATOS DEL PARTIDO -->
                     <div class="bg-lasalle-blue/40 border border-lasalle-yellow/30 rounded-2xl p-4 space-y-3">
-                        <h2 class="text-xs font-black text-lasalle-yellow uppercase tracking-wider">Datos del Partido</h2>
+                        <h2 class="text-xs font-black text-lasalle-yellow uppercase tracking-wider">1 · Datos del partido</h2>
+                        <button onclick="app.openCalendarModal('setup')" class="w-full bg-lasalle-yellow text-lasalle-darkblue font-black py-3 rounded-2xl text-sm min-h-[48px]"><i class="fa-solid fa-calendar-days mr-1"></i> ${this.cal ? 'Elegir partido del calendario' : 'Cargar el calendario de la temporada'}</button>
                         <div class="grid grid-cols-2 gap-2">
                             <button type="button" onclick="app.setMatchCondition(true)" class="py-2 rounded-xl font-bold text-xs border ${this.state.match.isHome ? 'bg-lasalle-yellow text-lasalle-darkblue border-lasalle-yellow' : 'bg-slate-900 text-slate-300 border-slate-700'}">LOCAL (Mi Equipo)</button>
                             <button type="button" onclick="app.setMatchCondition(false)" class="py-2 rounded-xl font-bold text-xs border ${!this.state.match.isHome ? 'bg-lasalle-yellow text-lasalle-darkblue border-lasalle-yellow' : 'bg-slate-900 text-slate-300 border-slate-700'}">VISITANTE (Mi Equipo)</button>
@@ -4386,35 +4780,27 @@
                         </div>` : ''}
                     </div>
 
-                    <!-- AVISO SONORO POR VOZ -->
-                    <div class="bg-slate-900 border border-lasalle-yellow/30 rounded-2xl p-4 space-y-3">
-                        <h2 class="text-xs font-black text-lasalle-yellow uppercase tracking-wider flex items-center gap-1.5">
-                            <i class="fa-solid fa-volume-high"></i> Aviso Sonoro por Voz (Minutaje)
-                        </h2>
-                        <div class="grid grid-cols-2 gap-2">
-                            <div>
-                                <label class="text-[11px] text-slate-300 font-bold">Voz Activada</label>
-                                <select id="audio-enabled" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs text-white" onchange="app.updateAudioSettings()">
-                                    <option value="true" ${this.state.audioAlerts.enabled ? 'selected' : ''}>Sí</option>
-                                    <option value="false" ${!this.state.audioAlerts.enabled ? 'selected' : ''}>No</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="text-[11px] text-slate-300 font-bold">Frecuencia Aviso</label>
-                                <select id="audio-interval" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs text-white" onchange="app.updateAudioSettings()">
-                                    <option value="1" ${this.state.audioAlerts.intervalMinutes == 1 ? 'selected' : ''}>Cada 1 min</option>
-                                    <option value="2" ${this.state.audioAlerts.intervalMinutes == 2 ? 'selected' : ''}>Cada 2 min</option>
-                                    <option value="5" ${this.state.audioAlerts.intervalMinutes == 5 ? 'selected' : ''}>Cada 5 min</option>
-                                    <option value="10" ${this.state.audioAlerts.intervalMinutes == 10 ? 'selected' : ''}>Cada 10 min</option>
-                                </select>
-                            </div>
-                        </div>
+                    <!-- 2 JUGADORES -->
+                    <div class="bg-lasalle-blue/40 border border-lasalle-yellow/30 rounded-2xl p-4 space-y-3">
+                        <div class="text-xs font-black text-lasalle-yellow uppercase tracking-wider">2 · Jugadores</div>
+                        ${this.state.squad.length === 0 ? `
+                            <p class="text-sm text-slate-200">Aún no tienes jugadores. Elige cómo traerlos:</p>
+                            <button onclick="app.openPasteSquadModal()" class="w-full bg-lasalle-yellow text-lasalle-darkblue font-black py-3 rounded-2xl text-sm min-h-[48px]"><i class="fa-solid fa-paste mr-1"></i> Pegar una lista</button>
+                            <label class="w-full bg-slate-800 text-lasalle-yellow font-bold py-3 rounded-2xl text-sm flex items-center justify-center cursor-pointer min-h-[48px]"><i class="fa-solid fa-upload mr-1"></i> Subir un archivo<input type="file" accept=".txt,.csv,text/plain,text/csv" class="hidden" onchange="app.handleSquadFile(event)"></label>
+                            <button onclick="app.loadExampleSquad()" class="w-full text-xs text-lasalle-yellow underline min-h-[44px]">Probar con jugadores de ejemplo</button>
+                        ` : `
+                            <p class="text-sm text-white font-bold">${starters.length} titulares · ${subs.length} en banquillo${unconv.length ? ' · ' + unconv.length + ' no convocados' : ''}</p>
+                            <p class="text-xs text-slate-300">Capitán: ${(() => { const c = this.state.squad.find(p => p.captain); return c ? esc(c.name) : 'sin elegir'; })()}</p>
+                            <button onclick="app.openConvocatoria()" class="w-full bg-lasalle-yellow text-lasalle-darkblue font-black py-3 rounded-2xl text-sm min-h-[48px]"><i class="fa-solid fa-clipboard-list mr-1"></i> Hacer la convocatoria</button>
+                        `}
                     </div>
+
+                    <div class="text-xs font-black text-slate-400 uppercase tracking-wider -mb-2">Más opciones</div>
 
                     <!-- GESTIÓN DE EQUIPO, CARGA Y DESCARGA -->
                     <div class="bg-gradient-to-r from-lasalle-blue to-slate-900 border border-lasalle-yellow/40 rounded-2xl p-4 space-y-3 shadow-xl">
                         <h2 class="text-xs font-black text-lasalle-yellow uppercase tracking-wider flex items-center justify-between">
-                            <span><i class="fa-solid fa-file-arrow-up mr-1"></i> Cargar Plantilla & Descarga</span>
+                            <span><i class="fa-solid fa-file-arrow-up mr-1"></i> Lista de jugadores</span>
                         </h2>
                         <p class="text-[11px] text-slate-300 leading-relaxed">
                             <strong>Formato (.txt o .csv):</strong> un jugador por línea; basta con el nombre (Ej: <code class="text-lasalle-yellow bg-slate-950 px-1.5 py-0.5 rounded">Juan Pérez</code>) y el dorsal es opcional. También puedes pegar la lista.
@@ -4428,9 +4814,6 @@
                                 <i class="fa-solid fa-download"></i> Descargar Plantilla
                             </button>
                         </div>
-                        <a href="https://www.ffib.es/Fed/NPcd/NFG_LstEquipos?cod_primaria=1000109&amp;Sch_Activas=1" target="_blank" rel="noopener noreferrer" class="w-full bg-slate-900 hover:bg-slate-800 text-lasalle-yellow border border-lasalle-yellow/30 font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5">
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir web de la FFIB (copiar lista de jugadores)
-                        </a>
                         <div class="pt-1">
                             <button onclick="app.openPasteSquadModal()" class="w-full bg-slate-800 hover:bg-slate-700 text-lasalle-yellow font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow">
                                 <i class="fa-solid fa-paste"></i> Pegar lista de jugadores
@@ -4438,13 +4821,13 @@
                         </div>
                         <div class="pt-1">
                             <button onclick="app.openLargeSquadModal()" class="w-full bg-slate-900 hover:bg-slate-800 text-lasalle-yellow border border-lasalle-yellow/30 font-extrabold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow">
-                                <i class="fa-solid fa-expand"></i> Gestión Ampliada de Plantilla (${this.state.squad.length} jug.)
+                                <i class="fa-solid fa-expand"></i> Editar jugadores uno a uno (${this.state.squad.length} jug.)
                             </button>
                         </div>
                     </div>
 
                     <div class="bg-lasalle-blue/40 border border-lasalle-yellow/30 rounded-2xl p-4 space-y-3">
-                        <h3 class="text-xs font-black text-lasalle-yellow uppercase">Alineación, Convocatoria y Capitán</h3>
+                        <h3 class="text-xs font-black text-lasalle-yellow uppercase">Titulares, banquillo y capitán</h3>
 
                         <div>
                             <div class="text-xs font-bold text-emerald-400 mb-1">Titulares (${starters.length}/${this.maxStarters()}) - Selecciona Capitán (C)</div>
@@ -4454,9 +4837,9 @@
                                         <span class="font-bold text-lasalle-yellow w-9">#${esc(p.number)}${this.isDupNumber(p) ? '<span class="text-rose-400 text-[9px] font-black ml-1" title="Dorsal repetido">REPETIDO</span>' : ''}${p.pending ? '<span class="text-amber-300" title="Falta completar dorsal o posición">⚠</span>' : ''}</span>
                                         <span class="flex-1 text-slate-200 truncate font-semibold">${esc(p.name)}</span>
                                         <div class="flex items-center gap-1.5">
-                                            <button onclick="app.toggleCaptain('${p.id}')" class="px-2 py-0.5 rounded text-[10px] font-bold ${p.captain ? 'bg-lasalle-yellow text-lasalle-darkblue' : 'bg-slate-800 text-slate-400'}">${p.captain ? 'Capitán (C)' : 'Hacer (C)'}</button>
+                                            <button onclick="app.toggleCaptain('${p.id}')" class="px-2 py-0.5 rounded text-[10px] font-bold ${p.captain ? 'bg-lasalle-yellow text-lasalle-darkblue' : 'bg-slate-800 text-slate-400'}">${p.captain ? 'Capitán (C)' : 'Hacer capitán'}</button>
                                             <button onclick="app.editPlayerModal('${p.id}')" class="px-1.5 py-0.5 bg-slate-800 text-lasalle-yellow rounded text-[10px]"><i class="fa-solid fa-pen"></i></button>
-                                            <button onclick="app.changePlayerStatus('${p.id}', 'bench')" class="px-1.5 py-0.5 bg-slate-800 text-slate-300 rounded text-[10px]">Banq</button>
+                                            <button onclick="app.changePlayerStatus('${p.id}', 'bench')" class="px-1.5 py-0.5 bg-slate-800 text-slate-300 rounded text-[10px]">Al banquillo</button>
                                         </div>
                                     </div>
                                 `).join('')}
@@ -4473,7 +4856,7 @@
                                         <div class="flex gap-1">
                                             <button onclick="app.editPlayerModal('${p.id}')" class="px-1.5 py-0.5 bg-slate-800 text-lasalle-yellow rounded text-[10px]"><i class="fa-solid fa-pen"></i></button>
                                             <button onclick="app.changePlayerStatus('${p.id}', 'starter')" class="px-1.5 py-0.5 bg-emerald-600/40 text-emerald-300 rounded text-[10px]">Titular</button>
-                                            <button onclick="app.changePlayerStatus('${p.id}', 'unconvoked')" class="px-1.5 py-0.5 bg-slate-800 text-rose-400 rounded text-[10px]">Fuera</button>
+                                            <button onclick="app.changePlayerStatus('${p.id}', 'unconvoked')" class="px-1.5 py-0.5 bg-slate-800 text-rose-400 rounded text-[10px]">No convocado</button>
                                         </div>
                                     </div>
                                 `).join('')}
@@ -4481,7 +4864,7 @@
                         </div>
 
                         <div>
-                            <div class="text-xs font-bold text-rose-400 mb-1">Desconvocados (${unconv.length})</div>
+                            <div class="text-xs font-bold text-rose-400 mb-1">No convocados (${unconv.length})</div>
                             <div class="space-y-1 max-h-24 overflow-y-auto">
                                 ${unconv.map(p => `
                                     <div class="flex items-center justify-between bg-slate-950/60 px-2.5 py-1 rounded-xl text-xs opacity-75">
@@ -4500,11 +4883,11 @@
                     ${this.renderSetupPitchCard()}
 
                     <!-- Botón de Iniciar Partido -->
-                    <div>
-                        <button onclick="app.startMatch()" ${!isReadyToStart ? 'disabled' : ''} class="w-full ${isReadyToStart ? 'bg-lasalle-yellow hover:bg-lasalle-yellowhover text-lasalle-darkblue cursor-pointer shadow-xl' : 'bg-slate-800 text-slate-500 cursor-not-allowed opacity-60'} font-black py-4 rounded-2xl text-sm uppercase tracking-wider transition-all">
-                            <i class="fa-solid fa-play mr-2"></i> ${isReadyToStart ? 'INICIAR PARTIDO' : '⚠️ DEBES RESETEAR PRIMERO LOS DATOS'}
+                    <div class="sticky bottom-[4.5rem] z-10 bg-slate-950/90 rounded-2xl p-1.5 backdrop-blur">
+                        <button onclick="app.startMatch()" ${!isReadyToStart ? 'disabled' : ''} class="w-full ${isReadyToStart ? 'bg-lasalle-yellow hover:bg-lasalle-yellowhover text-lasalle-darkblue cursor-pointer shadow-xl' : 'bg-slate-800 text-slate-500 cursor-not-allowed opacity-60'} font-black py-3 rounded-2xl text-sm uppercase tracking-wider transition-all">
+                            <i class="fa-solid fa-play mr-2"></i> ${isReadyToStart ? 'INICIAR PARTIDO' : '⚠️ PULSA «NUEVO PARTIDO» PRIMERO'}
                         </button>
-                        ${!isReadyToStart ? '<p class="text-[10px] text-amber-400 text-center mt-1.5 font-bold">Pulsa "Resetear / Nuevo" en el menú superior para desbloquear.</p>' : ''}
+                        ${!isReadyToStart ? '<p class="text-[10px] text-amber-400 text-center mt-1.5 font-bold">Pulsa "Nuevo partido" arriba para desbloquear.</p>' : ''}
                     </div>
                 </div>
                 `;
@@ -4589,85 +4972,17 @@
 
                     ${this.renderInjuryBar()}
 
-                    <div class="flex justify-between items-center gap-2 bg-slate-900 border border-slate-800 p-3 rounded-2xl">
-                        ${this.isLive() ? `<button onclick="app.quickInjury()" class="bg-amber-500 text-slate-950 font-extrabold px-3 py-1.5 rounded-xl text-xs flex items-center gap-1 shadow active:scale-95" aria-label="Jugador lesionado: cuenta atrás de 1 minuto">
-                            🩹 Lesión 1'
-                        </button>` : ''}
-                        ${(this.state.match.status !== 'setup' && this.state.match.status !== 'finished') ? `<button onclick="app.openNotesModal()" class="bg-slate-800 border border-slate-600 text-white font-extrabold px-2.5 py-1.5 rounded-xl text-xs flex items-center gap-1 active:scale-95" aria-label="Notas temporales del partido">📝<span id="notes-badge" class="text-lasalle-yellow">${(this.state.tempNotes || []).length || ''}</span></button>` : ''}
-                        <div class="text-xs font-bold text-slate-300 hidden min-[380px]:block">
-                            <i class="fa-solid fa-bell text-lasalle-yellow mr-1"></i> Alarma
-                        </div>
-                        <button onclick="app.openCustomAlarmModal()" class="bg-lasalle-yellow hover:bg-lasalle-yellowhover text-lasalle-darkblue font-extrabold px-3 py-1.5 rounded-xl text-xs flex items-center gap-1 shadow">
-                            <i class="fa-solid fa-clock"></i> Fijar Alarma
-                        </button>
-                    </div>
-
-                    ${this.renderDueBanners()}
-
-                    ${this.renderFoulsBar()}
-
-                    ${this.isLive() ? `
                     <div>
-                        <h4 class="text-xs font-extrabold text-emerald-300 uppercase tracking-wider mb-2"><i class="fa-solid fa-bolt mr-1"></i> Registro rápido (1 toque)</h4>
-                        <div class="grid grid-cols-3 gap-2">
-                            <button onclick="app.openQuickPicker('goal')" class="bg-emerald-600 text-white py-4 rounded-2xl font-black text-xs flex flex-col items-center gap-1 active:scale-95"><span class="text-xl leading-none">⚽</span>Gol nuestro</button>
-                            <button onclick="app.quickGoalRival()" class="bg-rose-800 text-white py-4 rounded-2xl font-black text-xs flex flex-col items-center gap-1 active:scale-95"><span class="text-xl leading-none">⚽</span>Gol rival</button>
-                            <button onclick="app.openQuickPicker('card')" class="bg-amber-500 text-slate-950 py-4 rounded-2xl font-black text-xs flex flex-col items-center gap-1 active:scale-95"><span class="text-xl leading-none">🟨</span>Tarjeta</button>
+                        <div class="grid grid-cols-4 gap-2">
+                            <button onclick="${this.isLive() ? "app.openQuickPicker('goal')" : "app.openModal('goal_home')"}" class="bg-emerald-600 text-white py-4 rounded-2xl font-black text-xs flex flex-col items-center gap-1 active:scale-95 min-h-[72px]"><span class="text-xl leading-none">⚽</span>Gol</button>
+                            <button onclick="${this.isLive() ? "app.openQuickPicker('card')" : "app.openModal('card_home')"}" class="bg-amber-500 text-slate-950 py-4 rounded-2xl font-black text-xs flex flex-col items-center gap-1 active:scale-95 min-h-[72px]"><span class="text-xl leading-none">🟨</span>Tarjeta</button>
+                            <button onclick="${f8 ? "app.openModal('sub_home')" : "app.openQuickSub()"}" class="bg-teal-600 text-white py-4 rounded-2xl font-black text-xs flex flex-col items-center gap-1 active:scale-95 min-h-[72px]"><span class="text-xl leading-none">🔁</span>${f8 ? (this.isBreak() ? 'Cambios' : 'Lesión') : 'Cambio'}</button>
+                            <button onclick="app.openModal('note')" class="bg-slate-800 text-white py-4 rounded-2xl font-black text-xs flex flex-col items-center gap-1 active:scale-95 min-h-[72px]"><span class="text-xl leading-none">📝</span>Nota</button>
                         </div>
-                        <p class="text-[10px] text-slate-500 mt-1.5">Se guarda con el minuto actual. Después puedes añadir asistencia o corregir desde el aviso o la Cronología.</p>
-                    </div>` : ''}
+                        <button onclick="${this.isLive() ? 'app.quickGoalRival()' : "app.openModal('goal_away')"}" class="mt-2 w-full bg-rose-800 text-white py-3 rounded-2xl font-black text-xs min-h-[48px]">⚽ Gol del rival</button>
+                    </div>
 
                     ${this.renderUndoButton()}
-
-                    ${f8 ? '' : this.renderPlannerCard()}
-
-                    <div class="${f8 ? 'hidden' : 'grid'} grid-cols-2 gap-3">
-                        <div class="bg-lasalle-blue/40 border border-slate-800 p-3 rounded-2xl flex items-center justify-between">
-                            <div>
-                                <div class="text-[10px] uppercase font-bold text-slate-400">Ventanas Local</div>
-                                <div class="text-lg font-black text-lasalle-yellow">${this.state.windows.home.used} / 3 usadas</div>
-                            </div>
-                            <i class="fa-solid fa-right-left text-lasalle-yellow text-sm"></i>
-                        </div>
-                        <div class="bg-lasalle-blue/40 border border-slate-800 p-3 rounded-2xl flex items-center justify-between">
-                            <div>
-                                <div class="text-[10px] uppercase font-bold text-slate-400">Ventanas Visitante</div>
-                                <div class="text-lg font-black text-rose-400">${this.state.windows.away.used} / 3 usadas</div>
-                            </div>
-                            <i class="fa-solid fa-right-left text-rose-400 text-sm"></i>
-                        </div>
-                    </div>
-
-                    <div>
-                        <h4 class="text-xs font-extrabold text-lasalle-yellow uppercase tracking-wider mb-2">Acciones Mi Equipo</h4>
-                        <div class="grid grid-cols-4 gap-2">
-                            <button onclick="app.openModal('goal_home')" class="bg-emerald-600 text-white p-3 rounded-2xl flex flex-col items-center justify-center font-black text-[10px]">
-                                <i class="fa-solid fa-futbol text-lg mb-1"></i> Gol Nuestro
-                            </button>
-                            <button onclick="app.openModal('sub_home')" class="bg-teal-600 text-white p-3 rounded-2xl flex flex-col items-center justify-center font-black text-[10px]">
-                                <i class="fa-solid fa-right-left text-lg mb-1"></i> ${f8 ? (this.isBreak() ? 'Cambios' : 'Lesión') : 'Cambio'}
-                            </button>
-                            <button onclick="app.openModal('card_home')" class="bg-amber-500 text-slate-950 p-3 rounded-2xl flex flex-col items-center justify-center font-black text-[10px]">
-                                <i class="fa-solid fa-square text-lg mb-1"></i> Tarjeta
-                            </button>
-                            <button onclick="app.openModal('note')" class="bg-slate-800 text-white p-3 rounded-2xl flex flex-col items-center justify-center font-black text-[10px]">
-                                <i class="fa-solid fa-pen text-lg mb-1"></i> Nota
-                            </button>
-                        </div>
-
-                        <h4 class="text-xs font-extrabold text-rose-400 uppercase tracking-wider mt-3 mb-2">Acciones del Rival</h4>
-                        <div class="grid grid-cols-3 gap-2">
-                            <button onclick="app.openModal('goal_away')" class="bg-rose-900/60 border border-rose-700/50 text-rose-100 p-2 rounded-xl font-bold text-xs">
-                                <i class="fa-solid fa-futbol text-rose-400"></i> Gol Rival
-                            </button>
-                            <button onclick="app.openModal('card_away')" class="bg-amber-900/40 border border-amber-600/50 text-amber-200 p-2 rounded-xl font-bold text-xs">
-                                <i class="fa-solid fa-square text-amber-400"></i> Tarjeta Rival
-                            </button>
-                            <button onclick="app.openModal('sub_away')" class="bg-slate-800 border border-slate-700 text-slate-200 p-2 rounded-xl font-bold text-xs">
-                                <i class="fa-solid fa-right-left text-slate-400"></i> Cambio Rival
-                            </button>
-                        </div>
-                    </div>
 
                     <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3">
                         <div class="flex items-center justify-between mb-2">
@@ -4696,6 +5011,67 @@
                                 </button>`).join('')}
                         </div>` : ''}
                     </div>
+
+                    <details class="bg-slate-900 border border-slate-800 rounded-2xl p-3" ${this._moreOpen ? 'open' : ''} ontoggle="app._moreOpen=this.open">
+                        <summary class="text-xs font-extrabold text-lasalle-yellow uppercase tracking-wider cursor-pointer min-h-[44px] flex items-center"><i class="fa-solid fa-ellipsis mr-2"></i> Más (lesionado, avisos, cambios previstos, rival)</summary>
+                        <div class="space-y-3 mt-3">
+                    <div class="flex justify-between items-center gap-2 bg-slate-900 border border-slate-800 p-3 rounded-2xl">
+                        ${this.isLive() ? `<button onclick="app.quickInjury()" class="bg-amber-500 text-slate-950 font-extrabold px-3 py-1.5 rounded-xl text-xs flex items-center gap-1 shadow active:scale-95" aria-label="Jugador lesionado: cuenta atrás de 1 minuto">
+                            🩹 Lesionado (1 min fuera)
+                        </button>` : ''}
+                        ${(this.state.match.status !== 'setup' && this.state.match.status !== 'finished') ? `<button onclick="app.openNotesModal()" class="bg-slate-800 border border-slate-600 text-white font-extrabold px-2.5 py-1.5 rounded-xl text-xs flex items-center gap-1 active:scale-95" aria-label="Notas temporales del partido">📝<span id="notes-badge" class="text-lasalle-yellow">${(this.state.tempNotes || []).length || ''}</span></button>` : ''}
+                        <div class="text-xs font-bold text-slate-300 hidden min-[380px]:block">
+                            <i class="fa-solid fa-bell text-lasalle-yellow mr-1"></i> Alarma
+                        </div>
+                        <button onclick="app.openCustomAlarmModal()" class="bg-lasalle-yellow hover:bg-lasalle-yellowhover text-lasalle-darkblue font-extrabold px-3 py-1.5 rounded-xl text-xs flex items-center gap-1 shadow">
+                            <i class="fa-solid fa-clock"></i> Avisarme en un minuto
+                        </button>
+                    </div>
+
+
+                    ${this.renderDueBanners()}
+
+                    ${this.renderFoulsBar()}
+
+
+                    ${f8 ? '' : this.renderPlannerCard()}
+
+
+                    <div class="${f8 ? 'hidden' : 'grid'} grid-cols-2 gap-3">
+                        <div class="bg-lasalle-blue/40 border border-slate-800 p-3 rounded-2xl flex items-center justify-between">
+                            <div>
+                                <div class="text-[10px] uppercase font-bold text-slate-400">Ventanas de cambio · local <button onclick="event.stopPropagation();app.showWindowsHelp()" aria-label="¿Qué son las ventanas?" class="ml-1 w-6 h-6 rounded-full bg-slate-800 text-lasalle-yellow text-xs font-black inline-flex items-center justify-center align-middle">?</button></div>
+                                <div class="text-lg font-black text-lasalle-yellow">${this.state.windows.home.used} / 3 usadas</div>
+                            </div>
+                            <i class="fa-solid fa-right-left text-lasalle-yellow text-sm"></i>
+                        </div>
+                        <div class="bg-lasalle-blue/40 border border-slate-800 p-3 rounded-2xl flex items-center justify-between">
+                            <div>
+                                <div class="text-[10px] uppercase font-bold text-slate-400">Ventanas de cambio · rival <button onclick="event.stopPropagation();app.showWindowsHelp()" aria-label="¿Qué son las ventanas?" class="ml-1 w-6 h-6 rounded-full bg-slate-800 text-lasalle-yellow text-xs font-black inline-flex items-center justify-center align-middle">?</button></div>
+                                <div class="text-lg font-black text-rose-400">${this.state.windows.away.used} / 3 usadas</div>
+                            </div>
+                            <i class="fa-solid fa-right-left text-rose-400 text-sm"></i>
+                        </div>
+                    </div>
+
+
+                            <div>
+                        <h4 class="text-xs font-extrabold text-rose-400 uppercase tracking-wider mt-3 mb-2">Rival</h4>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button onclick="app.openModal('goal_away')" class="bg-rose-900/60 border border-rose-700/50 text-rose-100 p-2 rounded-xl font-bold text-xs">
+                                <i class="fa-solid fa-futbol text-rose-400"></i> Gol Rival
+                            </button>
+                            <button onclick="app.openModal('card_away')" class="bg-amber-900/40 border border-amber-600/50 text-amber-200 p-2 rounded-xl font-bold text-xs">
+                                <i class="fa-solid fa-square text-amber-400"></i> Tarjeta Rival
+                            </button>
+                            <button onclick="app.openModal('sub_away')" class="bg-slate-800 border border-slate-700 text-slate-200 p-2 rounded-xl font-bold text-xs">
+                                <i class="fa-solid fa-right-left text-slate-400"></i> Cambio Rival
+                            </button>
+                        </div>
+
+                            </div>
+                        </div>
+                    </details>
 
                     <div class="flex gap-2">
                         <button onclick="app.finishMatch()" class="flex-1 bg-rose-600 text-white font-black py-3 rounded-2xl text-xs uppercase tracking-wider">
@@ -4743,7 +5119,7 @@
                                         ? `<span class="text-[10px] text-teal-300 font-semibold bg-teal-950 px-1.5 py-0.5 rounded" title="Entró en el descanso"><i class="fa-solid fa-arrow-right-to-bracket"></i> Entró en el descanso</span>`
                                         : `<span class="text-[10px] text-teal-300 font-semibold" title="Entró en min ${p.inMinute}"><i class="fa-solid fa-arrow-right-to-bracket"></i> ${p.inMinute}'</span>`) : ''}
 
-                                    ${!isMatchStarted ? `<button onclick="app.toggleCaptain('${p.id}')" class="px-2 py-0.5 bg-slate-800 text-lasalle-yellow rounded text-[10px]">${p.captain ? 'Quitar (C)' : 'Hacer (C)'}</button>` : ''}
+                                    ${!isMatchStarted ? `<button onclick="app.toggleCaptain('${p.id}')" class="px-2 py-0.5 bg-slate-800 text-lasalle-yellow rounded text-[10px]">${p.captain ? 'Quitar capitán' : 'Hacer capitán'}</button>` : ''}
                                     ${!isMatchStarted ? `<button onclick="app.editPlayerModal('${p.id}')" class="text-slate-400"><i class="fa-solid fa-pen"></i></button>` : ''}
                                 </div>
                             </div>
@@ -4844,7 +5220,7 @@
                         ${this.state.match.status === 'finished' ? `<button onclick="app.switchTab('setup')" class="bg-slate-800 text-lasalle-yellow px-2.5 py-1 rounded-lg text-xs font-bold border border-lasalle-yellow/30"><i class="fa-solid fa-arrow-left"></i> Configuración</button>` : ''}
                     </h2>
 
-                    <button onclick="app.openShare(null)" class="w-full bg-emerald-600 text-white font-black py-3 rounded-xl text-xs flex items-center justify-center gap-1.5"><i class="fa-solid fa-file-pdf"></i> Compartir resumen en PDF</button>
+                    <button onclick="app.openShare(null)" class="w-full bg-emerald-600 text-white font-black py-3 rounded-xl text-xs flex items-center justify-center gap-1.5"><i class="fa-solid fa-file-pdf"></i> Enviar resumen en PDF en PDF</button>
 
                     <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl space-y-2">
                         <div class="text-xs font-bold text-lasalle-yellow">RESUMEN DEL ENCUENTRO (${esc(this.state.match.competition || 'Competición')})</div>
@@ -4914,29 +5290,29 @@
 
                     section('fa-list-check', '1. Antes del partido (pantalla Inicio)', steps([
                         '<b>Datos del partido:</b> pulsa <b>LOCAL</b> o <b>VISITANTE</b> según jueguen <i>tu equipo</i>. Escribe el nombre del equipo local y del visitante, la competición, la jornada, la fecha y los minutos de cada parte.',
-                        '<b>Plantilla:</b> añade jugadores a mano en "Gestión Ampliada de Plantilla", sube un archivo .txt/.csv con el formato <code class="text-lasalle-yellow">9 Juan Pérez</code> (dorsal y nombre en cada línea), o <b>pega una lista</b> copiada de cualquier sitio (botón "Pegar lista de jugadores").',
-                        '<b>Convocatoria:</b> pasa a cada jugador a <b>Titular</b>, <b>Banquillo</b> o <b>Fuera</b>. Lo normal son 11 titulares (8 en Fútbol 8). Marca la <b>C</b> en el capitán.',
-                        '<b>Voz:</b> elige si quieres avisos por voz del minuto y cada cuánto.',
+                        '<b>Lista de jugadores:</b> añade jugadores a mano en "Editar jugadores uno a uno", sube un archivo .txt/.csv con el formato <code class="text-lasalle-yellow">9 Juan Pérez</code> (dorsal y nombre en cada línea), o <b>pega una lista</b> copiada de cualquier sitio (botón "Pegar una lista").',
+                        '<b>Convocatoria:</b> pasa a cada jugador a <b>Titular</b>, <b>Al banquillo</b> o <b>No convocado</b>. Lo normal son 11 titulares (8 en Fútbol 8). Marca la <b>C</b> en el capitán.',
+                        '<b>Avisos:</b> en Ajustes → Avisos eliges si quieres avisos por voz del minuto y cada cuánto.',
                         'Pulsa <b>Iniciar Partido</b>. El cronómetro empieza en ese momento.'
-                    ]) + `<p class="text-slate-400">Si el partido anterior ya terminó, pulsa antes <b>Resetear / Nuevo</b>: te preguntará si quieres conservar la plantilla (recomendado) o volver a la de ejemplo.</p>`),
+                    ]) + `<p class="text-slate-400">Si el partido anterior ya terminó, pulsa antes <b>Nuevo partido</b>: te preguntará si quieres conservar la plantilla (recomendado) o volver a la de ejemplo.</p>`),
 
                     section('fa-paste', '2. Cargar la plantilla del equipo', bullets([
                         '<b>Pegar lista:</b> copia los jugadores desde donde los tengas (una web, Excel, un documento, WhatsApp) y pulsa <b>Pegar lista de jugadores</b>. Revisa la lista que aparece y elige <b>Sustituir plantilla</b> o <b>Añadir a la plantilla actual</b>.',
                         '<b>Archivo:</b> con <b>Subir Fichero</b> puedes cargar un .txt o un .csv con la lista de jugadores.',
-                        '<b>A mano:</b> en <b>Gestión Ampliada de Plantilla</b> añades, editas o borras jugadores.',
+                        '<b>A mano:</b> en <b>Editar jugadores uno a uno</b> añades, editas o borras jugadores.',
                         '<b>Formatos válidos:</b> basta con <b>el nombre</b>, uno por línea (<code class="text-lasalle-yellow">Juan Pérez</code>). También vale con dorsal (<code class="text-lasalle-yellow">9 Juan Pérez</code>) o una tabla con columnas Dorsal, Jugador y Posición. "Pérez García, Juan" se convierte en "Juan Pérez García".',
                         '<b>Completar antes de empezar:</b> los jugadores sin dorsal o posición llevan un <b>⚠</b>. Pulsa el lápiz de cada uno para poner su dorsal y posición; el aviso desaparece al guardar. Si inicias el partido con ⚠, la app te lo recordará.'
                     ]) + `<p class="text-slate-400">Comprueba los nombres antes de confirmar: si la lista no trae dorsal, la app asigna uno provisional (marcado con *) que debes corregir.</p>`),
 
-                    section('fa-gauge-high', '3. Durante el partido (pestaña Directo)', bullets([
+                    section('fa-gauge-high', '3. Durante el partido (pestaña Partido)', bullets([
                         '<b>Cronómetro:</b> botón <b>Pausar / Reanudar</b>. Sigue contando aunque el móvil se bloquee.',
                         '<b>Gol nuestro:</b> elige goleador, tipo (normal, penalti, falta directa, propia puerta), asistencia (opcional) y minuto. En <i>propia puerta</i> el gol suma para el rival y no cuenta al jugador.',
                         '<b>Gol rival:</b> indica dorsal (opcional), tipo y minuto. Si es <i>propia puerta</i> del rival, el gol suma para tu equipo.',
                         '<b>Tarjetas:</b> amarilla, doble amarilla (expulsión) o roja directa. Un jugador con una amarilla solo puede recibir la doble amarilla o la roja. El expulsado sale del campo.',
-                        '<b>Cambios:</b> pulsa <b>Añadir otro cambio</b> para hacer varios cambios a la vez; todos cuentan como <u>una</u> ventana. La casilla <b>"Cuenta como ventana"</b> permite hacer un cambio sin consumir ventana (en el descanso viene desmarcada). Hay 3 ventanas por equipo.',
+                        '<b>Cambios:</b> pulsa <b>Cambio</b>, toca al jugador que sale y luego al que entra (2 toques, gasta ventana salvo en el descanso). Para varios a la vez usa <b>Varios cambios a la vez</b> y <b>Añadir otro cambio</b> para hacer varios cambios a la vez; todos cuentan como <u>una</u> ventana. La casilla <b>"Es un cambio normal (gasta una ventana)"</b> permite hacer un cambio sin consumir ventana (en el descanso viene desmarcada). Hay 3 ventanas por equipo.',
                         '<b>Cambios, tarjetas y goles del rival:</b> se anotan con el dorsal, sin necesidad de tener su plantilla.',
                         '<b>Notas:</b> añade comentarios con su minuto.',
-                        '<b>Alarma de voz puntual:</b> programa un aviso hablado para un minuto concreto.',
+                        '<b>Avisarme en un minuto:</b> (en Partido → Más) programa un aviso hablado para un minuto concreto.',
                         '<b>Deshacer:</b> el botón rojo "Deshacer último" revierte el último evento (hasta 10 seguidos): marcador, jugadores y ventanas.'
                     ])),
 
@@ -4947,18 +5323,18 @@
                     ])),
 
                     section('fa-table-columns', '5. Las pestañas de abajo', bullets([
-                        '<b>Directo:</b> marcador, reloj y botones de eventos.',
-                        '<b>Plantilla:</b> quién está en el campo, banquillo y expulsados.',
+                        '<b>Partido:</b> marcador, reloj, botones de eventos y jugadores en juego.',
+                        '<b>Jugadores:</b> quién está en el campo, banquillo y expulsados.',
                         '<b>Cronología:</b> todos los sucesos ordenados por minuto.',
-                        '<b>Acta / PDF:</b> resumen, estadísticas de cada jugador (minutos, goles, asistencias, tarjetas), resumen en PDF visual para compartir y exportación a hoja de cálculo.'
+                        '<b>Resumen:</b> resumen, estadísticas de cada jugador (minutos, goles, asistencias, tarjetas), resumen en PDF visual para compartir y exportación a hoja de cálculo.'
                     ])),
 
-                    section('fa-clock-rotate-left', '6. Histórico de partidos', bullets([
-                        'Cada partido que finalizas se guarda solo. También puedes pulsar <b>Guardar en el histórico</b> en la pestaña Acta / PDF.',
-                        'Entra desde el botón <b>Histórico de partidos</b> de la pantalla Inicio: verás el balance (victorias, empates, derrotas, goles) y la lista por fecha.',
+                    section('fa-clock-rotate-left', '6. Partidos guardados', bullets([
+                        'Cada partido que finalizas se guarda solo. También puedes pulsar <b>Guardar en el histórico</b> en la pestaña Resumen.',
+                        'Entra desde el botón <b>Partidos guardados</b> de la pantalla Inicio: verás el balance (victorias, empates, derrotas, goles) y la lista por fecha.',
                         'Pulsa un partido para ver su marcador, las estadísticas de cada jugador y la cronología. Desde ahí puedes compartirlo (texto o PDF visual), enviarlo a otro móvil como archivo o eliminarlo.',
-                        '<b>Enviar partidos a otro móvil:</b> marca uno o varios partidos en el Histórico y pulsa <b>Enviar</b>. Se genera un archivo que la otra persona importa en su app (Histórico → Importar copia). También acepta una copia completa: solo coge los partidos. Los jugadores se unen por nombre a sus fichas.',
-                        '<b>Copia de seguridad:</b> "Exportar copia" descarga todo el histórico en un archivo; "Importar copia" lo recupera (por ejemplo en otro móvil) sin duplicar partidos.'
+                        '<b>Enviar partidos a otro móvil:</b> marca uno o varios partidos en Partidos guardados y pulsa <b>Enviar</b>. Se genera un archivo que la otra persona importa en su app (Partidos guardados → Recibir partidos). También acepta una copia completa: solo coge los partidos. Los jugadores se unen por nombre a sus fichas.',
+                        '<b>Copia de seguridad:</b> "Enviar partidos" descarga todo el histórico en un archivo; "Importar copia" lo recupera (por ejemplo en otro móvil) sin duplicar partidos.'
                     ])),
 
                     section('fa-wifi', '7. Uso sin conexión (sin cobertura)', steps([
@@ -4979,9 +5355,9 @@
 
                     section('fa-cloud', 'Modo online (equipo en la nube)', bullets([
                         '<b>Para qué sirve:</b> compartir el <b>histórico de partidos y las convocatorias</b> del equipo con un código, sin enviar archivos. El partido en directo sigue funcionando sin conexión.',
-                        '<b>Activarlo:</b> Inicio → Configuraciones y copias → <b>Modo online</b>. El responsable pulsa <b>Crear un equipo online</b> (necesita la clave de alta) y obtiene dos códigos: <b>edición</b> (entrenadores) y <b>solo lectura</b> (delegados, familias). Los demás usan <b>Entrar con un código</b>.',
+                        '<b>Activarlo:</b> Ajustes y copias → <b>Modo online</b>. El responsable pulsa <b>Crear un equipo online</b> (necesita la clave de alta) y obtiene dos códigos: <b>edición</b> (entrenadores) y <b>solo lectura</b> (delegados, familias). Los demás usan <b>Entrar con un código</b>.',
                         '<b>Sincronización:</b> al terminar un partido se sube solo; al abrir la app se baja lo nuevo. También puedes pulsar <b>Sincronizar ahora</b>. Lo que borres en un dispositivo no se borra en la nube.',
-                        '<b>Convocatorias:</b> en Convocatoria, <b>Subir esta convocatoria</b> y <b>Ver las del equipo</b> (abrir, copiar o publicar).',
+                        '<b>Convocatorias:</b> en Convocatoria, <b>Subir esta convocatoria</b> y <b>Ver las del equipo</b> (abrir, copiar o usar en el partido).',
                         '<b>Seguridad:</b> quien tenga el código puede ver los datos. Si se filtra, usa <b>Cambiar códigos</b>. <b>Borrar el equipo</b> elimina todo de la nube. Pide el visto bueno del club: hay datos de menores.'
                     ])),
 
@@ -4990,29 +5366,29 @@
                         '<b>Pizarra:</b> toca una posición del campo y se abre una ventana con los jugadores del <b>banquillo</b> y los <b>no convocados</b>: toca uno y se coloca. Si la posición ya tiene jugador, desde la misma ventana lo pasas a banquillo, no convocado, capitán o editas su dorsal y nombre. Para <b>arrastrar</b> una ficha de las listas, mantenla pulsada un momento y muévela al campo, o entre Banquillo y No convocados (si te acercas al borde de la pantalla, se desplaza sola).',
                         '<b>Varios a la vez:</b> en Banquillo o No convocados pulsa <b>Seleccionar varios</b>, toca los jugadores (o «Todos») y usa la barra inferior: <b>→ No convocados</b> o <b>→ Banquillo</b>. Se puede deshacer.',
                         '<b>Validación:</b> avisa si faltan titulares, portero, dorsales o hay dorsales repetidos, o si falta la categoría, la jornada o el rival.',
-                        '<b>Publicar en este dispositivo:</b> actualiza la plantilla, los dorsales, la alineación y los datos del partido en Inicio. Solo se puede con el partido sin empezar (pulsa antes "Resetear / Nuevo" si hay uno terminado).',
-                        '<b>Enviar por WhatsApp:</b> manda la convocatoria legible con un código SB360. <b>Importar:</b> en otro dispositivo, pega el mensaje completo en "Importar una convocatoria" y elige "Importar y publicar" (o "Editar" para retocarla antes).',
+                        '<b>Usar en el partido:</b> actualiza la plantilla, los dorsales, la alineación y los datos del partido en Inicio. Solo se puede con el partido sin empezar (pulsa antes "Nuevo partido" si hay uno terminado).',
+                        '<b>Calendario de la temporada:</b> en Inicio (Datos del partido), en Convocatoria y en Ajustes → Calendario. Carga el PDF de la federación (o pega su texto), elige tu equipo y toca un partido: se rellenan rival, jornada, fecha, local/visitante y el campo. Para actualizarlo, vuelve a cargar el PDF nuevo. <b>Enviar imagen por WhatsApp:</b> crea una imagen con el campo, los dorsales, el banquillo y el capitán, lista para mandar al grupo. Si tu móvil no permite compartir imágenes, se guarda en la galería para que la adjuntes. <b>Enviar como texto</b> manda la convocatoria legible con un código SB360. <b>Importar:</b> en otro dispositivo, pega el mensaje completo en "Recibir una convocatoria" y elige "Importar y publicar" (o "Editar" para retocarla antes).',
                         '<b>Cargar plantilla:</b> en la misma pantalla puedes traer jugadores desde un <b>partido del histórico</b>, desde la <b>plantilla de Inicio</b> o desde un <b>archivo</b> (.csv descargado en Inicio con "Descargar plantilla", o un .txt con la lista). Eliges entre <b>sustituir</b> la plantilla de la pizarra o <b>añadir</b> solo los que faltan.',
-                        '<b>Convocatorias publicadas:</b> quedan guardadas en el dispositivo. Puedes <b>abrirlas</b>, <b>publicarlas otra vez</b> o <b>copiarlas para un partido nuevo</b> (mismos jugadores y alineación, rival vacío, jornada +1): la anterior no se modifica.'
+                        '<b>Convocatorias usadas:</b> quedan guardadas en el dispositivo. Puedes <b>abrirlas</b>, <b>usarlas otra vez en el partido</b> o <b>copiarlas para un partido nuevo</b> (mismos jugadores y alineación, rival vacío, jornada +1): la anterior no se modifica.'
                     ])),
 
                     section('fa-bolt', '8. Novedades: registro rápido y herramientas del banquillo', bullets([
-                        '<b>Registro rápido:</b> en Directo, pulsa <b>Gol nuestro</b>, <b>Gol rival</b> o <b>Tarjeta</b>. Se guarda con el minuto actual y aparece un aviso para <b>añadir asistencia / editar</b> o <b>Deshacer</b>.',
-                        '<b>Toca a un jugador</b> (en Directo o en la Vista de campo) para abrir su menú: gol, amarilla, roja, cambiarlo o marcar que dio una asistencia. Tocar a un suplente lo mete en un cambio.',
+                        '<b>Anotar:</b> en Partido, pulsa <b>Gol</b>, <b>Tarjeta</b> o <b>Gol del rival</b>. Se guarda con el minuto actual y aparece un aviso para <b>añadir asistencia / editar</b> o <b>Deshacer</b>.',
+                        '<b>Toca a un jugador</b> (en Partido o en la Vista de campo) para abrir su menú: gol, amarilla, roja, cambiarlo o marcar que dio una asistencia. Tocar a un suplente lo mete en un cambio.',
                         '<b>Cronología:</b> cada suceso tiene un lápiz y una papelera. Puedes editar o borrar <b>cualquier</b> suceso (no solo el último) y el marcador, las ventanas y las estadísticas se recalculan solos. Los sucesos registrados con una versión antigua de la app no se pueden editar.',
-                        '<b>Planificar cambios:</b> en Directo, "+ Planificar" te deja anotar <b>uno o varios cambios futuros</b> (como un cambio normal, con "Añadir otro cambio"). Si pones un minuto, al llegar solo te lo <b>recuerda</b> (sonido, vibración y aviso en pantalla): <b>no se hace solo</b>. Pulsa <b>Hacer cambio</b> cuando quieras: se abre el cambio con los jugadores elegidos, lo puedes modificar y lo confirmas tú. También puedes editarlo o quitarlo.',
-                        '<b>Notas temporales:</b> el botón 📝 de Directo guarda notas rápidas solo para ti. <b>No salen en el acta, el PDF ni el histórico</b> y se borran al empezar otro partido.',
-                        '<b>Sonido en iPad/iPhone:</b> sube el volumen, quita el modo silencio y toca "Probar sonido, alarma y voz" en Inicio → Configuraciones y copias. Con "Sonido con pantalla apagada" activado las alarmas suenan aunque se bloquee la pantalla.',
-                        '<b>Pantalla encendida y vibración:</b> se activan en Inicio → botón "Configuraciones y copias". Con partido en juego el móvil no apagará la pantalla (si el navegador lo permite).',
-                        '<b>Vista de campo (opcional):</b> en Directo → "Vista de campo". Muestra tus titulares según la formación elegida. Activa "Mover jugadores" y arrástralos por el campo (también en el descanso); con el modo apagado, tocar a un jugador abre su menú. También puedes colocarlos antes del partido en Inicio → "Colocar jugadores en el campo". El que entra en un cambio ocupa el sitio del que sale.',
-                        '<b>Temporada:</b> en Histórico → "Temporada" ves los acumulados por jugador (partidos, minutos, goles, asistencias, tarjetas), con filtro de competición y orden.',
+                        '<b>Cambios previstos:</b> en Partido → Más, "+ Cambio previsto" te deja anotar <b>uno o varios cambios futuros</b> (como un cambio normal, con "Añadir otro cambio"). Si pones un minuto, al llegar solo te lo <b>recuerda</b> (sonido, vibración y aviso en pantalla): <b>no se hace solo</b>. Pulsa <b>Hacer cambio</b> cuando quieras: se abre el cambio con los jugadores elegidos, lo puedes modificar y lo confirmas tú. También puedes editarlo o quitarlo.',
+                        '<b>Notas temporales:</b> el botón 📝 Nota de Partido guarda notas rápidas solo para ti. <b>No salen en el acta, el PDF ni el histórico</b> y se borran al empezar otro partido.',
+                        '<b>Sonido en iPad/iPhone:</b> sube el volumen, quita el modo silencio y toca "Probar sonido, alarma y voz" en Ajustes y copias. Con "Avisos con pantalla apagada" activado las alarmas suenan aunque se bloquee la pantalla.',
+                        '<b>Pantalla encendida y vibración:</b> se activan en Ajustes y copias. Con partido en juego el móvil no apagará la pantalla (si el navegador lo permite).',
+                        '<b>Vista de campo (opcional):</b> en Partido → "Vista de campo". Muestra tus titulares según la formación elegida. Activa "Mover jugadores" y arrástralos por el campo (también en el descanso); con el modo apagado, tocar a un jugador abre su menú. También puedes colocarlos antes del partido en Inicio → "Colocar jugadores en el campo". El que entra en un cambio ocupa el sitio del que sale.',
+                        '<b>Temporada:</b> en Partidos guardados → "Temporada" ves los acumulados por jugador (partidos, minutos, goles, asistencias, tarjetas), con filtro de competición y orden.',
                         '<b>ID de jugador y de equipo:</b> cada jugador tiene un ID permanente (no cambia con el dorsal ni al renombrarlo) y el equipo también. Los ID salen en la plantilla descargada, en los CSV y en las copias. Al importar una lista, si un nombre ya existe en tus registros la app te propone <b>mantener su ID</b>; si no lo aceptas, se crea uno nuevo.',
-                        '<b>Inicio plegable:</b> cada tarjeta de Inicio (Datos del partido, Aviso por voz, Cargar plantilla, Alineación) se pliega y se despliega tocando su título. La app recuerda lo que dejaste abierto. "Plegar todo" y "Desplegar todo" están arriba.',
-                        '<b>Recorrido guiado:</b> Inicio → Configuraciones y copias → "Recorrido guiado de la app" lo repite cuando quieras. Se abre solo al entrar hasta que marques "No mostrar más".',
-                        '<b>Borrar datos:</b> en Histórico puedes borrar todo el histórico, y en Temporada las estadísticas de todos los jugadores o de uno solo (papelera). Antes de borrar la app te pregunta si quieres descargar una copia de seguridad. <b>Dónde se guardan los datos:</b> en este navegador y dispositivo (pulsa "¿Dónde se guardan?"); las copias descargadas van a la carpeta de descargas.',
-                        '<b>Compartir resumen:</b> en el Acta o en el detalle de un partido del histórico. Genera un <b>PDF visual de una página</b> (marcador, goles, tarjetas, cambios y tabla de jugadores) y lo envía por WhatsApp u otra app.',
-                        '<b>Informe de temporada:</b> en Histórico → Temporada, "Informe de temporada en PDF": resultados, goleadores, asistentes, minutos y tabla de jugadores del equipo y la competición elegidos.',
-                        '<b>PIN y copias:</b> en Inicio puedes poner un PIN para abrir la app y hacer una copia completa (partido + histórico). La app también guarda copias automáticas al empezar, finalizar y resetear.'
+                        '<b>Inicio plegable:</b> cada tarjeta de Inicio (Datos del partido, Lista de jugadores, Titulares y banquillo, Posiciones en el campo) se pliega y se despliega tocando su título. La app recuerda lo que dejaste abierto. "Plegar todo" y "Desplegar todo" están arriba.',
+                        '<b>Ver el recorrido:</b> Ajustes y copias → "Ver el recorrido" lo repite cuando quieras. Se abre solo al entrar hasta que marques "No mostrar más".',
+                        '<b>Borrar datos:</b> en Ajustes y copias → Borrar datos puedes borrar todo el histórico, y en Partidos guardados → Temporada las estadísticas de todos los jugadores o de uno solo (papelera). Antes de borrar la app te pregunta si quieres descargar una copia de seguridad. <b>Dónde se guardan los datos:</b> en este navegador y dispositivo (pulsa "¿Dónde se guardan?"); las copias descargadas van a la carpeta de descargas.',
+                        '<b>Enviar resumen en PDF:</b> en Resumen o en el detalle de un partido del histórico. Genera un <b>PDF visual de una página</b> (marcador, goles, tarjetas, cambios y tabla de jugadores) y lo envía por WhatsApp u otra app.',
+                        '<b>Informe de temporada:</b> en Partidos guardados → Temporada, "Informe de temporada en PDF": resultados, goleadores, asistentes, minutos y tabla de jugadores del equipo y la competición elegidos.',
+                        '<b>PIN y copias:</b> en Ajustes y copias puedes poner un PIN para abrir la app y guardar una copia (partido + histórico). La app también guarda copias automáticas al empezar, finalizar y al pulsar Nuevo partido.'
                     ])),
                     section('fa-people-group', '9. Fútbol 8 y lesiones', bullets([
                         '<b>Modalidad:</b> en Inicio, el botón <b>Modalidad</b> (junto a Desplegar todo) permite elegir <b>Fútbol 11</b> o <b>Fútbol 8</b>. En F8 son 4 cuartos (2 por parte) con la duración que elijas (10, 12, 15, 18 o los minutos que escribas) y 8 titulares.',
@@ -5021,16 +5397,16 @@
                         '<b>Minutos:</b> cada cuarto en el que un jugador está presente cuenta completo.',
                         '<b>Mínimo 2 cuartos:</b> al iniciar cada cuarto y al finalizar el partido, un aviso te dice qué jugadores no llegan o tienen que jugar todos los cuartos restantes. Debes confirmarlo para continuar.',
                         '<b>Tarjetas en F8:</b> doble amarilla o roja preguntan si la expulsión es <b>de 2 minutos</b> (el equipo juega con uno menos 2 minutos de juego; luego se completa con un suplente o vuelve el expulsado) o <b>definitiva</b> del partido.',
-                        '<b>Faltas por cuarto:</b> control compacto en Directo con − y + para Nuestro y Rival. Avisa a la 5.ª falta y desde la 6.ª es <b>doble penalti</b> a favor del otro equipo. Se reinicia cada cuarto y queda en la cronología y el acta.',
+                        '<b>Faltas por cuarto:</b> control compacto en Partido con − y + para Nuestro y Rival. Avisa a la 5.ª falta y desde la 6.ª es <b>doble penalti</b> a favor del otro equipo. Se reinicia cada cuarto y queda en la cronología y el acta.',
                         '<b>Goles:</b> eliges goleador (dorsal), asistencia y tipo, incluido <b>Doble penalti</b>.',
-                        '<b>Lesionado, 1 minuto fuera (norma 2026-27):</b> pulsa <b>🩹 Lesión 1\'</b> en Directo cuando se reanude el juego: arranca una cuenta atrás de 1 minuto sin elegir a nadie y sin bloquear el resto de funciones. El tiempo se ve en una pastilla naranja arriba a la derecha, en cualquier pestaña. Al llegar a 0 suena una alarma, vibra y avisa por voz; la pastilla verde queda hasta que pulses OK. Cada pulsación abre una cuenta nueva (varios lesionados a la vez) y con la ✕ la cancelas. También puedes asociarla a un jugador desde su menú ("Lesionado").'
+                        '<b>Lesionado, 1 minuto fuera (norma 2026-27):</b> pulsa <b>🩹 Lesionado (1 min fuera)</b> en Partido → Más cuando se reanude el juego: arranca una cuenta atrás de 1 minuto sin elegir a nadie y sin bloquear el resto de funciones. El tiempo se ve en una pastilla naranja arriba a la derecha, en cualquier pestaña. Al llegar a 0 suena una alarma, vibra y avisa por voz; la pastilla verde queda hasta que pulses OK. Cada pulsación abre una cuenta nueva (varios lesionados a la vez) y con la ✕ la cancelas. También puedes asociarla a un jugador desde su menú ("Lesionado").'
                     ])),
 
                     section('fa-circle-question', 'Problemas frecuentes', bullets([
-                        '<b>No se oye la voz:</b> sube el volumen, quita el modo silencio y comprueba que "Voz Activada" está en Sí. En iPhone la voz solo suena después de tocar la pantalla.',
-                        '<b>El botón Iniciar no responde:</b> pulsa antes Resetear / Nuevo.',
-                        '<b>Me equivoqué en un gol, cambio o tarjeta:</b> usa "Deshacer último" en la pestaña Directo o Cronología.',
-                        '<b>Importé mal la plantilla:</b> en Gestión Ampliada puedes editar o borrar jugadores, o volver a importar.',
+                        '<b>No se oye la voz:</b> sube el volumen, quita el modo silencio y comprueba que "Avisos de tiempo por voz" está en Sí (Ajustes → Avisos). En iPhone la voz solo suena después de tocar la pantalla.',
+                        '<b>El botón Iniciar no responde:</b> pulsa antes Nuevo partido.',
+                        '<b>Me equivoqué en un gol, cambio o tarjeta:</b> usa "Deshacer último" en la pestaña Partido o Cronología.',
+                        '<b>Importé mal la plantilla:</b> en Editar jugadores uno a uno puedes editar o borrar jugadores, o volver a importar.',
                         '<b>La pantalla sale sin diseño o falla el PDF sin conexión:</b> no se preparó el uso sin conexión. Ábrela con internet y sigue el apartado 7.',
                         '<b>Dorsal repetido:</b> al configurar la plantilla puedes repetir dorsales (la app solo avisa y marca REPETIDO), pero no te dejará iniciar el partido hasta que los convocados tengan dorsales distintos. Con el partido en marcha no se pueden repetir.'
                     ]))
@@ -5423,7 +5799,7 @@
                 return `
                 <div class="p-4 space-y-4 pb-16">
                     <div class="flex items-center justify-between gap-2">
-                        <h2 class="text-base font-extrabold text-lasalle-yellow"><i class="fa-solid fa-clock-rotate-left mr-1"></i> Histórico de partidos</h2>
+                        <h2 class="text-base font-extrabold text-lasalle-yellow"><i class="fa-solid fa-clock-rotate-left mr-1"></i> Partidos guardados</h2>
                         <button onclick="app.switchTab('setup')" class="bg-slate-800 text-lasalle-yellow px-2.5 py-1 rounded-lg text-xs font-bold border border-lasalle-yellow/30"><i class="fa-solid fa-arrow-left"></i> Inicio</button>
                     </div>
 
@@ -5439,17 +5815,17 @@
 
                     <div class="grid grid-cols-2 gap-2">
                         <button onclick="app.exportHistoryJSON()" class="bg-slate-800 hover:bg-slate-700 text-lasalle-yellow font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5">
-                            <i class="fa-solid fa-download"></i> Exportar copia
+                            <i class="fa-solid fa-download"></i> Enviar partidos
                         </button>
                         <label class="bg-slate-800 hover:bg-slate-700 text-lasalle-yellow font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 cursor-pointer">
-                            <i class="fa-solid fa-upload"></i> Importar partido / copia
+                            <i class="fa-solid fa-upload"></i> Recibir partidos
                             <input type="file" accept=".json,application/json" class="hidden" onchange="app.importHistoryJSON(event)">
                         </label>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         ${this.histSel.size
                             ? `<button onclick="app.askDeleteData('selected')" class="bg-rose-600 text-white border border-rose-400 font-black py-2 rounded-xl text-xs"><i class="fa-solid fa-trash mr-1"></i> Eliminar ${this.histSel.size} seleccionado${this.histSel.size > 1 ? 's' : ''}</button>`
-                            : `<button onclick="app.askDeleteData('history')" class="bg-rose-600/20 text-rose-300 border border-rose-500/40 font-bold py-2 rounded-xl text-xs"><i class="fa-solid fa-trash mr-1"></i> Borrar TODO el histórico</button>`}
+                            : `<button onclick="app.openDataInfo()" class="bg-slate-800 text-lasalle-yellow font-bold py-2.5 rounded-xl text-xs"><i class="fa-solid fa-circle-info mr-1"></i> ¿Dónde se guardan?</button>`}
                         <button onclick="app.openDataInfo()" class="bg-slate-800 text-lasalle-yellow font-bold py-2 rounded-xl text-xs"><i class="fa-solid fa-circle-info mr-1"></i> ¿Dónde se guardan?</button>
                     </div>
 
@@ -5530,7 +5906,7 @@
                             </div>`).join('')}
                     </div>
 
-                    <button onclick="app.openShare('${e.id}')" class="w-full bg-emerald-600 text-white font-black py-3 rounded-xl text-xs flex items-center justify-center gap-1.5"><i class="fa-solid fa-file-pdf"></i> Compartir resumen en PDF</button>
+                    <button onclick="app.openShare('${e.id}')" class="w-full bg-emerald-600 text-white font-black py-3 rounded-xl text-xs flex items-center justify-center gap-1.5"><i class="fa-solid fa-file-pdf"></i> Enviar resumen en PDF en PDF</button>
                     <button onclick="app.openSendMatches(['${e.id}'])" class="w-full bg-slate-800 text-emerald-300 border border-emerald-600/50 font-black py-3 rounded-xl text-xs flex items-center justify-center gap-1.5"><i class="fa-solid fa-paper-plane"></i> Enviar este partido (archivo para importar)</button>
 
                     <div class="grid grid-cols-1 gap-2">
@@ -5757,7 +6133,7 @@
 
             openPasteSquadModal() {
                 if (this.isMatchLive()) {
-                    alert('No se puede cambiar la plantilla con un partido en curso o terminado. Pulsa "Resetear / Nuevo" primero.');
+                    alert('No se puede cambiar la plantilla con un partido en curso o terminado. Pulsa "Nuevo partido" primero.');
                     return;
                 }
                 document.getElementById('modal-container').innerHTML = `
@@ -5766,7 +6142,6 @@
                             <button onclick="app.closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
                             <h3 class="font-bold text-base text-white pr-6">Pegar lista de jugadores</h3>
                             <p class="text-xs text-slate-300 leading-relaxed">Copia la lista desde donde la tengas (una web, Excel, un documento, WhatsApp…) y pégala aquí. Antes de importarla podrás revisarla.</p>
-                            <a href="https://www.ffib.es/Fed/NPcd/NFG_LstEquipos?cod_primaria=1000109&amp;Sch_Activas=1" target="_blank" rel="noopener noreferrer" class="text-xs text-lasalle-yellow underline"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>Abrir la web de la FFIB para copiar la lista</a>
                             <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-[11px] text-slate-300 leading-relaxed">
                                 <b class="text-lasalle-yellow">Formatos válidos</b><br>
                                 • <b>Solo el nombre</b>, uno por línea: <code class="text-lasalle-yellow">Juan Pérez</code><br>
@@ -6390,7 +6765,7 @@
                         <div class="bg-slate-900 border border-lasalle-yellow/40 w-full max-w-lg h-[85vh] rounded-3xl p-5 shadow-2xl relative flex flex-col">
                             <div class="flex justify-between items-center pb-3 border-b border-slate-800">
                                 <h3 class="font-black text-base text-lasalle-yellow flex items-center gap-2">
-                                    <i class="fa-solid fa-users-gear"></i> Gestión Ampliada de Plantilla (${this.state.squad.length})
+                                    <i class="fa-solid fa-users-gear"></i> Editar jugadores uno a uno (${this.state.squad.length})
                                 </h3>
                                 <button onclick="app.closeModal()" class="text-slate-400 hover:text-white p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
                             </div>
@@ -6623,7 +6998,7 @@
                             </div>
                             <label class="flex items-start gap-2 text-xs text-slate-300 bg-slate-950 border border-slate-800 rounded-xl p-2.5">
                                 <input type="checkbox" id="sub-counts" class="mt-0.5" ${isHalftime ? '' : 'checked'}>
-                                <span>Cuenta como ventana de cambios<br><span class="text-slate-500">Desmárcalo si este cambio no debe consumir ventana.</span></span>
+                                <span>Es un cambio normal (gasta una ventana)<br><span class="text-slate-500">Desmárcalo si este cambio no debe consumir ventana.</span></span>
                             </label>
                             <button onclick="app.submitSubHome()" class="w-full bg-teal-500 text-slate-950 font-bold py-3 rounded-xl text-sm">Confirmar Cambio</button>
                         </div>
@@ -6644,7 +7019,7 @@
                             </div>
                             <label class="${this.isF8() ? 'hidden' : 'flex'} items-start gap-2 text-xs text-slate-300 bg-slate-950 border border-slate-800 rounded-xl p-2.5">
                                 <input type="checkbox" id="away-sub-counts" class="mt-0.5" ${isHalftime || this.isF8() ? '' : 'checked'}>
-                                <span>Cuenta como ventana de cambios<br><span class="text-slate-500">Desmárcalo si este cambio no debe consumir ventana.</span></span>
+                                <span>Es un cambio normal (gasta una ventana)<br><span class="text-slate-500">Desmárcalo si este cambio no debe consumir ventana.</span></span>
                             </label>
                             <button onclick="app.submitSubAway()" class="w-full bg-slate-800 text-white font-bold py-3 rounded-xl text-sm">Guardar Cambio Rival</button>
                         </div>
@@ -6989,7 +7364,7 @@
             registerHomeSub(pairs, counts, min, extra) {
                 const isHalftime = this.isBreak();
                 if (counts && this.state.windows.home.used >= 3) {
-                    alert('Ya se han usado las 3 ventanas de cambios. Si este cambio no debe contar como ventana, desmarca "Cuenta como ventana de cambios".');
+                    alert('Ya se han usado las 3 ventanas de cambios. Si este cambio no debe contar como ventana, desmarca "Es un cambio normal (gasta una ventana)".');
                     return null;
                 }
                 const before = this.fieldPositions();
@@ -7027,7 +7402,7 @@
                 const countsEl = document.getElementById('away-sub-counts');
                 const counts = !this.isF8() && !!(countsEl && countsEl.checked);
                 if (counts && this.state.windows.away.used >= 3) {
-                    alert('Ya se han usado las 3 ventanas rivales. Si este cambio no debe contar como ventana, desmarca "Cuenta como ventana de cambios".');
+                    alert('Ya se han usado las 3 ventanas rivales. Si este cambio no debe contar como ventana, desmarca "Es un cambio normal (gasta una ventana)".');
                     return;
                 }
                 const rows = Array.from(document.querySelectorAll('#away-sub-rows .away-sub-row'));
@@ -7367,7 +7742,7 @@
             }
         }
 
-        console.info('StatBench360 - versión generada: 2026-12-03 22:12 (Europe/Madrid)');
+        console.info('StatBench360 - versión generada: 2026-12-04 00:20 (Europe/Madrid)');
         const app = new FutStatApp();
         app.initOffline();
     </script>

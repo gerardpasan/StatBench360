@@ -19,10 +19,12 @@ Aplicación web para que el entrenador lleve las **estadísticas y el seguimient
 - **Acta:** estadísticas completas, PDF, CSV y **resumen en PDF visual** de una página para compartir (dirección del equipo). En Temporada, **informe de temporada en PDF**.
 - **Fútbol 8:** elige la modalidad en Inicio. 4 cuartos de duración configurable, 8 titulares, cambios solo en las pausas (varios a la vez) y por lesión durante el cuarto, minutos por cuartos completos, control compacto de faltas por cuarto (doble penalti a partir de la 6.ª), expulsiones de 2 minutos o definitivas, doble amarilla y aviso de mínimo 2 cuartos por jugador.
 - **Lesionados (norma 2026-27):** botón 🩹 *Lesión 1'* en Directo (solo durante el partido): un toque arranca una cuenta atrás de 1 minuto, visible en una pastilla flotante en cualquier pestaña, con alarma de sonido, voz y vibración al cumplirse.
+- **Novedades v26–v30:** nombres más claros (Partido / Jugadores / Cronología / Resumen, "Nuevo partido", "Partidos guardados", "Ajustes y copias"); letra y botones más grandes; plantilla vacía al empezar (pegar lista, subir archivo o ejemplo); pantalla de Inicio en pasos (Datos, Jugadores, Iniciar) con barra inferior propia; pantalla Partido con Gol/Tarjeta/Cambio/Nota arriba, **cambio en 2 toques** y bloque "Más"; Ajustes agrupados con una sola pantalla de **Avisos**; **convocatoria como imagen para WhatsApp**. Se ha quitado el enlace a la FFIB.
+- **Calendario de la temporada (v31):** carga el PDF de la federación (o pega su texto), elige tu equipo y, desde Inicio o Convocatoria, toca un partido para traer rival, jornada, fecha, local/visitante y campo. Actualizar = cargar el PDF nuevo (se sustituyen las jornadas que traiga). Leer el PDF necesita conexión la primera vez; sin conexión, pega el texto.
 - **Enviar partidos por WhatsApp:** en el Histórico marca uno o varios partidos y envía un archivo que otra persona importa en su app. Los jugadores se unen por nombre a sus fichas.
 - **Histórico y temporada:** partidos guardados y acumulados por jugador (por ID, no por dorsal), con filtros.
 - **Notas temporales** durante el partido (no entran en el acta ni en el resumen).
-- **Datos:** copias de seguridad completas bajo demanda (Configuraciones y copias), copias automáticas, PIN opcional y borrado de datos con aviso previo. Al guardar una copia o la plantilla puedes **elegir dónde guardarla**.
+- **Datos:** copias de seguridad completas bajo demanda (Ajustes y copias), copias automáticas, PIN opcional y borrado de datos con aviso previo. Al guardar una copia o la plantilla puedes **elegir dónde guardarla**.
 - **Recorrido guiado** para usuarios nuevos, con opción "No mostrar más", y manual integrado (botón **?** de la cabecera).
 - **Pantalla encendida y vibración** durante el partido (si el navegador lo permite).
 
@@ -59,7 +61,7 @@ Permite que varios entrenadores o delegados compartan el histórico y las convoc
 2. En **SQL Editor** pega `supabase_statbench360.sql`, cambia `CAMBIA_ESTA_CLAVE` por tu **clave de alta** y pulsa **Run**.
 3. En `index.html` están las constantes `SB_URL` y `SB_KEY` con la URL del proyecto y la clave *publishable* (pública por diseño). Si usas otro proyecto, cámbialas por las tuyas. Nunca pongas la clave `service_role`, la `secret` ni la contraseña de la base de datos.
 
-**Uso en la app:** Inicio → Configuraciones y copias → **☁ Modo online**.
+**Uso en la app:** Inicio → Ajustes y copias → **☁ Modo online**.
 
 - **Crear un equipo online:** pide la clave de alta y genera dos códigos: **edición** (entrenadores) y **solo lectura** (delegados, familias).
 - **Entrar con un código:** en cada dispositivo. Con el código de solo lectura no se puede subir nada.
