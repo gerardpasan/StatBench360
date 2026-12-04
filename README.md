@@ -85,7 +85,7 @@ Permite que varios entrenadores o delegados compartan el histórico y las convoc
 - **Crear un equipo online:** pide la clave de alta y genera dos códigos: **edición** (entrenadores) y **solo lectura** (delegados, familias).
 - **Entrar con un código:** en cada dispositivo. Con el código de solo lectura no se puede subir nada.
 - **Sincronización:** al guardar un partido se sube solo; al abrir la app o volver a ella se baja lo nuevo. También hay "Sincronizar ahora". Lo que se borra en un dispositivo no se borra en la nube.
-- **Qué se comparte (v40):** nombre, categoría, modalidad y temporada del equipo; calendario; partidos; y las convocatorias en estado *Lista* o *Cargada*, que aparecen en la lista de Convocatoria de los demás dispositivos. Quien tiene el código de edición sube los cambios solo (también al cargar el calendario o renombrar el equipo); el resto los recibe al abrir la app, al volver a ella o cada par de minutos desde Inicio. Una convocatoria que hayas retocado en un dispositivo no se sobrescribe desde otro.
+- **Qué se comparte (v42):** nombre, categoría, modalidad y temporada del equipo; calendario; partidos del histórico; convocatorias en estado *Lista* o *Cargada* (con la hora de convocatoria); la **plantilla** de jugadores (nombre, dorsal y posición); el **% mínimo de minutos**; y los **borrados** de partidos y convocatorias hechos a propósito. Quien tiene el código de edición sube los cambios solo; el resto los recibe al abrir la app, al volver a ella o cada par de minutos desde Inicio. La plantilla solo se actualiza con el partido sin empezar (si llega con un partido en marcha, espera). El partido en directo **no** se comparte hasta que se guarda en el histórico. No hace falta cambiar nada en Supabase para esta versión.
 - **Convocatorias y avisos:** al dar por terminada o cargar una convocatoria se sube sola (con código de edición); en Convocatoria, "Ver las del equipo" permite guardar y abrir, copiar o cargar. Los demás dispositivos reciben un aviso en la campana. Hace falta tener la v38 o posterior en todos los dispositivos.
 - **Seguridad:** quien tenga el código puede ver los datos del equipo. Si se filtra, usa **Cambiar códigos**. **Borrar el equipo** elimina todo de la nube.
 - Los datos se guardan sin cifrar en Supabase y el acceso solo es posible con el código. Incluyen nombres y estadísticas de jugadores, posiblemente menores: **pide el visto bueno del club** y la autorización de las familias antes de usarlo.
@@ -114,7 +114,7 @@ Comparte **solo la dirección web**. Cada persona la instala en su móvil y empi
 ## Actualizar la app
 
 1. Sustituye `index.html` (y `sw.js`) en el repositorio.
-2. **Sube el número `VERSION`** en `sw.js` (por ejemplo, de `'v41'` a `'v42'`) para que todos los móviles renueven su copia.
+2. **Sube el número `VERSION`** en `sw.js` (por ejemplo, de `'v42'` a `'v43'`) para que todos los móviles renueven su copia.
 3. Los móviles se actualizan solos al abrir la app con internet. La versión nueva se ve la segunda vez que se abre: basta con cerrarla del todo y volver a abrirla.
 
 Una actualización normal no borra los datos de los usuarios.
