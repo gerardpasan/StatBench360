@@ -8,26 +8,44 @@ Aplicación web para que el entrenador lleve las **estadísticas y el seguimient
 
 ## Funcionalidades
 
-- **Directo:** cronómetro, descanso, marcador y registro rápido de gol, gol rival y tarjeta con un toque.
+### Partido en directo
+- **Directo:** cronómetro, descanso, marcador y registro rápido de gol, gol rival y tarjeta con un toque. Fila Gol / Tarjeta / Cambio / Nota arriba y bloque «Más» para el resto.
 - **Menú del jugador:** al tocar a un jugador, gol, amarilla, roja, cambio o asistencia.
-- **Cambios:** varios cambios en una sola ventana, cambios que no cuentan ventana y **planificador** con aviso (voz, vibración y pantalla).
+- **Cambios en 2 toques** (quién sale → quién entra), varios cambios en una ventana, cambios que no cuentan ventana y **planificador** con aviso (voz, vibración y pantalla).
 - **Cronología editable:** editar o borrar cualquier suceso; el marcador y las estadísticas se recalculan solos.
-- **Plantilla:** pegar una lista de nombres, subir un archivo .txt/.csv, o crear jugadores a mano. Cada jugador tiene un **ID permanente**.
-- **Vista de campo** (opcional) por formación.
-- **Convocatoria** (botón amarillo de la cabecera): pizarra visual para colocar titulares, banquillo y no convocados con sus dorsales. Tocas una posición y eliges jugador entre banquillo y no convocados; con **Seleccionar varios** mueves varios jugadores de golpe. Se envía por WhatsApp (código SB360) para importarla en otro dispositivo, se sube al equipo online o se publica en el mismo dispositivo, actualizando la plantilla y los datos del partido (categoría, jornada, rival, F11/F8). Permite copiar convocatorias anteriores y cargar la plantilla desde el histórico, Inicio o un archivo .csv/.txt.
-- **Modo online (opcional):** histórico y convocatorias compartidos por **código de equipo** (edición y solo lectura), sin enviar archivos. El partido en directo sigue siendo local y funciona sin conexión.
-- **Acta:** estadísticas completas, PDF, CSV y **resumen en PDF visual** de una página para compartir (dirección del equipo). En Temporada, **informe de temporada en PDF**.
-- **Fútbol 8:** elige la modalidad en Inicio. 4 cuartos de duración configurable, 8 titulares, cambios solo en las pausas (varios a la vez) y por lesión durante el cuarto, minutos por cuartos completos, control compacto de faltas por cuarto (doble penalti a partir de la 6.ª), expulsiones de 2 minutos o definitivas, doble amarilla y aviso de mínimo 2 cuartos por jugador.
-- **Lesionados (norma 2026-27):** botón 🩹 *Lesión 1'* en Directo (solo durante el partido): un toque arranca una cuenta atrás de 1 minuto, visible en una pastilla flotante en cualquier pestaña, con alarma de sonido, voz y vibración al cumplirse.
-- **Novedades v26–v30:** nombres más claros (Partido / Jugadores / Cronología / Resumen, "Nuevo partido", "Partidos guardados", "Ajustes y copias"); letra y botones más grandes; plantilla vacía al empezar (pegar lista, subir archivo o ejemplo); pantalla de Inicio en pasos (Datos, Jugadores, Iniciar) con barra inferior propia; pantalla Partido con Gol/Tarjeta/Cambio/Nota arriba, **cambio en 2 toques** y bloque "Más"; Ajustes agrupados con una sola pantalla de **Avisos**; **convocatoria como imagen para WhatsApp**. Se ha quitado el enlace a la FFIB.
-- **Varios equipos (v34):** arriba de Inicio está el equipo activo; tócalo para cambiar de equipo o añadir otro. Cada equipo guarda aparte su plantilla, calendario, partidos, convocatorias y código online. Tus datos de antes pasan a ser el primer equipo (puedes renombrarlo). Gestión en Ajustes → Mis equipos.
-- **Calendario de la temporada (v31):** carga el PDF de la federación (o pega su texto), elige tu equipo y, desde Inicio o Convocatoria, toca un partido para traer rival, jornada, fecha, local/visitante y campo. Actualizar = cargar el PDF nuevo (se sustituyen las jornadas que traiga). Leer el PDF necesita conexión la primera vez; sin conexión, pega el texto. Con el modo online, el calendario se comparte con el equipo (lo sube quien tiene código de edición; cada dispositivo elige su propio equipo).
-- **Enviar partidos por WhatsApp:** en el Histórico marca uno o varios partidos y envía un archivo que otra persona importa en su app. Los jugadores se unen por nombre a sus fichas.
-- **Histórico y temporada:** partidos guardados y acumulados por jugador (por ID, no por dorsal), con filtros.
+- **Vista de campo** (opcional) por formación, con dorsales y nombres.
+- **Fútbol 8:** 4 cuartos configurables, 8 titulares, cambios en las pausas y por lesión, minutos por cuartos completos, faltas por cuarto (doble penalti desde la 6.ª), expulsiones de 2 minutos o definitivas, doble amarilla y aviso de mínimo 2 cuartos por jugador.
+- **Lesionados (norma 2026-27):** botón 🩹 *Lesión 1'* con cuenta atrás de 1 minuto, pastilla flotante y alarma de sonido, voz y vibración.
 - **Notas temporales** durante el partido (no entran en el acta ni en el resumen).
-- **Datos:** copias de seguridad completas bajo demanda (Ajustes y copias), copias automáticas, PIN opcional y borrado de datos con aviso previo. Al guardar una copia o la plantilla puedes **elegir dónde guardarla**.
-- **Recorrido guiado** para usuarios nuevos, con opción "No mostrar más", y manual integrado (botón **?** de la cabecera).
-- **Pantalla encendida y vibración** durante el partido (si el navegador lo permite).
+- **Avisos** (Ajustes → Avisos): voz, frecuencia, funcionamiento con la pantalla apagada y prueba de sonido. Pantalla encendida y vibración durante el partido.
+
+### Equipos, plantilla y calendario
+- **Varios equipos:** arriba de Inicio está el equipo activo; tócalo para cambiar o añadir otro. Cada equipo guarda aparte plantilla, calendario, partidos, convocatorias, avisos y código online. Gestión en Ajustes → Mis equipos.
+- **Plantilla:** pegar una lista de nombres, subir un .txt/.csv o crear jugadores a mano. Cada jugador tiene un **ID permanente**.
+- **Calendario de la temporada:** carga el PDF de la federación (o pega su texto), elige tu equipo y, desde Inicio o Convocatoria, toca un partido para traer rival, jornada, fecha, local/visitante y campo. Actualizar = cargar el PDF nuevo. Leer el PDF necesita conexión la primera vez; sin conexión, pega el texto. Con el modo online se comparte con el equipo.
+- **Nueva temporada** (Ajustes): archiva el histórico, vacía calendario y convocatorias y conserva la plantilla.
+
+### Convocatorias
+- **Una convocatoria por partido:** el botón amarillo *Convocatoria* de la cabecera abre la lista de partidos del calendario. Cada una tiene su estado: **Borrador → Lista → Cargada → Jugada** (con el resultado al guardar el partido). Puedes preparar varias de partidos futuros y cargarlas cuando toque.
+- **¿Partir de otra convocatoria?** Al crear una pregunta siempre: la última jugada, otra en borrador/lista/cargada, o en blanco. Copia formación, titulares y banquillo.
+- **Pizarra:** colocar titulares, banquillo y no convocados con dorsales; tocar una posición y elegir jugador, arrastrar o «Seleccionar varios».
+- **Botones:** *Cargar en el partido* (pasa jornada, rival, fecha, formación y jugadores a Inicio), *Dar por terminada* (pasa a Lista), *Duplicar*, *Enviar imagen* y *Enviar como texto*.
+- **Enviar:** imagen PNG para WhatsApp, o mensaje con código SB360 que se importa en otro dispositivo.
+- **Próximo partido:** tarjeta en Inicio con su convocatoria y acciones directas.
+- **Recuperar del histórico:** una jornada ya jugada sin convocatoria se puede crear desde el partido guardado (el histórico no guarda la formación, se ajusta a mano).
+
+### Histórico y temporada
+- **Acta:** estadísticas completas, PDF, CSV y **resumen en PDF visual** de una página para compartir.
+- **Histórico y Temporada:** partidos guardados y acumulados por jugador (por ID, no por dorsal), con filtros. Marcadores siempre en orden local - visitante.
+- **Minutos mínimos** (Ajustes → Minutos mínimos por jugador): fija un % y, en Temporada, se marca en rojo con ⚠ al jugador que no llegue a ese % del total de minutos de los partidos jugados. Columna % ordenable.
+- **Informe de temporada en PDF**, con la columna %MIN y nota al pie.
+- **Enviar partidos por WhatsApp:** marca uno o varios partidos del histórico y envía un archivo que otra persona importa.
+
+### Modo online y datos
+- **Modo online (opcional):** histórico, convocatorias y calendario compartidos por **código de equipo** (edición y solo lectura). El partido en directo sigue siendo local y funciona sin conexión.
+- **Novedades del equipo:** una campana en la cabecera avisa de lo que hacen otros dispositivos con el código: convocatorias terminadas o cargadas, partidos guardados o actualizados y cambios en el calendario. Al abrir la app, si hay novedades, sale el panel.
+- **Datos:** copias de seguridad completas bajo demanda, copias automáticas, PIN opcional y borrado con aviso previo. Al guardar una copia puedes **elegir dónde guardarla**.
+- **Recorrido guiado** para usuarios nuevos y manual integrado (botón **Ayuda** de la cabecera).
 
 ## Archivos
 
@@ -67,7 +85,7 @@ Permite que varios entrenadores o delegados compartan el histórico y las convoc
 - **Crear un equipo online:** pide la clave de alta y genera dos códigos: **edición** (entrenadores) y **solo lectura** (delegados, familias).
 - **Entrar con un código:** en cada dispositivo. Con el código de solo lectura no se puede subir nada.
 - **Sincronización:** al guardar un partido se sube solo; al abrir la app o volver a ella se baja lo nuevo. También hay "Sincronizar ahora". Lo que se borra en un dispositivo no se borra en la nube.
-- **Convocatorias:** en Convocatoria, "Subir esta convocatoria" y "Ver las del equipo" (abrir, copiar o publicar).
+- **Convocatorias y avisos:** al dar por terminada o cargar una convocatoria se sube sola (con código de edición); en Convocatoria, "Ver las del equipo" permite guardar y abrir, copiar o cargar. Los demás dispositivos reciben un aviso en la campana. Hace falta tener la v38 o posterior en todos los dispositivos.
 - **Seguridad:** quien tenga el código puede ver los datos del equipo. Si se filtra, usa **Cambiar códigos**. **Borrar el equipo** elimina todo de la nube.
 - Los datos se guardan sin cifrar en Supabase y el acceso solo es posible con el código. Incluyen nombres y estadísticas de jugadores, posiblemente menores: **pide el visto bueno del club** y la autorización de las familias antes de usarlo.
 - El plan gratuito de Supabase puede **pausar el proyecto tras 7 días sin actividad**; se reactiva desde el panel.
@@ -95,7 +113,7 @@ Comparte **solo la dirección web**. Cada persona la instala en su móvil y empi
 ## Actualizar la app
 
 1. Sustituye `index.html` (y `sw.js`) en el repositorio.
-2. **Sube el número `VERSION`** en `sw.js` (por ejemplo, de `'v34'` a `'v35'`) para que todos los móviles renueven su copia.
+2. **Sube el número `VERSION`** en `sw.js` (por ejemplo, de `'v39'` a `'v40'`) para que todos los móviles renueven su copia.
 3. Los móviles se actualizan solos al abrir la app con internet. La versión nueva se ve la segunda vez que se abre: basta con cerrarla del todo y volver a abrirla.
 
 Una actualización normal no borra los datos de los usuarios.
