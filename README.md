@@ -30,7 +30,7 @@ Aplicación web para que el entrenador lleve las **estadísticas y el seguimient
 - **¿Partir de otra convocatoria?** Al crear una pregunta siempre: la última jugada, otra en borrador/lista/cargada, o en blanco. Copia formación, titulares y banquillo.
 - **Pizarra:** colocar titulares, banquillo y no convocados con dorsales; tocar una posición y elegir jugador, arrastrar o «Seleccionar varios».
 - **Botones:** *Cargar en el partido* (pasa jornada, rival, fecha, formación y jugadores a Inicio), *Dar por terminada* (pasa a Lista), *Enviar imagen*, *Enviar como texto* y *Listado para jugadores (PDF)*.
-- **Enviar:** imagen PNG para WhatsApp, mensaje de texto, o PDF para los jugadores. Entre dispositivos del equipo no hace falta enviar nada: con el modo online la convocatoria aparece sola en la lista de los demás (v43 quitó «Subir», «Ver las del equipo» y «Recibir una convocatoria», que duplicaban esto; v44 quitó «Duplicar» y «Copiar mensaje», que repetían «¿Partir de otra convocatoria?» y «Enviar como texto»). *Listado para jugadores (PDF)*: convocados y no convocados con jornada, rival, local/visitante, campo, fecha y hora, sin titulares ni capitán (v41). Campo nuevo en el editor: hora de convocatoria (sale en el PDF).
+- **Enviar:** imagen PNG para WhatsApp, mensaje de texto, o PDF para los jugadores. Entre dispositivos del equipo no hace falta enviar nada: con el modo online la convocatoria aparece sola en la lista de los demás (v43 quitó «Subir», «Ver las del equipo» y «Recibir una convocatoria», que duplicaban esto; v44 quitó «Duplicar» y «Copiar mensaje», que repetían «¿Partir de otra convocatoria?» y «Enviar como texto»). v45: sin posición junto al nombre en convocatorias, Inicio siempre plegado al abrir, convocatoria del partido en directo bloqueada, y «De la última jugada» usa el partido guardado más reciente. *Listado para jugadores (PDF)*: convocados y no convocados con jornada, rival, local/visitante, campo, fecha y hora, sin titulares ni capitán (v41). Campo nuevo en el editor: hora de convocatoria (sale en el PDF).
 - **Próximo partido:** tarjeta en Inicio con su convocatoria y acciones directas.
 - **Recuperar del histórico:** una jornada ya jugada sin convocatoria se puede crear desde el partido guardado (el histórico no guarda la formación, se ajusta a mano).
 
@@ -39,13 +39,22 @@ Aplicación web para que el entrenador lleve las **estadísticas y el seguimient
 - **Histórico y Temporada:** partidos guardados y acumulados por jugador (por ID, no por dorsal), con filtros. Marcadores siempre en orden local - visitante.
 - **Minutos mínimos** (Ajustes → Minutos mínimos por jugador): fija un % y, en Temporada, se marca en rojo con ⚠ al jugador que no llegue a ese % del total de minutos de los partidos jugados. Columna % ordenable.
 - **Informe de temporada en PDF**, con la columna %MIN y nota al pie.
-- **Enviar partidos por WhatsApp:** marca uno o varios partidos del histórico y envía un archivo que otra persona importa.
+- **Pasar partidos a otro dispositivo:** con el modo online llegan solos. Sin él, usa la copia completa de Ajustes y copias (guardar e importar). Desde v46 ya no hay «Enviar partidos» ni «Recibir partidos» en Partidos guardados.
 
 ### Modo online y datos
 - **Modo online (opcional):** histórico, convocatorias y calendario compartidos por **código de equipo** (edición y solo lectura). El partido en directo sigue siendo local y funciona sin conexión.
 - **Novedades del equipo:** una campana en la cabecera avisa de lo que hacen otros dispositivos con el código: convocatorias terminadas o cargadas, partidos guardados o actualizados y cambios en el calendario. Al abrir la app, si hay novedades, sale el panel.
 - **Datos:** copias de seguridad completas bajo demanda, copias automáticas, PIN opcional y borrado con aviso previo. Al guardar una copia puedes **elegir dónde guardarla**.
 - **Recorrido guiado** para usuarios nuevos y manual integrado (botón **Ayuda** de la cabecera).
+
+
+### Novedades v47 (simplificar para quien no es técnico)
+- **Asistente de primer uso:** la primera vez, con el equipo vacío, la app guía en 3 pasos (nombre y categoría, jugadores, calendario y equipo compartido opcionales). Solo sale una vez por dispositivo.
+- **Ajustes más sencillos:** a la vista quedan Avisos, Mis equipos, Calendario, Minutos mínimos y Equipo compartido. Nueva temporada, PIN, copias y borrar datos están en «Avanzado» (plegado).
+- **Estados de la convocatoria:** Preparando → Lista para enviar → En el partido → Finalizado.
+- **Enlace de acceso al equipo compartido:** en «Dar acceso al equipo» se envía un enlace por WhatsApp; quien lo abre llega al equipo con el código ya puesto y solo marca la casilla y pulsa «Entrar». El enlace equivale al código: compártelo solo con quien deba entrar. Crear el equipo sigue necesitando la clave de alta.
+- **Calendario:** «¿Qué PDF necesito y cómo debe ser?» explica el formato que lee la app (el «Calendario de Competiciones» de la federación, completo; sin hora; no sirve un escaneo).
+- Al abrir la app, Inicio está plegado salvo «Datos del partido» cuando aún no hay partidos guardados.
 
 ## Archivos
 
@@ -114,7 +123,7 @@ Comparte **solo la dirección web**. Cada persona la instala en su móvil y empi
 ## Actualizar la app
 
 1. Sustituye `index.html` (y `sw.js`) en el repositorio.
-2. **Sube el número `VERSION`** en `sw.js` (por ejemplo, de `'v44'` a `'v45'`) para que todos los móviles renueven su copia.
+2. **Sube el número `VERSION`** en `sw.js` (por ejemplo, de `'v47'` a `'v48'`) para que todos los móviles renueven su copia.
 3. Los móviles se actualizan solos al abrir la app con internet. La versión nueva se ve la segunda vez que se abre: basta con cerrarla del todo y volver a abrirla.
 
 Una actualización normal no borra los datos de los usuarios.
