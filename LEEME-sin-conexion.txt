@@ -1,0 +1,47 @@
+STATBENCH360 - USO SIN CONEXION
+================================
+
+CONTENIDO (deben subirse JUNTOS, respetando esta estructura de carpetas)
+  index.html              La aplicación
+  sw.js                   Service worker: guarda la app para usarla sin cobertura
+  manifest.webmanifest    Permite instalarla como app en el móvil
+  icons/                  Iconos de la app
+
+REQUISITO IMPORTANTE
+  El modo sin conexión SOLO funciona si la app se abre desde una dirección segura:
+    - https://...  (cualquier alojamiento web con HTTPS), o
+    - http://localhost  (prueba en tu propio ordenador).
+  NO funciona abriendo index.html como archivo local (file://) ni en http:// normal.
+
+OPCIONES PARA ALOJARLA (gratis)
+  - GitHub Pages, Netlify (arrastrar la carpeta), Cloudflare Pages o el hosting de tu club.
+  - Prueba en el ordenador:  abre una terminal en esta carpeta y ejecuta
+        python3 -m http.server 8000
+    y entra en http://localhost:8000
+
+PREPARAR EL MOVIL (una sola vez, con Wi-Fi)
+  1. Abre la dirección https:// de la app en el móvil.
+  2. Pulsa el icono de descarga (amarillo) de la cabecera (arriba) y sigue los 3 pasos de la ventana:
+        Paso 1  Guardar la app (espera a ver "Hecho").
+        Paso 2  Instalar el icono:
+                Android (Chrome): boton "Instalar app" o menu > Instalar aplicacion.
+                iPhone (solo Safari): Compartir > Anadir a pantalla de inicio > Anadir.
+        Paso 3  Comprobar.
+  3. Abre siempre la app desde el icono nuevo.
+  4. Comprueba: activa el modo avion y abre la app. Debe aparecer SIN CONEXION en la cabecera.
+
+QUE FUNCIONA SIN CONEXION
+  Partido en directo, cronometro, alarmas, histórico, copias de seguridad, acta PDF y CSV.
+  Necesita conexion: solo la primera descarga.
+  La voz depende de las voces instaladas en el movil; en algunos telefonos solo funciona con conexion.
+
+ACTUALIZAR LA APP
+  Sustituye los archivos en el alojamiento. Los dispositivos con conexion se actualizan solos
+  (se ve la version nueva al abrir la app por segunda vez). Para forzar que todos renueven sus copias,
+  sube el numero de VERSION en la primera linea de sw.js (por ejemplo 'v2').
+
+DATOS Y PRIVACIDAD
+  Los partidos, plantillas e histórico se guardan solo en el navegador del dispositivo.
+  Si se borran los datos del navegador se pierden: exporta copias del histórico de vez en cuando.
+  En iPhone, Safari puede borrar los datos de webs que no se usan en 7 dias si NO esta instalada
+  en la pantalla de inicio: instalala.
