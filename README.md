@@ -157,3 +157,12 @@ Archivo único en HTML y JavaScript, sin servidor propio. Usa Tailwind CSS, Font
 Licencia **MIT** © 2026 GpM1978. Puedes usar, copiar, modificar y compartir la aplicación, conservando el aviso de autor y la licencia. Se entrega "tal cual", sin garantía de ningún tipo.
 
 El texto completo está en el archivo `LICENSE` del repositorio.
+
+## Estilos (Tailwind)
+
+Los estilos se sirven desde `tailwind.css`, generado a partir de `tailwind.config.js` (ya no se carga Tailwind desde un CDN externo, por seguridad).
+Si añades clases nuevas de Tailwind en `index.html`, regenera el archivo:
+
+```
+npx tailwindcss@3 -c tailwind.config.js -i tailwind.src.css -o tailwind.css --minify
+```

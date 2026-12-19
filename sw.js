@@ -1,23 +1,23 @@
 /* StatBench360 - Service Worker (uso sin conexión)
  *
  * - Guarda la propia app (index.html, iconos, manifiesto) y las librerías externas que carga
- *   (Tailwind, Font Awesome, jsPDF, Tesseract, tipografías) para que funcione sin cobertura.
+ *   (Font Awesome, jsPDF, Tesseract, tipografías). Los estilos (tailwind.css) son propios para que funcione sin cobertura.
  * - La app se sirve desde la copia local y se actualiza en segundo plano cuando hay red.
  * - Solo se guardan los dominios de la lista CDN_HOSTS. Cualquier otra petición NO se intercepta ni se guarda.
  * - Si cambias algo y quieres forzar que todos los dispositivos renueven sus copias, sube VERSION.
  */
-const VERSION = 'v68';
+const VERSION = 'v68.1';
 const CACHE_PREFIX = 'statbench360-';
 const CACHE = CACHE_PREFIX + VERSION;
 const SCOPE = self.registration.scope;
 const INDEX_URL = new URL('index.html', SCOPE).href;
 
 // Archivos propios imprescindibles: si alguno falla, la instalación se reintenta
-const SHELL = ['index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png']
+const SHELL = ['index.html', 'tailwind.css', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png']
     .map(p => new URL(p, SCOPE).href);
 
 // Dominios externos permitidos (librerías, tipografías y datos del lector de imágenes)
-const CDN_HOSTS = ['cdn.tailwindcss.com', 'cdnjs.cloudflare.com', 'cdn.jsdelivr.net', 'unpkg.com',
+const CDN_HOSTS = ['cdnjs.cloudflare.com', 'cdn.jsdelivr.net', 'unpkg.com',
     'fonts.googleapis.com', 'fonts.gstatic.com', 'tessdata.projectnaptha.com'];
 
 const isAllowedCdn = u => {
