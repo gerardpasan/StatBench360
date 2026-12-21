@@ -2,6 +2,10 @@
 
 # StatBench360
 
+**StatBench360** forma parte de **[Appsis360](https://appsis360.com)**, el catálogo de apps de Gerard Pasan Mora.
+
+Usar la app: [statbench360.appsis360.com](https://statbench360.appsis360.com) · Ficha y capturas: [appsis360.com/apps/statbench360/](https://appsis360.com/apps/statbench360/) · Manual: [appsis360.com/apps/statbench360/manual/](https://appsis360.com/apps/statbench360/manual/)
+
 Aplicación web para que el entrenador lleve las **estadísticas y el seguimiento de partidos de Fútbol 11 y Fútbol 8 en tiempo real**: marcador, goles, asistencias, tarjetas, cambios, minutos jugados y cronología. Funciona en el móvil, se puede instalar como app y se usa también **sin cobertura**.
 
 > Por defecto los datos (partidos, plantilla e histórico) se guardan **solo en el navegador de cada dispositivo**. El **modo online** es opcional y se activa por equipo (ver más abajo). Este repositorio contiene únicamente la aplicación: no incluye datos de nadie.
