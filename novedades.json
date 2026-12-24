@@ -1,0 +1,33 @@
+[
+ {
+  "version": "v70",
+  "fecha": "24/12/2026",
+  "titulo": "Avisos de actualización y novedades",
+  "cambios": [
+   "Al entrar después de una actualización, la app te dice que se ha actualizado y puedes ver qué ha cambiado con «Ver novedades».",
+   "Si sale una versión nueva mientras la usas, te avisa sin cortar lo que estés haciendo y actualizas cuando quieras."
+  ]
+ },
+ {
+  "version": "v69",
+  "fecha": "22/12/2026",
+  "titulo": "Preparar la convocatoria jugador a jugador",
+  "cambios": [
+   "Al tocar un jugador en la preparación se abre una ventana para pasarlo al banquillo, dejarlo fuera de la convocatoria, nombrarlo capitán o cambiar su dorsal.",
+   "Ya no se asignan sustitutos por defecto.",
+   "Enlaces al manual y a appsis360.com en el pie.",
+   "Más seguridad: los estilos se sirven desde la propia app."
+  ]
+ },
+ {
+  "version": "v68",
+  "fecha": "19/12/2026",
+  "titulo": "Jugadas y partidos ya jugados",
+  "cambios": [
+   "Jugadas a balón parado a partir de una foto.",
+   "Las jugadas se sincronizan entre el cuerpo técnico.",
+   "Registrar un partido ya jugado.",
+   "Botón para compartir la app."
+  ]
+ }
+]
