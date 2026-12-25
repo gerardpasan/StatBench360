@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- StatBench360 | Versión generada: 2026-12-25 10:30 (Europe/Madrid) -->
+<!-- StatBench360 | Versión generada: 2026-12-25 23:30 (Europe/Madrid) -->
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="generator-version" content="2026-12-25 10:30 (Europe/Madrid)">
+    <meta name="generator-version" content="2026-12-25 23:30 (Europe/Madrid)">
     <title>StatBench360 · Estadísticas de fútbol base para entrenadores</title>
     <meta name="description" content="Para entrenadores de Fútbol 11 y Fútbol 8 que quieren llevar el partido al detalle sin papel ni libreta: marcador, goles, asistencias, tarjetas, cambios y…">
     <link rel="canonical" href="https://statbench360.appsis360.com/">
@@ -20,6 +20,7 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; manifest-src 'self'; media-src 'self' blob: data:; worker-src 'self' blob: https://cdn.jsdelivr.net https://unpkg.com; img-src 'self' data: blob:; connect-src 'self' https://tvfcohlmputcscmqyllw.supabase.co https://zobjhumhowmgisnkkebr.supabase.co https://cdn.jsdelivr.net https://unpkg.com https://tessdata.projectnaptha.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' data: https://cdnjs.cloudflare.com https://fonts.gstatic.com">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#002B66">
+<script src="colores360.js" data-app="statbench360" data-paletas="[[&quot;original&quot;, &quot;Estadio&quot;, [&quot;#002B66&quot;, &quot;#FFCC00&quot;, &quot;#020617&quot;], &quot;#002B66&quot;], [&quot;cesped&quot;, &quot;Césped&quot;, [&quot;#0B4A36&quot;, &quot;#FFCC00&quot;, &quot;#000B03&quot;], &quot;#0B4A36&quot;], [&quot;pizarra&quot;, &quot;Pizarra&quot;, [&quot;#1F2937&quot;, &quot;#22D3EE&quot;, &quot;#060709&quot;], &quot;#1F2937&quot;], [&quot;grana&quot;, &quot;Grana&quot;, [&quot;#6A1328&quot;, &quot;#F5C518&quot;, &quot;#150103&quot;], &quot;#6A1328&quot;]]"></script>
     <link rel="icon" type="image/png" href="icons/icon-192.png">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <meta name="mobile-web-app-capable" content="yes">
@@ -36,12 +37,12 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #00122E; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: rgb(var(--ls-navy)); }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     
         /* ===== Convocatoria ===== */
-        .cv-seg{border:1px solid #334155;background:#0f172a;color:#e2e8f0;border-radius:10px;padding:9px 4px;font-weight:800;font-size:12px}
+        .cv-seg{border:1px solid rgb(var(--sl-700));background:rgb(var(--sl-900));color:rgb(var(--sl-200));border-radius:10px;padding:9px 4px;font-weight:800;font-size:12px}
         .cv-seg.on{background:#facc15;color:#0b1b3a;border-color:#facc15}
         .cv-pitch{position:relative;aspect-ratio:7/9;width:100%;max-width:420px;margin:0 auto;border-radius:20px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:repeating-linear-gradient(180deg,#166534 0 10%,#15803d 10% 20%);border:3px solid rgba(255,255,255,.35)}
         .cv-pitch svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -59,16 +60,16 @@
         .cv-ghost{position:fixed;z-index:80;pointer-events:none;transform:translate(-50%,-50%) scale(1.08);opacity:.92}
         #cv-board{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
         body.wiz-on > header, body.wiz-on header.sticky{display:none!important}
-        .cv-pill{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:#1e293b;border:1px solid #334155;color:#e2e8f0}
+        .cv-pill{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:rgb(var(--sl-800));border:1px solid rgb(var(--sl-700));color:rgb(var(--sl-200))}
         .cv-pill.ok{border-color:#16a34a;color:#86efac}.cv-pill.bad{border-color:#d97706;color:#fcd34d}
-        .cv-zone{border:1px solid #1e293b;border-radius:16px;padding:10px;background:#0f172a}
+        .cv-zone{border:1px solid rgb(var(--sl-800));border-radius:16px;padding:10px;background:rgb(var(--sl-900))}
         .cv-zone.over{outline:3px dashed #dc2626;outline-offset:2px}
         .cv-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}
-        .cv-chip{display:flex;align-items:center;gap:8px;min-height:44px;padding:3px 8px 3px 3px;border:1px solid #334155;border-radius:10px;background:#020617;color:#e2e8f0;font-size:13px;text-align:left;touch-action:pan-y;user-select:none}
+        .cv-chip{display:flex;align-items:center;gap:8px;min-height:44px;padding:3px 8px 3px 3px;border:1px solid rgb(var(--sl-700));border-radius:10px;background:rgb(var(--sl-950));color:rgb(var(--sl-200));font-size:13px;text-align:left;touch-action:pan-y;user-select:none}
         .cv-chip b{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:8px;background:#15803d;color:#fff;font-weight:900;font-size:16px}
-        .cv-zone[data-zone=N] .cv-chip b{background:#64748b}
+        .cv-zone[data-zone=N] .cv-chip b{background:rgb(var(--sl-500))}
         .cv-chip span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-        .cv-chip i{font-style:normal;font-size:10px;color:#94a3b8}
+        .cv-chip i{font-style:normal;font-size:10px;color:rgb(var(--sl-400))}
         .cv-chip.sel{border-color:#dc2626;box-shadow:0 0 0 2px #dc2626}
         .cv-chip.cap span::after{content:' (C)';color:#f87171;font-weight:800}
 @media (max-width: 440px){ .hdr-sub{display:none !important} .hdr-btn{padding-left:.375rem;padding-right:.375rem;min-width:2.5rem} }
@@ -81,7 +82,7 @@
 }
 </style>
 <script src="uso360.js" data-app="statbench360" defer></script>
-<script src="aviso360.js" data-app="statbench360" data-nombre="StatBench360" data-version="v71" defer></script>
+<script src="aviso360.js" data-app="statbench360" data-nombre="StatBench360" data-version="v72" defer></script>
 <script src="privacidad360.js" data-app="statbench360" data-nombre="StatBench360" data-resumen="Los partidos, la plantilla y el histórico se guardan solo en tu dispositivo. Si activas el modo online de un equipo, esos datos se guardan en un servidor de Supabase en la Unión Europea, y solo los ven las personas a las que das el código del equipo." defer></script>
 </head>
 <body style="height:100vh;height:100dvh;overflow:hidden" class="bg-lasalle-navy text-slate-100 flex flex-col selection:bg-lasalle-yellow selection:text-lasalle-darkblue">
@@ -100,6 +101,7 @@
                 <span id="header-match-subtitle" class="hdr-sub block truncate text-xs text-slate-300 font-medium min-w-0">Estadísticas de tu partido</span>
             </div>
             <div id="header-actions" class="flex items-center space-x-1.5 shrink-0">
+                <button type="button" data-colores360 aria-label="Elegir colores" title="Colores" class="h-9 w-9 rounded-xl bg-lasalle-darkblue text-lasalle-yellow border border-lasalle-yellow/30 text-base flex items-center justify-center"><i class="fa-solid fa-palette"></i></button>
                 <button id="btn-download-app" onclick="app.openOfflineModal()" aria-label="Descarga App" title="Descarga App" class="h-9 w-9 rounded-xl bg-lasalle-yellow text-lasalle-darkblue text-base font-black transition-all flex items-center justify-center shadow"><i class="fa-solid fa-download"></i></button>
                 <button id="hdr-bell" onclick="app.openNotifModal()" aria-label="Novedades del equipo" title="Novedades" style="display:none" class="hdr-btn relative flex flex-col items-center justify-center rounded-xl px-2 min-w-[2.5rem] h-12 bg-lasalle-darkblue hover:bg-slate-800 text-lasalle-yellow transition-all border border-lasalle-yellow/30">
                     <i class="fa-solid fa-bell text-base leading-none"></i><span id="hdr-bell-n" style="display:none" class="absolute -top-1.5 -right-1.5 min-w-[1.1rem] h-[1.1rem] px-1 rounded-full bg-rose-600 text-white text-[10px] font-black leading-[1.1rem] text-center"></span>
@@ -150,7 +152,7 @@
 
         <!-- Fixed Footer Signature -->
         <footer class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-lasalle-navy border-t border-slate-800 py-1.5 text-center text-[10px] text-slate-400 font-bold z-50 tracking-wider shadow-inner">
-            Generated by GpM1978 <span class="text-[8px] font-semibold text-slate-500 normal-case tracking-normal">(v71)</span> · <a href="https://appsis360.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">appsis360.com</a> · <a href="https://appsis360.com/apps/statbench360/manual/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">Manual</a> · <a href="https://appsis360.com/privacidad#statbench360" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px" data-privacidad360>Privacidad</a>
+            Generated by GpM1978 <span class="text-[8px] font-semibold text-slate-500 normal-case tracking-normal">(v72)</span> · <a href="https://appsis360.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">appsis360.com</a> · <a href="https://appsis360.com/apps/statbench360/manual/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">Manual</a> · <a href="https://appsis360.com/privacidad#statbench360" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px" data-privacidad360>Privacidad</a>
         </footer>
 
         <!-- Modals Container -->
@@ -9570,7 +9572,7 @@
             }
         }
 
-        console.info('StatBench360 - versión generada: 2026-12-25 10:30 (Europe/Madrid)');
+        console.info('StatBench360 - versión generada: 2026-12-25 23:30 (Europe/Madrid)');
         const app = new FutStatApp();
         app.initOffline();
     </script>

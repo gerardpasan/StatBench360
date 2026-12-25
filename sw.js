@@ -6,14 +6,14 @@
  * - Solo se guardan los dominios de la lista CDN_HOSTS. Cualquier otra petición NO se intercepta ni se guarda.
  * - Si cambias algo y quieres forzar que todos los dispositivos renueven sus copias, sube VERSION.
  */
-const VERSION = 'v71';
+const VERSION = 'v72';
 const CACHE_PREFIX = 'statbench360-';
 const CACHE = CACHE_PREFIX + VERSION;
 const SCOPE = self.registration.scope;
 const INDEX_URL = new URL('index.html', SCOPE).href;
 
 // Archivos propios imprescindibles: si alguno falla, la instalación se reintenta
-const SHELL = ['index.html', 'aviso360.js', 'privacidad360.js', 'novedades.json', 'tailwind.css', 'uso360.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png']
+const SHELL = ['index.html', 'aviso360.js', 'privacidad360.js', 'colores360.js', 'novedades.json', 'tailwind.css', 'uso360.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png']
     .map(p => new URL(p, SCOPE).href);
 
 // Dominios externos permitidos (librerías, tipografías y datos del lector de imágenes)

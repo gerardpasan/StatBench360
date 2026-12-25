@@ -1,3 +1,9 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Colores base (los de siempre). Las paletas los cambian con html[data-pal=…] (colores360.js) */
+:root{--sl-50:248 250 252;--sl-100:241 245 249;--sl-200:226 232 240;--sl-300:203 213 225;--sl-400:148 163 184;--sl-500:100 116 139;--sl-600:71 85 105;--sl-700:51 65 85;--sl-800:30 41 59;--sl-900:15 23 42;--sl-950:2 6 23;--ls-blue:0 43 102;--ls-darkblue:0 26 64;--ls-navy:0 18 46;--ls-yellow:255 204 0;--ls-yellowhover:230 184 0;--ls-gold:212 175 55}
+html[data-pal=cesped]{--sl-50:248 250 249;--sl-100:241 246 243;--sl-200:225 234 228;--sl-300:202 216 207;--sl-400:144 169 153;--sl-500:95 122 106;--sl-600:67 91 76;--sl-700:46 71 56;--sl-800:24 46 34;--sl-900:5 29 17;--sl-950:0 11 3;--ls-yellow:255 204 0;--ls-yellowhover:230 184 0;--ls-gold:212 175 55;--ls-blue:11 74 54;--ls-darkblue:5 46 31;--ls-navy:3 36 26}
+html[data-pal=pizarra]{--sl-50:250 250 250;--sl-100:244 244 245;--sl-200:231 231 232;--sl-300:211 212 213;--sl-400:160 162 164;--sl-500:113 115 118;--sl-600:82 84 86;--sl-700:62 64 67;--sl-800:39 41 43;--sl-900:22 24 26;--sl-950:6 7 9;--ls-yellow:34 211 238;--ls-yellowhover:6 182 212;--ls-gold:103 232 249;--ls-blue:31 41 55;--ls-darkblue:17 24 39;--ls-navy:11 15 23}
+html[data-pal=grana]{--sl-50:252 249 249;--sl-100:250 243 242;--sl-200:241 228 228;--sl-300:226 207 206;--sl-400:185 153 153;--sl-500:139 105 105;--sl-600:105 75 75;--sl-700:85 55 55;--sl-800:58 32 33;--sl-900:41 14 16;--sl-950:21 1 3;--ls-yellow:245 197 24;--ls-yellowhover:217 172 11;--ls-gold:227 189 79;--ls-blue:106 19 40;--ls-darkblue:58 10 22;--ls-navy:36 6 14}

@@ -170,3 +170,5 @@ Si añades clases nuevas de Tailwind en `index.html`, regenera el archivo:
 ```
 npx tailwindcss@3 -c tailwind.config.js -i tailwind.src.css -o tailwind.css --minify
 ```
+Los grises (`slate`) y los colores de La Salle se leen de variables CSS definidas en `tailwind.src.css`. Las paletas que elige el usuario con el botón 🎨 (`colores360.js`) solo cambian esas variables con `html[data-pal=…]`, así que siguen funcionando al regenerar `tailwind.css`.
+

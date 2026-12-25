@@ -1,5 +1,14 @@
 [
  {
+  "version": "v72",
+  "fecha": "25/12/2026",
+  "titulo": "Elige tus colores",
+  "cambios": [
+   "Nuevo botón 🎨 en la cabecera: elige entre Estadio (el azul y amarillo de siempre), Césped, Pizarra y Grana.",
+   "Tu elección se guarda en este dispositivo."
+  ]
+ },
+ {
   "version": "v71",
   "fecha": "25/12/2026",
   "titulo": "Tu privacidad, a la vista",
