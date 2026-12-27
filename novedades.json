@@ -1,5 +1,13 @@
 [
  {
+  "version": "v75",
+  "fecha": "27/12/2026",
+  "titulo": "Botón atrás corregido",
+  "cambios": [
+   "Al entrar con el enlace de un equipo compartido, el botón atrás ya cierra la ventana abierta."
+  ]
+ },
+ {
   "version": "v74",
   "fecha": "27/12/2026",
   "titulo": "Más fácil de usar",
