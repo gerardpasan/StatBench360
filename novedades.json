@@ -1,5 +1,14 @@
 [
  {
+  "version": "v76",
+  "fecha": "30/12/2026",
+  "titulo": "Invitar a otro entrenador",
+  "cambios": [
+   "Nuevo botón «Invitar a otro entrenador» (en Ajustes y en Equipo compartido): envía por WhatsApp un solo mensaje con la app, el equipo y los pasos claros para entrar.",
+   "El mensaje explica cómo abrir el enlace, pulsar «Entrar» e instalar la app en iPhone o Android."
+  ]
+ },
+ {
   "version": "v75",
   "fecha": "27/12/2026",
   "titulo": "Botón atrás corregido",

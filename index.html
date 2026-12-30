@@ -82,7 +82,7 @@
 }
 </style>
 <script src="uso360.js" data-app="statbench360" defer></script>
-<script src="aviso360.js" data-app="statbench360" data-nombre="StatBench360" data-version="v75" defer></script>
+<script src="aviso360.js" data-app="statbench360" data-nombre="StatBench360" data-version="v76" defer></script>
 <script src="atras360.js" data-capas="[&quot;#modal-container &gt; *&quot;, &quot;.fixed.inset-0.z-50&quot;]" defer></script>
 <script src="atras360-sb.js" defer></script>
 <script src="privacidad360.js" data-app="statbench360" data-nombre="StatBench360" data-resumen="Los partidos, la plantilla y el histórico se guardan solo en tu dispositivo. Si activas el modo online de un equipo, esos datos se guardan en un servidor de Supabase en la Unión Europea, y solo los ven las personas a las que das el código del equipo." defer></script>
@@ -1918,6 +1918,7 @@
                         ${b(sl, 'app.openMinPctModal()', '<i class="fa-solid fa-hourglass-half mr-1"></i> Minutos mínimos por jugador (' + (this.getMinPct() ? this.getMinPct() + ' %' : 'sin aviso') + ')')}
 
                         ${h('Equipo compartido')}
+                        ${b('bg-emerald-600 text-white font-black', 'app.inviteCoach()', '<i class="fa-solid fa-user-plus mr-1"></i> Invitar a otro entrenador')}
                         ${b('bg-sky-700 text-white font-black', 'app.openOnlineModal()', '☁ Equipo compartido' + (this.online ? ' · conectado' : '') + ' (varios móviles)')}
 
                         <details class="bg-slate-950 border border-slate-800 rounded-2xl p-3 space-y-2.5">
@@ -4372,6 +4373,7 @@
                         </div>
                         <button onclick="app.onSync(true)" class="w-full bg-lasalle-yellow text-lasalle-darkblue font-black py-3 rounded-xl text-sm" ${this._onBusy ? 'disabled' : ''}>${this._onBusy ? 'Sincronizando…' : '↻ Sincronizar ahora'}</button>
                         <p class="text-[10px] text-slate-500">${edit ? 'Se sube solo al terminar un partido y se baja lo nuevo al abrir la app. ' : 'Se baja lo nuevo al abrir la app. '}Lo que borres en este dispositivo no se borra en la nube.</p>
+                        ${o.codes.edit ? `<button onclick="app.inviteCoach()" class="w-full bg-emerald-600 text-white font-black py-3 rounded-xl text-sm min-h-[48px]"><i class="fa-solid fa-user-plus mr-1"></i> Invitar a otro entrenador</button><p class="text-[11px] text-slate-400">Envía por WhatsApp un solo mensaje con la app, el equipo y los pasos para entrar.</p>` : ''}
                         ${(o.codes.edit || o.codes.read) ? `<div class="bg-slate-950 border border-slate-800 rounded-2xl p-3 space-y-2">
                             <div class="text-xs font-black text-lasalle-yellow uppercase">Dar acceso al equipo</div>
                             ${o.codes.edit ? `<div class="text-[11px] text-slate-400">Edición (para entrenadores)</div><div class="flex gap-2"><div class="flex-1 font-mono tracking-widest text-sm bg-slate-900 rounded-lg px-2 py-2 text-white">${esc(this.onFmt(o.codes.edit))}</div><button onclick="app.onShareCode('edit')" class="bg-slate-800 text-lasalle-yellow font-bold rounded-lg px-3 text-xs">Enviar enlace</button></div>` : ''}
@@ -4459,11 +4461,34 @@
 
             // Enlace de acceso: lleva el código en la parte «#» de la dirección (no se envía a ningún servidor)
             onLink(code) { return String(location.href).split('#')[0] + '#sb360=' + code; }
+            // Invitar a otro entrenador: un único mensaje con app + equipo + pasos (si el equipo ya está compartido)
+            inviteCoach() {
+                const o = this.online;
+                if (o && o.codes && o.codes.edit) return this.onShareCode('edit');
+                if (o) { this.showToast('Entraste con un código de solo lectura: pide al creador del equipo que te invite.'); return; }
+                this.showToast('Primero activa «Equipo compartido»; después pulsa «Invitar a otro entrenador». Si solo quieres enviar la app: Ajustes > Compartir la app.');
+                this.openOnlineModal();
+            }
             async onShareCode(which) {
                 const o = this.online, c = o && o.codes[which];
                 if (!c) return;
                 const link = this.onLink(c);
-                const text = `${which === 'edit' ? 'Acceso para editar' : 'Acceso solo lectura'} al equipo ${o.name || ''} en StatBench360.\nAbre este enlace y pulsa «Entrar»:\n${link}\n\nSi no funciona, el código es ${this.onFmt(c)} (Ajustes > Equipo compartido > Entrar con un código).`;
+                const nm = o.name || 'mi equipo', app = this.appUrl();
+                const text = [
+                    `⚽ Te invito a llevar conmigo el equipo «${nm}» en StatBench360`,
+                    which === 'edit' ? 'Podrás ver y editar la plantilla, los partidos y las estadísticas, y se sincroniza solo entre los dos móviles.' : 'Podrás ver la plantilla, los partidos y las estadísticas (solo lectura).',
+                    '',
+                    '1️⃣ Abre este enlace en tu móvil (la app es gratis y no hace falta tienda de apps):',
+                    link,
+                    '',
+                    '2️⃣ Marca la casilla de confirmación y pulsa «Entrar». Ya verás el equipo.',
+                    '',
+                    '3️⃣ Para tenerla como una app más (opcional):',
+                    '• iPhone: en Safari pulsa Compartir ⬆️ y «Añadir a pantalla de inicio».',
+                    '• Android: en Chrome pulsa ⋮ y «Instalar aplicación».',
+                    '',
+                    `Si el enlace no entra solo: abre ${app} y ve a Ajustes > Equipo compartido > Entrar con un código. Código: ${this.onFmt(c)}`
+                ].join('\n');
                 if (navigator.share) { try { await navigator.share({ text }); return; } catch (err) { if (err && err.name === 'AbortError') return; } }
                 try { await navigator.clipboard.writeText(text); this.showToast('Enlace copiado'); } catch (e) { window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener'); }
             }
