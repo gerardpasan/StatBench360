@@ -1,5 +1,15 @@
 [
  {
+  "version": "v77",
+  "fecha": "30/12/2026",
+  "titulo": "Mi club: nombre y logotipo",
+  "cambios": [
+   "Nuevo en Ajustes: «Mi club». Pon el nombre y sube el logotipo de tu club.",
+   "El logotipo y el nombre salen en la cabecera de la app, en los PDF (resumen, acta, informe de temporada, plan de partido y convocatoria), en las imágenes para WhatsApp y en los mensajes de convocatoria e invitación.",
+   "Si llevas equipos de clubes distintos, crea un club para cada uno y elige el club de cada equipo: al cambiar de equipo, la app usa el suyo."
+  ]
+ },
+ {
   "version": "v76",
   "fecha": "30/12/2026",
   "titulo": "Invitar a otro entrenador",

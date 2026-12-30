@@ -82,7 +82,7 @@
 }
 </style>
 <script src="uso360.js" data-app="statbench360" defer></script>
-<script src="aviso360.js" data-app="statbench360" data-nombre="StatBench360" data-version="v76" defer></script>
+<script src="aviso360.js" data-app="statbench360" data-nombre="StatBench360" data-version="v77" defer></script>
 <script src="atras360.js" data-capas="[&quot;#modal-container &gt; *&quot;, &quot;.fixed.inset-0.z-50&quot;]" defer></script>
 <script src="atras360-sb.js" defer></script>
 <script src="privacidad360.js" data-app="statbench360" data-nombre="StatBench360" data-resumen="Los partidos, la plantilla y el histórico se guardan solo en tu dispositivo. Si activas el modo online de un equipo, esos datos se guardan en un servidor de Supabase en la Unión Europea, y solo los ven las personas a las que das el código del equipo." defer></script>
@@ -172,11 +172,13 @@
             if (r2 && (!r || (Number(r2.rev) || 0) > (Number(r.rev) || 0))) r = r2;
             const okId = x => typeof x === 'string' && /^t[a-z0-9]{1,12}$/.test(x);
             const clip = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, n);
+            const clubs = (r && Array.isArray(r.clubs) ? r.clubs : []).filter(c => c && /^c[a-z0-9]{1,12}$/.test(String(c.id))).slice(0, 12)
+                .map(c => ({ id: c.id, name: clip(c.name, 60), logo: /^data:image\/png;base64,[A-Za-z0-9+\/=]{20,260000}$/.test(String(c.logo || '')) ? c.logo : '' }));
             let teams = (r && Array.isArray(r.teams) ? r.teams : []).filter(t => t && okId(t.id)).slice(0, 30)
-                .map(t => ({ id: t.id, name: clip(t.name, 40) || 'Equipo', cat: clip(t.cat, 30), fmt: t.fmt === 'f8' ? 'f8' : 'f11', season: clip(t.season, 12), archived: !!t.archived, at: Number(t.at) || 0 }));
+                .map(t => ({ id: t.id, name: clip(t.name, 40) || 'Equipo', cat: clip(t.cat, 30), fmt: t.fmt === 'f8' ? 'f8' : 'f11', season: clip(t.season, 12), archived: !!t.archived, at: Number(t.at) || 0, club: clubs.some(c => c.id === t.club) ? t.club : '' }));
             if (!teams.length) teams = [{ id: 't0', name: 'Mi equipo', cat: '', fmt: 'f11', season: '', archived: false, at: Date.now() }];
             const active = r && teams.some(t => t.id === r.active) ? r.active : teams[0].id;
-            return { teams, active, rev: Number(r && r.rev) || 0 };
+            return { teams, clubs, active, rev: Number(r && r.rev) || 0 };
         })();
         const saveTeamReg = () => {
             teamReg.rev = Date.now();
@@ -431,6 +433,25 @@
         const mkImg = src => { try { const im = new Image(); im.src = src; return im; } catch (e) { return null; } };
         const LOGO_IMG = mkImg(LOGO_DATA);
         const SHIELD_IMG = mkImg(SHIELD_DATA);
+        // Club del equipo activo (nombre y logotipo propios): sale en la cabecera, los PDF, las imágenes y los mensajes
+        const clubOf = tid => { const t = teamReg.teams.find(x => x.id === (tid || teamReg.active)); return (t && t.club && teamReg.clubs.find(c => c.id === t.club)) || null; };
+        const CLUB_IMGS = {};
+        const clubImg = c => { if (!c || !c.logo) return null; const k = c.id + ':' + c.logo.length; if (!CLUB_IMGS[k]) CLUB_IMGS[k] = mkImg(c.logo); return CLUB_IMGS[k]; };
+        const clubName = () => { const c = clubOf(); return c && c.name ? c.name : ''; };
+        const pdfTitle = () => (clubName() || 'StatBench360').replace(/[^\u0020-\u00FF]/g, '?').slice(0, 30);
+        // Dibuja el logo del club (ajustado a la caja) o, si no hay, el de StatBench360
+        const pdfLogo = (doc, x, y, w, h) => {
+            const c = clubOf();
+            if (c && c.logo) {
+                try {
+                    const im = clubImg(c); let dw = w, dh = h;
+                    if (im && im.naturalWidth) { const r = im.naturalWidth / im.naturalHeight; if (w / h > r) { dw = h * r; } else { dh = w / r; } }
+                    doc.addImage(c.logo, 'PNG', x + (w - dw) / 2, y + (h - dh) / 2, dw, dh); return true;
+                } catch (e) { /* se usa el logo de StatBench360 */ }
+            }
+            try { doc.addImage(LOGO_DATA, 'PNG', x, y, w, h); } catch (e) { /* sin logo */ }
+            return false;
+        };
         const SECTIONS_KEY = 'statbench360_sections_v1';
         const SECTIONS_DEFAULT_OPEN = [];
         const TOUR_STEPS = [
@@ -797,7 +818,7 @@
                 if (teamReg.teams.length >= 30) { alert('Máximo 30 equipos.'); return; }
                 if (this.teamIsBusy()) { alert('Hay un partido en juego. Termínalo antes de crear otro equipo.'); return; }
                 let id; do { id = 't' + Date.now().toString(36).slice(-6) + Math.random().toString(36).slice(2, 4); } while (teamReg.teams.some(t => t.id === id));
-                teamReg.teams.push({ id, name, cat: cleanText(g('nt-cat'), 30), fmt: g('nt-fmt') === 'f8' ? 'f8' : 'f11', season: cleanText(g('nt-season'), 12), archived: false, at: Date.now() });
+                teamReg.teams.push({ id, name, cat: cleanText(g('nt-cat'), 30), fmt: g('nt-fmt') === 'f8' ? 'f8' : 'f11', season: cleanText(g('nt-season'), 12), archived: false, at: Date.now(), club: (teamReg.teams.find(x => x.id === teamReg.active) || {}).club || '' });
                 this.stopTimers(); this.saveToStorage();
                 teamReg.active = id; saveTeamReg();
                 try { sessionStorage.setItem('sb360_onboard', '1'); } catch (e) { /* se ignora */ }
@@ -1891,6 +1912,96 @@
                 this.updateWake();
             }
 
+            // Cabecera con el logo y el nombre del club (si el equipo tiene club)
+            applyClubHeader() {
+                try {
+                    const c = clubOf(), img = document.querySelector('header img'), nm = document.querySelector('header .hdr-name');
+                    if (img) { if (!img.dataset.sb) img.dataset.sb = img.src; img.src = c && c.logo ? c.logo : img.dataset.sb; img.style.objectFit = 'contain'; }
+                    if (nm) { if (!nm.dataset.sb) nm.dataset.sb = nm.innerHTML; if (c && c.name) { const sp = document.getElementById('net-badge'); nm.innerHTML = esc(c.name.slice(0, 22)) + (sp ? sp.outerHTML : ''); } else nm.innerHTML = nm.dataset.sb; }
+                } catch (e) { /* se ignora */ }
+            }
+
+            // ----- Club: nombre y logotipo, por equipo (un entrenador puede llevar equipos de clubes distintos) -----
+            clubNewId() { let id; do { id = 'c' + Date.now().toString(36).slice(-5) + Math.random().toString(36).slice(2, 4); } while (teamReg.clubs.some(c => c.id === id)); return id; }
+            openClubsModal() {
+                const act = this.teamActive(), th = c => c.logo ? `<img src="${c.logo}" class="w-10 h-10 object-contain rounded bg-slate-800">` : '<div class="w-10 h-10 rounded bg-slate-800 flex items-center justify-center text-slate-500"><i class="fa-solid fa-shield-halved"></i></div>';
+                const teams = teamReg.teams.filter(t => !t.archived);
+                document.getElementById('modal-container').innerHTML = `
+                    <div class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4"><div class="bg-slate-900 border border-slate-800 w-full max-w-sm rounded-3xl p-5 shadow-2xl relative space-y-3 max-h-[90vh] overflow-y-auto">
+                        <button onclick="app.closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white" aria-label="Cerrar"><i class="fa-solid fa-xmark text-lg"></i></button>
+                        <h3 class="font-black text-base text-lasalle-yellow pr-8">Mi club</h3>
+                        <p class="text-xs text-slate-300">El nombre y el logotipo del club salen en la cabecera de la app, en los PDF, en las imágenes y en los mensajes de sus equipos.</p>
+                        <div class="text-xs font-black text-lasalle-yellow uppercase">Mis clubes</div>
+                        ${teamReg.clubs.length ? teamReg.clubs.map(c => `<div class="flex items-center gap-2 bg-slate-950 border border-slate-800 rounded-xl p-2">${th(c)}<div class="min-w-0 flex-1"><div class="text-sm font-bold text-white truncate">${esc(c.name || 'Sin nombre')}</div><div class="text-[11px] text-slate-400">${teamReg.teams.filter(t => t.club === c.id).length} equipo(s)</div></div><button onclick="app.openClubEdit('${c.id}')" class="bg-slate-800 text-lasalle-yellow font-bold rounded-lg px-3 py-2 text-xs">Editar</button></div>`).join('') : '<p class="text-xs text-slate-400">Todavía no hay ningún club.</p>'}
+                        ${teamReg.clubs.length < 12 ? `<button onclick="app.openClubEdit('')" class="w-full bg-lasalle-yellow text-lasalle-darkblue font-black py-2.5 rounded-xl text-sm min-h-[44px]">➕ Añadir club</button>` : ''}
+                        <div class="text-xs font-black text-lasalle-yellow uppercase pt-1">Club de cada equipo</div>
+                        <p class="text-[11px] text-slate-400">Si llevas equipos de clubes distintos, crea un club para cada uno y elige aquí el de cada equipo. Al cambiar de equipo, la app usa su club.</p>
+                        ${teams.map(t => `<div class="flex items-center gap-2"><div class="min-w-0 flex-1 text-xs text-white truncate">${esc(t.name)}${t.id === act.id ? ' <span class="text-emerald-300">(activo)</span>' : ''}</div><select onchange="app.setTeamClub('${t.id}', this.value)" class="bg-slate-950 border border-slate-800 rounded-lg px-2 py-2 text-xs text-white max-w-[48%]"><option value="">Sin club</option>${teamReg.clubs.map(c => `<option value="${c.id}" ${t.club === c.id ? 'selected' : ''}>${esc(c.name || 'Sin nombre')}</option>`).join('')}</select></div>`).join('')}
+                        <p class="text-[10px] text-slate-500">El logotipo se guarda solo en este dispositivo.</p>
+                    </div></div>`;
+            }
+            setTeamClub(tid, cid) {
+                const t = teamReg.teams.find(x => x.id === tid); if (!t) return;
+                t.club = teamReg.clubs.some(c => c.id === cid) ? cid : ''; saveTeamReg();
+                this.applyClubHeader(); this.showToast('Club actualizado'); this.openClubsModal(); try { this.render(); } catch (e) { /* se ignora */ }
+            }
+            openClubEdit(id) {
+                const c = id ? teamReg.clubs.find(x => x.id === id) : null; if (id && !c) return;
+                this._clubDraft = { id: id || '', name: c ? c.name : '', logo: c ? c.logo : '' };
+                this.drawClubEdit();
+            }
+            drawClubEdit() {
+                const d = this._clubDraft; if (!d) return;
+                document.getElementById('modal-container').innerHTML = `
+                    <div class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4"><div class="bg-slate-900 border border-slate-800 w-full max-w-sm rounded-3xl p-5 shadow-2xl relative space-y-3">
+                        <button onclick="app.openClubsModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white" aria-label="Volver"><i class="fa-solid fa-xmark text-lg"></i></button>
+                        <h3 class="font-black text-base text-lasalle-yellow pr-8">${d.id ? 'Editar club' : 'Nuevo club'}</h3>
+                        <div><label class="text-[11px] font-bold text-slate-400">Nombre del club</label><input id="club-name" maxlength="60" value="${esc(d.name)}" oninput="app._clubDraft.name=this.value" placeholder="Ej.: CD La Salle" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-2.5 text-sm text-white mt-1"></div>
+                        <div class="flex items-center gap-3">${d.logo ? `<img src="${d.logo}" class="w-20 h-20 object-contain rounded-xl bg-slate-800 p-1">` : '<div class="w-20 h-20 rounded-xl bg-slate-800 flex items-center justify-center text-slate-500 text-2xl"><i class="fa-solid fa-shield-halved"></i></div>'}
+                            <div class="flex-1 space-y-2"><label class="block bg-slate-800 text-lasalle-yellow font-bold py-2.5 rounded-xl text-sm text-center min-h-[44px] cursor-pointer"><i class="fa-solid fa-upload mr-1"></i> ${d.logo ? 'Cambiar logotipo' : 'Subir logotipo'}<input type="file" accept="image/*" class="hidden" onchange="app.clubLogoPick(this)"></label>
+                            ${d.logo ? '<button onclick="app._clubDraft.logo=\'\';app.drawClubEdit()" class="w-full text-xs text-slate-400 underline min-h-[36px]">Quitar logotipo</button>' : ''}</div></div>
+                        <p class="text-[11px] text-slate-400">Mejor un PNG o JPG cuadrado o apaisado, con fondo transparente si puedes. La app lo reduce sola.</p>
+                        <button onclick="app.clubSave()" class="w-full bg-lasalle-yellow text-lasalle-darkblue font-black py-3 rounded-xl text-sm min-h-[48px]">Guardar</button>
+                        ${d.id ? '<button onclick="app.clubDelete()" class="w-full bg-rose-600/20 text-rose-300 border border-rose-500/40 font-bold py-2.5 rounded-xl text-sm min-h-[44px]">Borrar este club</button>' : ''}
+                    </div></div>`;
+            }
+            clubLogoPick(inp) {
+                const f = inp && inp.files && inp.files[0]; if (!f) return;
+                if (!/^image\//.test(f.type) || f.size > 8 * 1024 * 1024) { alert('Elige una imagen de menos de 8 MB.'); return; }
+                const rd = new FileReader();
+                rd.onload = () => {
+                    const im = new Image();
+                    im.onload = () => {
+                        try {
+                            const mx = 320, r = Math.min(1, mx / Math.max(im.naturalWidth, im.naturalHeight)), w = Math.max(1, Math.round(im.naturalWidth * r)), h = Math.max(1, Math.round(im.naturalHeight * r));
+                            const cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').drawImage(im, 0, 0, w, h);
+                            this._clubDraft.logo = cv.toDataURL('image/png'); this._clubDraft.name = (document.getElementById('club-name') || {}).value || this._clubDraft.name;
+                            if (this._clubDraft.logo.length > 250000) { this._clubDraft.logo = ''; alert('El logotipo es demasiado pesado. Prueba con una imagen más sencilla.'); }
+                            this.drawClubEdit();
+                        } catch (e) { alert('No se pudo leer la imagen.'); }
+                    };
+                    im.onerror = () => alert('No se pudo leer la imagen.');
+                    im.src = rd.result;
+                };
+                rd.readAsDataURL(f);
+            }
+            clubSave() {
+                const d = this._clubDraft; if (!d) return;
+                const name = cleanText(d.name, 60); if (!name) { this.showToast('Escribe el nombre del club'); return; }
+                if (d.id) { const c = teamReg.clubs.find(x => x.id === d.id); if (c) { c.name = name; c.logo = d.logo || ''; } }
+                else {
+                    const id = this.clubNewId(); teamReg.clubs.push({ id, name, logo: d.logo || '' });
+                    const act = teamReg.teams.find(x => x.id === teamReg.active); if (act && !act.club) act.club = id;
+                }
+                saveTeamReg(); this._clubDraft = null; this.applyClubHeader(); this.showToast('Club guardado'); this.openClubsModal(); try { this.render(); } catch (e) { /* se ignora */ }
+            }
+            clubDelete() {
+                const d = this._clubDraft; if (!d || !d.id) return;
+                if (!confirm('Se borrará este club. Sus equipos se quedarán sin club (no se borran equipos ni partidos). ¿Continuar?')) return;
+                teamReg.clubs = teamReg.clubs.filter(c => c.id !== d.id); teamReg.teams.forEach(t => { if (t.club === d.id) t.club = ''; });
+                saveTeamReg(); this._clubDraft = null; this.applyClubHeader(); this.openClubsModal(); try { this.render(); } catch (e) { /* se ignora */ }
+            }
+
             renderToolsCard() {
                 const pr = this.state.prefs;
                 const hasPin = this.hasPin();
@@ -1916,6 +2027,9 @@
                         ${b(sl, 'app.closeModal();app.openTeamsSheet()', '<i class="fa-solid fa-people-group mr-1"></i> Mis equipos (' + teamReg.teams.filter(t => !t.archived).length + ')')}
                         ${b(sl, "app.closeModal();app.openCalendarModal('setup')", '<i class="fa-solid fa-calendar-days mr-1"></i> Calendario de la temporada')}
                         ${b(sl, 'app.openMinPctModal()', '<i class="fa-solid fa-hourglass-half mr-1"></i> Minutos mínimos por jugador (' + (this.getMinPct() ? this.getMinPct() + ' %' : 'sin aviso') + ')')}
+
+                        ${h('Club')}
+                        ${b(sl, 'app.openClubsModal()', '<i class="fa-solid fa-shield-halved mr-1"></i> Mi club' + (clubName() ? ' · ' + esc(clubName()) : ' (nombre y logotipo)'))}
 
                         ${h('Equipo compartido')}
                         ${b('bg-emerald-600 text-white font-black', 'app.inviteCoach()', '<i class="fa-solid fa-user-plus mr-1"></i> Invitar a otro entrenador')}
@@ -3746,8 +3860,8 @@
                 // Cabecera
                 doc.setFillColor(...NAVY); doc.rect(0, 0, W, 34, 'F');
                 doc.setFillColor(...YEL); doc.rect(0, 34, W, 2.2, 'F');
-                try { doc.addImage(LOGO_DATA, 'PNG', M, 3, 23, 27); } catch (err) { /* sin logo */ }
-                doc.setTextColor(...YEL); doc.setFont('helvetica', 'bold'); doc.setFontSize(19); doc.text('StatBench360', 40, 16);
+                pdfLogo(doc, M, 3, 23, 27);
+                doc.setTextColor(...YEL); doc.setFont('helvetica', 'bold'); doc.setFontSize(19); doc.text(pdfTitle(), 40, 16);
                 doc.setTextColor(255, 255, 255); doc.setFontSize(10); doc.setFont('helvetica', 'normal');
                 doc.text(t(`RESUMEN DEL PARTIDO  |  ${m.category ? m.category + '  |  ' : ''}${m.competition}  |  Jornada ${m.matchday}`), 40, 24);
                 doc.setFontSize(8.5); doc.setTextColor(203, 213, 225);
@@ -4475,7 +4589,7 @@
                 const link = this.onLink(c);
                 const nm = o.name || 'mi equipo', app = this.appUrl();
                 const text = [
-                    `⚽ Te invito a llevar conmigo el equipo «${nm}» en StatBench360`,
+                    `⚽ Te invito a llevar conmigo el equipo «${nm}»${clubName() ? ' (' + clubName() + ')' : ''} en StatBench360`,
                     which === 'edit' ? 'Podrás ver y editar la plantilla, los partidos y las estadísticas, y se sincroniza solo entre los dos móviles.' : 'Podrás ver la plantilla, los partidos y las estadísticas (solo lectura).',
                     '',
                     '1️⃣ Abre este enlace en tu móvil (la app es gratis y no hace falta tienda de apps):',
@@ -4771,7 +4885,8 @@
                 doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(20); doc.text('PLAN DE PARTIDO', M, 14);
                 doc.setTextColor(...YEL); doc.setFontSize(10);
                 doc.text(t(`${m.categoria || ''}${m.jornada ? '  |  Jornada ' + m.jornada : ''}  |  ${m.condicion === 'Visitante' ? '@' : 'vs'} ${m.rival || ''}`), M, 22);
-                doc.setTextColor(255, 255, 255); doc.setFontSize(8); doc.text('SOLO CUERPO TECNICO', W - M, 14, { align: 'right' });
+                const clP = clubOf(); if (clP && clP.logo) pdfLogo(doc, W - M - 20, 4, 20, 20);
+                doc.setTextColor(255, 255, 255); doc.setFontSize(8); doc.text('SOLO CUERPO TECNICO', W - M - (clP && clP.logo ? 24 : 0), 14, { align: 'right' });
                 let y = 38;
                 const need = h => { if (y + h > 280) { doc.addPage(); y = 18; } };
                 const head = txt => { need(14); doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.setTextColor(...NAVY); doc.text(t(txt.toUpperCase()), M, y); doc.setDrawColor(...YEL); doc.setLineWidth(0.6); doc.line(M, y + 1.5, W - M, y + 1.5); y += 7; };
@@ -5918,7 +6033,7 @@
                 const local = m.condicion === 'Visitante' ? `${m.rival || 'Rival'} - ${own}` : `${own} - ${m.rival || 'Rival'}`;
                 const fechaTxt = f => { if (!f) return ''; const [y, mo, da] = f.split('-').map(Number); return ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'][new Date(y, mo - 1, da).getDay()] + ' ' + String(da).padStart(2, '0') + '/' + String(mo).padStart(2, '0'); };
                 const ln = p => `${p.dorsal || '–'} ${p.nombre}${d.capitan === p.id ? ' (C)' : ''}`;
-                return [`*CONVOCATORIA · JORNADA ${m.jornada || '?'}*`, `${local} (${m.condicion})`, [m.categoria, MODN[m.modalidad], fechaTxt(m.fecha), m.hora, m.campo].filter(Boolean).join(' · '), 'Formación ' + d.formacion, '',
+                return [...(clubName() ? [`🏟 *${clubName()}*`] : []), `*CONVOCATORIA · JORNADA ${m.jornada || '?'}*`, `${local} (${m.condicion})`, [m.categoria, MODN[m.modalidad], fechaTxt(m.fecha), m.hora, m.campo].filter(Boolean).join(' · '), 'Formación ' + d.formacion, '',
                     `*TITULARES (${T.length})*`, ...T.map(ln), '', `*BANQUILLO (${B.length})*`, ...(B.length ? B.map(ln) : ['—']), '', `*NO CONVOCADOS (${N.length})*`, ...(N.length ? N.map(ln) : ['—']), '',
                     'Convocatoria preparada con StatBench360'].join('\n');
             }
@@ -5957,6 +6072,7 @@
                 g.textAlign = 'center'; g.textBaseline = 'alphabetic';
                 g.fillStyle = '#FFCC00'; g.font = `900 40px ${FONT}`;
                 g.fillText(`CONVOCATORIA · JORNADA ${m.jornada || '?'}`, W / 2, 62);
+                { const cI = clubImg(clubOf()); if (cI && cI.complete && cI.naturalWidth) { const r = cI.naturalWidth / cI.naturalHeight; let dw = 120, dh = 120; if (dw / dh > r) dw = dh * r; else dh = dw / r; g.drawImage(cI, 40, 20, dw, dh); } if (clubName()) { g.fillStyle = '#cbd5e1'; g.font = `700 26px ${FONT}`; g.textAlign = 'center'; g.fillText(fit(clubName(), 560), W / 2, 98); } }
                 const local = m.condicion === 'Visitante' ? [m.rival || 'Rival', own] : [own, m.rival || 'Rival'];
                 g.fillStyle = '#fff'; g.font = `900 54px ${FONT}`;
                 g.fillText(fit(`${local[0]} - ${local[1]}`, W - 60), W / 2, 130);
@@ -6035,7 +6151,8 @@
                 doc.setFillColor(...NAVY); doc.rect(0, 0, W, 34, 'F'); doc.setFillColor(...YEL); doc.rect(0, 34, W, 2, 'F');
                 doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(22); doc.text('CONVOCATORIA', M, 17);
                 doc.setTextColor(...YEL); doc.setFontSize(10.5); doc.text(t(`${m.equipo || ''}${m.categoria ? '  |  ' + m.categoria : ''}${m.modalidad ? '  |  ' + (m.modalidad === 'F8' ? 'Futbol 8' : 'Futbol 11') : ''}`), M, 26);
-                if (m.jornada) { doc.setFontSize(16); doc.text(t(`JORNADA ${m.jornada}`), W - M, 17, { align: 'right' }); }
+                const clC = clubOf(); if (clC && clC.logo) pdfLogo(doc, W - M - 24, 4, 24, 26);
+                if (m.jornada) { doc.setFontSize(16); doc.text(t(`JORNADA ${m.jornada}`), W - M - (clC && clC.logo ? 28 : 0), 17, { align: 'right' }); }
                 // partido
                 let y = 44;
                 doc.setFillColor(...CARD); doc.roundedRect(M, y, W - 2 * M, 52, 3, 3, 'F');
@@ -6350,8 +6467,8 @@
                 // Cabecera
                 doc.setFillColor(...NAVY); doc.rect(0, 0, W, 34, 'F');
                 doc.setFillColor(...YEL); doc.rect(0, 34, W, 2.2, 'F');
-                try { doc.addImage(LOGO_DATA, 'PNG', M, 3, 23, 27); } catch (err) { /* sin logo */ }
-                doc.setTextColor(...YEL); doc.setFont('helvetica', 'bold'); doc.setFontSize(19); doc.text('StatBench360', 40, 16);
+                pdfLogo(doc, M, 3, 23, 27);
+                doc.setTextColor(...YEL); doc.setFont('helvetica', 'bold'); doc.setFontSize(19); doc.text(pdfTitle(), 40, 16);
                 doc.setTextColor(255, 255, 255); doc.setFontSize(10); doc.setFont('helvetica', 'normal');
                 doc.text(t(`INFORME DE TEMPORADA  |  ${teamName}`), 40, 24);
                 doc.setFontSize(8.5); doc.setTextColor(203, 213, 225);
@@ -6539,9 +6656,10 @@
                 c.fillStyle = '#facc15'; c.fillRect(0, 0, W, 14);
                 c.textBaseline = 'top';
                 let lx = pad;
-                if (LOGO_IMG && LOGO_IMG.complete && LOGO_IMG.naturalWidth) { c.drawImage(LOGO_IMG, pad, 24, 76, 89); lx = pad + 100; }
+                const cI = clubImg(clubOf()), lg = cI && cI.complete && cI.naturalWidth ? cI : LOGO_IMG;
+                if (lg && lg.complete && lg.naturalWidth) { const r = lg.naturalWidth / lg.naturalHeight; let dw = 76, dh = 89; if (dw / dh > r) dw = dh * r; else dh = dw / r; c.drawImage(lg, pad + (76 - dw) / 2, 24 + (89 - dh) / 2, dw, dh); lx = pad + 100; }
                 c.fillStyle = '#facc15'; c.font = 'bold 40px sans-serif';
-                c.fillText('StatBench360', lx, 56);
+                c.fillText(pdfTitle().slice(0, 22), lx, 56);
                 let y = 140;
                 const wrap = (txt, font, color, lh) => {
                     c.font = font; c.fillStyle = color;
@@ -9494,11 +9612,11 @@
                 doc.setFillColor(0, 43, 102);
                 doc.rect(0, 0, 210, 40, 'F');
                 
-                try { doc.addImage(LOGO_DATA, 'PNG', 14, 3.5, 28, 33); } catch (e) { /* si el logo falla, el acta se genera igual */ }
+                pdfLogo(doc, 14, 3.5, 28, 33);
 
                 doc.setTextColor(255, 204, 0);
                 doc.setFontSize(20);
-                doc.text("StatBench360", 48, 21);
+                doc.text(pdfTitle(), 48, 21);
 
                 doc.setTextColor(255, 255, 255);
                 doc.setFontSize(11);
@@ -9599,6 +9717,7 @@
 
         console.info('StatBench360 - versión generada: 2026-12-25 23:30 (Europe/Madrid)');
         const app = new FutStatApp();
+        try { app.applyClubHeader(); } catch (e) { /* se ignora */ }
         app.initOffline();
     </script>
 </body>
