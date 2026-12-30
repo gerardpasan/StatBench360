@@ -1921,6 +1921,19 @@
                 } catch (e) { /* se ignora */ }
             }
 
+            clubSig(c) { return c ? (String(c.name).length + ':' + c.name.slice(0, 20) + ':' + c.logo.length + ':' + c.logo.slice(-24)).slice(0, 120) : ''; }
+            // Club recibido del equipo compartido: actualiza el club del equipo activo o lo crea
+            clubIn(d) {
+                if (!d || typeof d !== 'object') return false;
+                const name = cleanText(d.name, 60), logo = /^data:image\/png;base64,[A-Za-z0-9+\/=]{20,260000}$/.test(String(d.logo || '')) ? d.logo : '';
+                if (!name && !logo) return false;
+                const act = teamReg.teams.find(x => x.id === teamReg.active); if (!act) return false;
+                let c = act.club && teamReg.clubs.find(x => x.id === act.club);
+                if (c) { c.name = name || c.name; c.logo = logo; }
+                else if (teamReg.clubs.length < 12) { c = { id: this.clubNewId(), name: name || 'Mi club', logo }; teamReg.clubs.push(c); act.club = c.id; }
+                else return false;
+                saveTeamReg(); try { this.applyClubHeader(); } catch (e) { /* se ignora */ } return true;
+            }
             // ----- Club: nombre y logotipo, por equipo (un entrenador puede llevar equipos de clubes distintos) -----
             clubNewId() { let id; do { id = 'c' + Date.now().toString(36).slice(-5) + Math.random().toString(36).slice(2, 4); } while (teamReg.clubs.some(c => c.id === id)); return id; }
             openClubsModal() {
@@ -1937,7 +1950,7 @@
                         <div class="text-xs font-black text-lasalle-yellow uppercase pt-1">Club de cada equipo</div>
                         <p class="text-[11px] text-slate-400">Si llevas equipos de clubes distintos, crea un club para cada uno y elige aquí el de cada equipo. Al cambiar de equipo, la app usa su club.</p>
                         ${teams.map(t => `<div class="flex items-center gap-2"><div class="min-w-0 flex-1 text-xs text-white truncate">${esc(t.name)}${t.id === act.id ? ' <span class="text-emerald-300">(activo)</span>' : ''}</div><select onchange="app.setTeamClub('${t.id}', this.value)" class="bg-slate-950 border border-slate-800 rounded-lg px-2 py-2 text-xs text-white max-w-[48%]"><option value="">Sin club</option>${teamReg.clubs.map(c => `<option value="${c.id}" ${t.club === c.id ? 'selected' : ''}>${esc(c.name || 'Sin nombre')}</option>`).join('')}</select></div>`).join('')}
-                        <p class="text-[10px] text-slate-500">El logotipo se guarda solo en este dispositivo.</p>
+                        <p class="text-[10px] text-slate-500">Si el equipo está en «Equipo compartido», el nombre y el logotipo se envían a los demás entrenadores del equipo y les llegan solos al sincronizar.</p>
                     </div></div>`;
             }
             setTeamClub(tid, cid) {
@@ -4004,6 +4017,8 @@
                     rosterPend: (o.rosterPend && Array.isArray(o.rosterPend.players)) ? { rev: toInt(o.rosterPend.rev, 0, 0, 8.64e15), players: o.rosterPend.players.slice(0, 60) } : null,
                     cfgSig: typeof o.cfgSig === 'string' ? o.cfgSig.slice(0, 8) : '',
                     cfgRev: toInt(o.cfgRev, 0, 0, 8.64e15),
+                    clubSig: typeof o.clubSig === 'string' ? o.clubSig.slice(0, 120) : '',
+                    clubRev: toInt(o.clubRev, 0, 0, 8.64e15),
                     init: !!o.init
                 };
                 if (this.online.code.length !== 12) this.online = null;
@@ -4057,7 +4072,7 @@
                 this._onBusy = true; this._inSync = true;
                 const o = this.online;
                 let pushed = 0, pulled = 0, skipped = 0, calNew = false;
-                o.matchDel = o.matchDel || []; o.cvDel = o.cvDel || []; o.rosterSig = o.rosterSig || ''; o.rosterRev = o.rosterRev || 0; o.cfgSig = o.cfgSig || ''; o.cfgRev = o.cfgRev || 0;
+                o.matchDel = o.matchDel || []; o.cvDel = o.cvDel || []; o.rosterSig = o.rosterSig || ''; o.rosterRev = o.rosterRev || 0; o.cfgSig = o.cfgSig || ''; o.cfgRev = o.cfgRev || 0; o.clubSig = o.clubSig || ''; o.clubRev = o.clubRev || 0;
                 const baseline = !o.init;
                 try {
                     const list = this.loadHistory();
@@ -4139,6 +4154,12 @@
                                 if (rev > o.cfgRev) { try { localStorage.setItem(MINPCT_KEY, String(v)); } catch (e0) { /* se ignora */ } o.cfgRev = rev; o.cfgSig = String(v); changed = true; }
                                 continue;
                             }
+                            if (id === '__club__') {
+                                const rev = toInt(r.data && r.data.rev, 0, 0, 8.64e15);
+                                if (rev > o.clubRev && this.clubIn(r.data)) { o.clubRev = rev; o.clubSig = this.clubSig(clubOf()); changed = true; }
+                                else if (rev > o.clubRev) o.clubRev = rev;
+                                continue;
+                            }
                             if (id === '__team__') { if (r.data && isSafeId(r.data.teamId)) { this.onAdoptTeam(r.data.teamId); if (this.onAdoptInfo(r.data)) changed = true; } continue; }
                             if (r.deleted && isSafeId(id)) {
                                 const di = list.findIndex(e => e.id === id);
@@ -4175,6 +4196,14 @@
                             const rev = Date.now();
                             await this.onRpc('sb360_push', { p_code: o.code, p_kind: 'match', p_items: [{ id: '__roster__', data: { rev, players: this.state.squad.map(p => ({ pid: p.pid, name: p.name, number: p.number, position: p.position })) } }] });
                             o.rosterSig = sg; o.rosterRev = rev;
+                        }
+                    }
+                    if (o.role === 'edit') {
+                        const cl = clubOf(), sg2 = this.clubSig(cl);
+                        if (cl && sg2 !== o.clubSig) {
+                            const rev = Date.now();
+                            await this.onRpc('sb360_push', { p_code: o.code, p_kind: 'match', p_items: [{ id: '__club__', data: { rev, name: cl.name, logo: cl.logo } }] });
+                            o.clubSig = sg2; o.clubRev = rev;
                         }
                     }
                     if (o.role === 'edit') {
