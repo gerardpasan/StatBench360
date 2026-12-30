@@ -1,5 +1,14 @@
 [
  {
+  "version": "v78",
+  "fecha": "30/12/2026",
+  "titulo": "Botón «Buscar actualización»",
+  "cambios": [
+   "Nuevo en Ajustes: «Buscar actualización», con la versión que tienes. Si hay una nueva, la descarga y reinicia la app sola; si no, te dice que ya tienes la última.",
+   "El aviso «Ver novedades» sale después de actualizar, también con el botón nuevo."
+  ]
+ },
+ {
   "version": "v77",
   "fecha": "30/12/2026",
   "titulo": "Mi club: nombre y logotipo",

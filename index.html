@@ -82,7 +82,7 @@
 }
 </style>
 <script src="uso360.js" data-app="statbench360" defer></script>
-<script src="aviso360.js" data-app="statbench360" data-nombre="StatBench360" data-version="v77" defer></script>
+<script src="aviso360.js" data-app="statbench360" data-nombre="StatBench360" data-version="v78" defer></script>
 <script src="atras360.js" data-capas="[&quot;#modal-container &gt; *&quot;, &quot;.fixed.inset-0.z-50&quot;]" defer></script>
 <script src="atras360-sb.js" defer></script>
 <script src="privacidad360.js" data-app="statbench360" data-nombre="StatBench360" data-resumen="Los partidos, la plantilla y el histórico se guardan solo en tu dispositivo. Si activas el modo online de un equipo, esos datos se guardan en un servidor de Supabase en la Unión Europea, y solo los ven las personas a las que das el código del equipo." defer></script>
@@ -1922,6 +1922,37 @@
             }
 
             clubSig(c) { return c ? (String(c.name).length + ':' + c.name.slice(0, 20) + ':' + c.logo.length + ':' + c.logo.slice(-24)).slice(0, 120) : ''; }
+            // ---- versión de la app y botón «Buscar actualización» ----
+            appVersion() {
+                try { const e = document.querySelector('script[src^="aviso360.js"]'); return (e && e.dataset.version) || ''; } catch (e) { return ''; }
+            }
+            async checkUpdate() {
+                const cur = this.appVersion();
+                if (!navigator.onLine) { this.showToast('Sin conexión a internet'); return; }
+                this.showToast('Buscando actualización…');
+                let nueva = '';
+                try {
+                    const r = await fetch('sw.js?x=' + Date.now(), { cache: 'no-store' });
+                    const m = (await r.text()).match(/const VERSION\s*=\s*'([^']+)'/);
+                    nueva = m ? m[1] : '';
+                } catch (e) { /* se ignora */ }
+                if (!nueva) { this.showToast('No se ha podido comprobar ahora. Inténtalo en un momento.'); return; }
+                if (nueva === cur) { this.showToast('Tienes la última versión (' + cur + ')'); return; }
+                this.showToast('Descargando ' + nueva + '…');
+                try { sessionStorage.setItem('aviso360:statbench360:actualizando', '1'); } catch (e) { /* se ignora */ }
+                if (!('serviceWorker' in navigator)) { location.reload(); return; }
+                try {
+                    const reg = await navigator.serviceWorker.getRegistration();
+                    if (!reg) { location.reload(); return; }
+                    const cambio = new Promise(res => { navigator.serviceWorker.addEventListener('controllerchange', () => res(true), { once: true }); setTimeout(() => res(false), 20000); });
+                    await reg.update().catch(() => {});
+                    if (reg.waiting) reg.waiting.postMessage('SKIP_WAITING');
+                    if (await cambio) { setTimeout(() => location.reload(), 200); return; }
+                } catch (e) { /* se ignora */ }
+                try { sessionStorage.removeItem('aviso360:statbench360:actualizando'); } catch (e) { /* se ignora */ }
+                this.showToast('Hay una versión nueva (' + nueva + ') pero aún no se ha descargado. Inténtalo de nuevo en un minuto.');
+            }
+
             // Club recibido del equipo compartido: actualiza el club del equipo activo o lo crea
             clubIn(d) {
                 if (!d || typeof d !== 'object') return false;
@@ -2047,6 +2078,9 @@
                         ${h('Equipo compartido')}
                         ${b('bg-emerald-600 text-white font-black', 'app.inviteCoach()', '<i class="fa-solid fa-user-plus mr-1"></i> Invitar a otro entrenador')}
                         ${b('bg-sky-700 text-white font-black', 'app.openOnlineModal()', '☁ Equipo compartido' + (this.online ? ' · conectado' : '') + ' (varios móviles)')}
+
+                        ${h('Versión de la app')}
+                        ${b(sl, 'app.checkUpdate()', '<i class="fa-solid fa-rotate mr-1"></i> Buscar actualización · ' + esc(this.appVersion()))}
 
                         <details class="bg-slate-950 border border-slate-800 rounded-2xl p-3 space-y-2.5">
                         <summary class="cursor-pointer text-sm font-black text-white min-h-[44px] flex items-center">Avanzado <span class="ml-2 text-[11px] font-normal text-slate-400">nueva temporada, PIN, copias, borrar…</span></summary>
