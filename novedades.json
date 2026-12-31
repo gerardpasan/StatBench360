@@ -1,5 +1,13 @@
 [
  {
+  "version": "v79",
+  "fecha": "31/12/2026",
+  "titulo": "Versión correcta en el pie",
+  "cambios": [
+   "El pie de la app mostraba una versión antigua; ahora indica siempre la versión real."
+  ]
+ },
+ {
   "version": "v78",
   "fecha": "30/12/2026",
   "titulo": "Botón «Buscar actualización»",
